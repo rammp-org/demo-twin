@@ -8,8 +8,9 @@ name="ws13-stack-deps-$$"
 trap 'docker stop -t 2 "$name" >/dev/null 2>&1 || true' EXIT
 trap 'exit 143' TERM INT HUP
 nice -n 10 docker run --rm --pull never --name "$name" --cpus 2 --memory 5g \
-    -e HOME=/tmp -v "$stage/runtime/deps:/deps" -v "$stage/runtime/python:/python" \
+    -e HOME=/tmp -e "STAGE_UID=$(id -u)" -e "STAGE_GID=$(id -g)" -v "$stage/runtime/deps:/deps" -v "$stage/runtime/python:/python" \
     --entrypoint bash "$image" -ec '
+trap '"'"'chown -R "$STAGE_UID:$STAGE_GID" /deps /python'"'"' EXIT
 apt-get update -qq
 apt-get -y --download-only install ros-humble-diagnostic-updater ros-humble-cv-bridge
 for deb in /var/cache/apt/archives/*.deb; do dpkg-deb -x "$deb" /deps; done

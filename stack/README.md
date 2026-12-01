@@ -25,13 +25,15 @@ cd /tmp/ws13-sim1/src
 nice taskset -c 8-15 ws13-sim/stack/run.sh cpu-smoke
 ```
 
-This checks both camera topic triplets, TF at their capture times, the Kinova joint state, fridge action and Detect service. Pass the included dry goal to exercise the capability’s live handle fit up to the missing planner boundary. The result is expected to fail until a planner is present, with the ROS action result and device trace in the printed run directory.
+This checks both camera topic triplets, TF at their capture times, the Kinova joint state, fridge action and Detect service. Pass the included dry goal or a parked chair's original `run.json` to exercise the capability’s live handle fit. This mode always sets the fridge's `allow_execute` to false, including for a chair request with `execute: true`. The request stops at the absent planner. Read the action result, device trace and ROS bag in the printed run directory.
 
 ```sh
 nice taskset -c 8-15 ws13-sim/stack/run.sh cpu-smoke ws13-sim/stack/dry-open.json
 ```
 
 Set `WS13_START_STATE` to an environment state file created by `ws13-sim/env/state.py` and set `WS13_KITCHEN` to a generated `kitchen.xml` when using a different model. The default start is the model’s `look` keyframe. For an opt-in recorded wrist label, set `WS13_RECORDED_LOOK` to a saved detection NPZ with `handle_mask`, `base_T_cam` and `K`. It is admitted for the wrist only at matching intrinsics and within 10 mm / 1.5° of the saved optical pose. The fit still consumes live simulated depth. This intentionally regularized service replacement does not test SAM3 or generalize a mask along the approach.
+
+On muk the smoke verified both 640 × 400 camera topics with stamped TF and the production driver's eight published arm/finger joints. A dry Standard request using geometric masks accepted two identical looks at `[0.6848, 0.0372, 0.3224]` m in `arm_mount` (+0.3° yaw, 2.4 mm fit RMS). The original speed-1 `20261201_013230_open/run.json`, with the recorded wrist label and live simulated depth, accepted two identical looks at `[0.6825, 0.0377, 0.3179]` m (+0.3° yaw, 2.9 mm RMS, 94% inliers). Both reached `/rammp_curobo/set_world` and stopped there with zero plans. The arm held its start joints and the door stayed at 0°. Production SAM3 inference still needs a GPU run.
 
 ## Native peers on a GPU host
 
@@ -67,4 +69,4 @@ WS13_DDS_BIND_IP="$MUK_SIM_IP" WS13_GPU_PEER_IP="$GPU_SIM_IP" \
   nice taskset -c 8-15 ws13-sim/stack/run.sh remote-gpu /path/to/run.json
 ```
 
-The split host path is implemented and still needs a two-host GPU test. Stop the remote peer command after the run. This night's desktop limit rules out running native planner and SAM3 concurrently there. No NVIDIA PCI function was enumerated on muk, so a same-host full run is also unavailable there.
+The UDP-only profile passed a loopback ROS publisher/subscriber test on muk. The split host path still needs a two-host GPU test. Stop the remote peer command after the run. This night's desktop limit rules out running native planner and SAM3 concurrently there. No NVIDIA PCI function was enumerated on muk, so a same-host full run is also unavailable there.
