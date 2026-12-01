@@ -50,6 +50,10 @@ def main():
         use_orchestrator=args.mode in ("full", "remote-gpu"),
         allow_execute=args.mode != "cpu-smoke", open_step_through=False,
     )
+    case = args.output / "replay-case.json"
+    if case.is_file():
+        recorded = json.loads(case.read_text())
+        fridge["grasp"] = recorded["inferred_grasp_param"]
     if os.environ.get("WS13_STAGE_VIZ") == "1":
         fridge["stage_viz_enabled"] = True
     write_params(args.output, "fridge", fridge)

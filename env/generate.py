@@ -44,30 +44,45 @@ def read(path):
     return yaml.safe_load(Path(path).read_text())
 
 
-def printed_handle(station, path):
-    """Use the chair's printed CAD, dimensioned to the taped depth and plate thickness."""
+def printed_handle(station, path, hull_directory):
+    """Use the printed CAD and the bench contact hulls at the taped dimensions."""
     original = trimesh.load_mesh(path)
-    vertices = original.vertices[:, [2, 1, 0]].copy() / 1000.0
-    lo, hi = vertices.min(axis=0), vertices.max(axis=0)
+    lo, hi = original.bounds[:, [2, 1, 0]] / 1000.0
     taped = station.config["taped"]
     face = taped["hinge_pin_behind_front_face_m"]
     plate = taped["handle_plate_thickness_m"]
     front = taped["door_face_to_bar_front_m"]
-    vertices[:, 0] = np.interp(vertices[:, 0], [lo[0], hi[0] - .00635, hi[0]],
-                               [face + front, face + plate, face])
-    vertices[:, 1] += taped["hinge_pin_to_bar_centre_m"] - (lo[1] + hi[1]) / 2
-    vertices[:, 2] += taped["floor_to_bar_middle_m"] - (lo[2] + hi[2]) / 2
-    # The axis permutation reflects the STL, as does reversing the depth axis.
-    # The two reflections preserve face winding. Recompute normals after scaling.
-    shaped = trimesh.Trimesh(vertices=vertices, faces=original.faces, process=False)
+
+    def in_station(source):
+        vertices = source[:, [2, 1, 0]].copy() / 1000.0
+        vertices[:, 0] = np.interp(vertices[:, 0], [lo[0], hi[0] - .00635, hi[0]],
+                                   [face + front, face + plate, face])
+        vertices[:, 1] += taped["hinge_pin_to_bar_centre_m"] - (lo[1] + hi[1]) / 2
+        vertices[:, 2] += taped["floor_to_bar_middle_m"] - (lo[2] + hi[2]) / 2
+        return vertices
+
+    # Swapping X/Z and reversing depth gives a proper rotation before scaling.
+    shaped = trimesh.Trimesh(vertices=in_station(original.vertices), faces=original.faces, process=False)
     positions = shaped.triangles.reshape(-1, 3)
     normals = np.repeat(shaped.face_normals, 3, axis=0)
     faces = np.arange(len(positions)).reshape(-1, 3)
     part = next(part for part in station.parts if part["name"] == "handle_bar")
     part["mesh"] = mesh(positions, normals, positions[:, 1:], faces)
-    # Keep the independently dimensioned plate box for contact. The CAD already
-    # contains the visible plate, so the proxy must be invisible.
-    next(part for part in station.parts if part["name"] == "handle_plate")["render"] = False
+    plate_part = next(part for part in station.parts if part["name"] == "handle_plate")
+    plate_part["render"] = False
+
+    if hull_directory:
+        hulls = sorted(hull_directory.glob("*.obj"))
+        if not hulls:
+            raise ValueError(f"No REPLAY1 contact hulls at {hull_directory}")
+        plate_part["geoms"] = []
+        part["geoms"] = []
+        part["collision_meshes"] = {}
+        for path in hulls:
+            name = f"handle_hull_{path.stem}"
+            hull = trimesh.load_mesh(path)
+            part["collision_meshes"][name] = (in_station(hull.vertices), hull.faces)
+            part["geoms"].append(dict(type="mesh", mesh=name, friction=(.35, .005, .0001)))
 
 
 def poses(config, fridge):
@@ -131,6 +146,9 @@ def part_groups(station, body, motion_body, assets, directory):
             ET.SubElement(parent, "geom", name=name + "_visual", mesh=name + "_visual", type="mesh",
                           contype="0", conaffinity="0", mass="0", group="4" if station.name == "chair" else "2",
                           **visual_finish)
+        for name_mesh, (vertices, faces) in part.get("collision_meshes", {}).items():
+            ET.SubElement(assets, "mesh", name=name_mesh, vertex=fmt(vertices.ravel()),
+                          face=" ".join(str(int(i)) for i in faces.ravel()))
         for index, geom in enumerate(part["geoms"]):
             suffix = "" if len(part["geoms"]) == 1 else f"_{index}"
             ET.SubElement(parent, "geom", name=name + suffix, rgba=rgba, group="3",
@@ -225,6 +243,16 @@ def add_station(root, station, directory, pose, dynamics):
         (source if collider in source else door).remove(collider)
     door.find("joint").attrib.update({name: fmt(value) for name, value in dynamics.get("hinge", {}).items()})
     part_groups(station, source, door, root.find("asset"), directory)
+    if station.name == "fridge":
+        # The simplified shell boxes have no hinge relief and otherwise bind
+        # against their own door around 9.46 degrees. Keep the shell collidable
+        # for the hand, and keep door-to-stand/cabinet collision enabled.
+        shell = ET.SubElement(source, "body", name="fridge_shell_collision")
+        for geom in source.findall("geom"):
+            if geom.get("group") == "3" and geom.get("name").startswith("carcass_"):
+                source.remove(geom)
+                shell.append(geom)
+        ET.SubElement(root.find("contact"), "exclude", body1=station.door_body, body2="fridge_shell_collision")
     if "effective_door_mass_kg" in dynamics:
         for geom in door.findall("geom"):
             mass = dynamics["effective_door_mass_kg"] if geom.get("name") == "door_slab" else 0.
@@ -327,7 +355,8 @@ def build(config_path, output, arm_asset_root):
             spec["estimated"].update(handle["contact_dimensions_m"])
         station = BUILDERS[builder](spec)
         if handle:
-            printed_handle(station, REPO / handle["stl"])
+            hull_dir = REPO / handle["collision_hulls"] if "collision_hulls" in handle else None
+            printed_handle(station, REPO / handle["stl"], hull_dir)
         station.parts = [part for part in station.parts if part["name"] != "floor" and not part["name"].startswith("room_")]
         if name == "microwave":
             for part in station.parts:

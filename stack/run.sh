@@ -94,6 +94,11 @@ case_file = Path(sys.argv[2]).with_name("replay-case.json")
 case = json.loads(case_file.read_text()) if case_file.is_file() else {}
 if case and not state:
     state = {"arm_joints_rad": [math.radians(x) for x in case["start_joints_deg"]]}
+if case.get("proven_seed"):
+    # The chair had an existing successful grasp to try first. Replan and
+    # validate every leg normally with that same ordering input.
+    seed = Path(sys.argv[2]).parent / "data" / "proven_opens.json"
+    seed.write_text(json.dumps([case["proven_seed"]]) + "\n")
 episode = dict(
     start_state=state or None,
     geometry={"hinge_along_door_m": params["hinge_along_door_m"]},
@@ -162,7 +167,7 @@ nice -n 10 docker run --rm --name "$name" "${transport[@]}" --ipc shareable --pu
     -e ROS_DOMAIN_ID=46 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
     -e HOME=/run-ws13 -e ROS_LOG_DIR=/run-ws13/ros -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
     -e KINOVA_SIM_PHYSICS_SOCKET=/run-ws13/device.sock -e PYTHONDONTWRITEBYTECODE=1 \
-    -e "WS13_STAGE_VIZ=${WS13_STAGE_VIZ:-0}" -e "WS13_PERSIST=${WS13_PERSIST:-0}" -e "WS13_DETECTIONS=$detections" -e "WS13_MODE=$mode" -e "WS13_RT_CPU=$rt_cpu" -e "WS13_ACTION_ENDPOINT=${WS13_ACTION_ENDPOINT:-/rammp_orchestrator/execute_action}" \
+    -e "WS13_CONTACT_DETECTION=${WS13_CONTACT_DETECTION:-observe}" -e "WS13_STAGE_VIZ=${WS13_STAGE_VIZ:-0}" -e "WS13_PERSIST=${WS13_PERSIST:-0}" -e "WS13_DETECTIONS=$detections" -e "WS13_MODE=$mode" -e "WS13_RT_CPU=$rt_cpu" -e "WS13_ACTION_ENDPOINT=${WS13_ACTION_ENDPOINT:-/rammp_orchestrator/execute_action}" \
     -v "$run:/run-ws13" -v "$stage/runtime:/runtime:ro" -v "$capability:/repo:ro" \
     -v "$stage/deployment/config/robots/gen_1_5:/config/robot:ro" \
     -v "$here:/stack:ro" -v "$repo/ws11-fridge/cam:/cam:ro" \

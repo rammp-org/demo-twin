@@ -72,6 +72,21 @@ without reference annotations, `sim check open-004-full` extracted nine
 RGB-D frames and 427 swing samples. It outputs the images with depth and
 closed-door model render pairs. Add an annotation JSON to score pixel edges.
 
+With the GPU host running its cuRobo socket peer, the powered launch was
+`ws13-sim/bin/sim up --planner desktop` followed by
+`ws13-sim/bin/sim goal open-004`. The original speed-1 chair goal completed
+all motion stages. The end of the command output was:
+
+```text
+{'ros_status': 4, 'result_status': 0, 'error_code': '', 'recoverable': False, 'suggestions': []}
+MuJoCo door at result: 87.61° (plant time 66.74 s)
+Run folder: /tmp/ws13-sim2/run.Z9mRdUET/data/runs/20261201_093755_open
+09:39:04 INFO PUSH-OPEN DONE
+Foxglove → Open local file → /tmp/ws13-sim2/play/20261201_093755_open-6dd2659723d4.mcap
+pgrep: no simulation device or camera for /tmp/ws13-sim2/run.Z9mRdUET
+docker ps: no simulation containers for /tmp/ws13-sim2/run.Z9mRdUET
+```
+
 ## Accuracy after each change
 
 | Measurement | SIM1 | Height only | Height plus Handle5 CAD |
@@ -97,8 +112,10 @@ The real printed handle's local CAD is 247.65 mm tall and 63.5 mm wide. SIM1's
 model used a 275 × 85 mm plate and added rounded ends to the taped 215.9 mm
 straight section. That produced a 271 mm overall bar/contact envelope.
 SIM2 uses the deployed Handle5 STL for rendering with the 81 mm taped
-front standoff and 12.7 mm taped plate. The reduced contact boxes use the
-25.4 mm CAD bar width and 19.1 mm taped bar thickness. The STL is
+front standoff and 12.7 mm taped plate. The initial
+contact boxes used the 25.4 mm CAD bar width and 19.1 mm taped bar thickness.
+The final physics also uses the 16 convex contact hulls from the REPLAY1
+bench. The hulls use the same station transform as the visual CAD. The STL is
 `b530b3510c77cb59ed60929c0d3aa7dd9a42bc507e3a2d2aecba3f17968a9596`.
 In the open-003 wrist comparison the complete visible handle extends roughly
 187 pixels vertically on the recording. The old model extends 211 pixels and
@@ -151,33 +168,99 @@ The stack independently records contact force in `hand.npz` beside
 
 ## Powered open
 
-CPU preflight reached world update after both live-depth fits agreed.
-`/rammp_curobo/set_world` was unavailable in the CPU-only graph. It submitted
-zero plans and refused before motion. The recorded-mask stack preflight read z = 311.0 mm after two archived looks. The geometry-mask accuracy
-numbers in the table use a different mask on the same simulated depth. The
-archived mask can cover mismatched pixels, so the accuracy numbers do not
-imply sub-millimetre parity under the recorded-mask configuration.
-The GPU route places the planner ROS
-adapter in the simulated graph and sends requests through a forwarded Unix
-socket. The [stack guide](stack/README.md) contains WSL2 and RTX 5090 setup.
+The sim used the production Kinova driver and the fridge capability with
+VIZ1 hooks. The recorded masks consumed live twin depth. The production
+fridge action received the unchanged chair goal JSON directly, with the
+base parked and arbitration disabled in the sim graph. The cuRobo core
+ran in one RTX 3090 container after 04:30 EST and served the real action
+and world requests over the forwarded Unix socket. Live SAM 3 and the
+orchestrator are separate host paths. [GPU and WSL2 setup](stack/README.md)
 
-The real speed-1 run recorded 32.9 s plan, 5.5 s approach, 8.3 s held pull to
-45°, and 21.9 s after release through push. The logged held hinge was
-[x = 0.088, y = 0.360] m on the per-run comparison frame, with 1.3 mm radial
-RMS. Use those figures only once corresponding simulated stages are logged.
+The active archived-mask perception read z = 311.0 mm after agreement. The
+sub-millimetre wrist-fit residuals above come from a geometry mask on the
+same rendered depth. The real archive mask can still cover mismatched pixels.
 
-The ROS-to-planner adapter passed a local socket transport check on muk.
-The probe logged `model 0`, `world 5`, and `world 1`, including the original
-fridge collision world and the restore. Its intentional refusal exercised
-the error path before motion. The live benchmark cuRobo backend remains
-subject to the 04:30 EST desktop window.
+### What changed during the run
 
-Foxglove Web reached its sign-in gate in Chrome on muk. The workspace has no
-signed-in Foxglove session available for a layout import test.
+The first two attempts inherited the staged SIM1 side-grasp setting. The
+first stopped on driver contact enforcement during the pull. The second,
+with the recorded chair's contact-observe setting, lost the grip and
+stopped short in the push. Loading the recorded `auto` grasp and its
+previously successful seed reproduced the chair's front candidate.
+That third attempt and the hull-only retry both slipped near 9.46° of
+physical door travel and reached `PATH_TOLERANCE_VIOLATED` during the push.
+The node inferred about 46° from the moving hand. MuJoCo and the jaw
+showed the door and hand separating.
+
+A parked-arm MuJoCo collision sweep reproduced the hard stop at **9.46°**.
+The approximate left carcass collider contacted its own slab and trim
+where the hinge relief should be. The final model excludes the door against
+its own shell colliders, matching the REPLAY1 treatment of this mating
+pair. Door-to-cabinet and arm-to-shell contacts remain enabled. The same
+sweep found no enabled fridge-door contact over 0–120° and **24.3 mm**
+minimum cabinet clearance. The microwave still has a separate internal
+shell/frame contact at 40° in the sweep.
+
+### Completed open-004
+
+The final run picked the same +25° front grasp, hand up, 8 cm line-up and
+45° held pull as the chair. The preflight accepted 16 cuRobo plans in both
+runs. Simulation reused its prevalidated post-release route. The chair
+replanned after release.
+
+| Capability timing span | Chair open-004 | SIM2 |
+| --- | ---: | ---: |
+| Initial observation | 2.54 s | 1.17 s |
+| Preflight search | 32.86 s | 24.69 s |
+| Approach | 5.89 s | 5.84 s |
+| Jaw close | 1.19 s | 0.85 s |
+| Impedance pull | 8.91 s | 8.84 s |
+| Release | 1.79 s | 1.81 s |
+| Reentry planning | 30.01 s | 0.00 s |
+| Back-off, round the door, and push | 22.35 s | 23.88 s |
+
+| Measured result | Chair open-004 | SIM2 |
+| --- | ---: | ---: |
+| Fitted hinge in arm_mount XY | [0.7767, 0.3993] m | [0.7839, 0.4024] m |
+| Held-arc radius / fit RMS | 0.382 m / 1.3 mm | 0.385 m / 0.1 mm |
+| Held swing angle inferred from hand | 45.7° | 45.2° |
+| Tangential seal peak | 30.2 N | 28.2 N |
+| Running opening / radial-away force | 2.28 / −9.48 N | 0.95 / −2.08 N |
+| Final independent door angle | Visually open, angle unmeasured | 87.61° |
+
+The SIM2 seal figure is a 51 ms moving mean of the summed hand-to-door
+contact forces projected into the opening direction during the initial
+breakaway. The running comparison uses the available held pull and, on
+SIM2, the 10°–38° window. The chair values come from REPLAY1's
+baseline-corrected wrist wrench. The radial load remains too small for
+force parity. The SIM2 hinge reached a physical peak and settled angle
+of 87.61° against the commanded 90°. The hand withdrew to 84.9 mm
+from the physical door. Its jaw held at about 0.74 through the pull before
+opening for the push.
+
+The result JSON, full contact trace and VIZ1 outputs live on muk under
+`/tmp/ws13-sim2/run.Z9mRdUET`. The device writes `trace.npz` and `hand.npz`
+at graph disconnect. The recorded chair reference is
+`/tmp/ws13-sim2/replay1/cases/open-004.json`.
+
+### Verification and cleanup
+
+All powered attempts used the same planner process, with a 4,096 MiB Torch
+allocator cap and **1,196 MiB** peak sampled total process usage. No other
+compute process or WS11 container was present at launch. The GPU process
+and SSH forward ended after the successful attempt. The final `pgrep`
+and `docker ps` checks on both hosts found no WS13 graph, C++ driver, device,
+camera renderer, GPU planner or tunnel left running. The stale Unix socket
+pathname was removed once its listener had exited.
+
+Foxglove Web reached its sign-in gate in Chrome on muk. The six recordings
+were decoded with the ROS 2 MCAP reader, including every VIZ1 stage channel.
+The interactive import remains unverified.
 
 ## RAMMS
 
-The corrected kitchen exported its assets and prepared the RAMMS editor
-capture bundle at `/tmp/ws13-sim2/ramms` on muk. The existing WS11 editor
-launcher budgets about 7 GB of GPU memory. Desktop RAMMS capture requires a
-verified configuration within the 6 GB limit.
+The corrected kitchen exported assets and prepared the CPU-side RAMMS editor
+capture bundle at `/tmp/ws13-sim2/ramms` on muk. The existing WS11 desktop editor
+launcher budgets about 7 GB of GPU memory, above this task's 6 GB ceiling.
+RAMMS capture and the three photo-versus-render panels remain pending a
+compatible render host. No RAMMS editor was started for this task.

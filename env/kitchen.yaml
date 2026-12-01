@@ -7,6 +7,7 @@ stations:
     source: "11-30 tape and photo estimates, annotated in the referenced spec."
     printed_handle:
       stl: ws13-sim/env/assets/RAMMP.Fridge.Handle5.STL
+      collision_hulls: ws13-sim/env/assets/handle_hulls # 16 convex parts from REPLAY1's v5 bench
       source: "Printed Handle5 from the deployed ws11/tue fridge detector. CAD width and height, 11-30 taped front standoff and plate depth."
       contact_dimensions_m:
         bar_width_m: 0.0254

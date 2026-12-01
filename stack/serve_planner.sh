@@ -15,6 +15,17 @@ name=ws13-planner-${work##*.}
 echo "Planner scratch: $work"
 mkdir -p "$work/cache" "$work/tmp"
 tunnel=
+remove_stale_tunnel() {
+    # The inbound sshd can leave its Unix socket pathname after disconnect.
+    # Keep a live listener untouched if a replacement is already using it.
+    ssh -T -o BatchMode=yes -o UpdateHostKeys=no "$WS13_PLANNER_FORWARD_HOST" \
+        bash -s -- "$WS13_PLANNER_FORWARD_SOCKET" <<'REMOTE'
+socket=$1
+if [[ -S $socket ]] && ! ss -Hxl | grep -F -- "$socket" >/dev/null; then
+    rm -- "$socket"
+fi
+REMOTE
+}
 cleanup() {
     if [[ -n $tunnel ]]; then kill -TERM "$tunnel" 2>/dev/null || true; fi
     docker stop -t 2 "$name" >/dev/null 2>&1 || true
@@ -22,7 +33,10 @@ cleanup() {
         kill -TERM "$monitor" 2>/dev/null || true
         wait "$monitor" 2>/dev/null || true
     fi
-    if [[ -n $tunnel ]]; then wait "$tunnel" 2>/dev/null || true; fi
+    if [[ -n $tunnel ]]; then
+        wait "$tunnel" 2>/dev/null || true
+        remove_stale_tunnel || true
+    fi
     if [[ -n ${launcher:-} ]]; then wait "$launcher" 2>/dev/null || true; fi
     docker ps --filter "name=$name" --format '{{.Names}}'
     pgrep -af "[g]pu_planner.py.*$name|[s]sh.*$work/$name.sock" || true
@@ -93,6 +107,9 @@ done
 echo "Planner ready at $work/$name.sock ($name)"
 if [[ -n ${WS13_PLANNER_FORWARD_HOST:-} ]]; then
     : "${WS13_PLANNER_FORWARD_SOCKET:?Set the socket path on muk}"
+    [[ $WS13_PLANNER_FORWARD_SOCKET =~ ^/[a-zA-Z0-9_./-]+$ ]] ||
+        { echo "Use an absolute forward socket path without shell metacharacters." >&2; exit 2; }
+    remove_stale_tunnel
     ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o UpdateHostKeys=no \
         -R "$WS13_PLANNER_FORWARD_SOCKET:$work/$name.sock" "$WS13_PLANNER_FORWARD_HOST" &
     tunnel=$!

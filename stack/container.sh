@@ -31,7 +31,8 @@ if [[ $WS13_DETECTIONS == recorded ]]; then
     done
 fi
 spawn arm "$driver" --sim --rt-priority 0 --cpu "$WS13_RT_CPU" --ros-args \
-    --params-file /config/robot/arm_presets.yaml -p "arbitration_mode:=$arbitration"
+    --params-file /config/robot/arm_presets.yaml -p "arbitration_mode:=$arbitration" \
+    -p "contact_detection:=$WS13_CONTACT_DETECTION"
 spawn peers python3 /stack/ros_peers.py /run-ws13 /run-ws13/kitchen.json /config/robot "${peers[@]}"
 if [[ $WS13_MODE == planner-rpc ]]; then
     spawn planner python3 /run-ws13/planner_rpc_ros.py

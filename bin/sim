@@ -255,7 +255,7 @@ PYTHON
         latest=$(find "$run/data" -name console.log -newer "$run/goal.started" -printf '%T@ %p\n' | sort -rn | awk 'NR == 1 { sub(/^[^ ]+ /, ""); print }')
         if [[ -n $latest ]]; then
             echo "Run folder: ${latest%/*}"
-            grep -E 'look [1-9]:|detections agree|hinge:|world|plan:|planning:|approach:|gripper after close|swing:|SWING|released:|PUSH-OPEN|ERROR|WARN' "$latest" || true
+            grep -E 'look [1-9]:|detections agree|hinge:|hinge from|plan:|planning:|open preflight|approach:|gripper after close|swing:|SWING|released:|off the handle|PUSH-OPEN|OPEN STOPPED|OPEN OK|no /rammp_curobo|stopped:|refused' "$latest" || true
         fi
         if [[ -n $latest && -f ${latest%/*}/bag/metadata.yaml ]]; then
             "$0" play "${latest%/*}" || echo "Open ${latest%/*}/bag directly for the recorded goal."

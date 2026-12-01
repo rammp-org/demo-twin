@@ -84,13 +84,22 @@ def clearance(model, data):
     for joint, door_geoms in doors.items():
         contacts = [i for i in range(model.ngeom) if model.geom(i).name.startswith(fixtures[joint]) and model.geom_contype[i]]
         section = []
+        physical_contact = None
+        door_set = set(door_geoms)
         for degrees in range(0, 121, 2):
             data.joint(joint).qpos[:] = math.radians(degrees)
             mj.mj_forward(model, data)
             gap = min(mj.mj_geomDistance(model, data, a, b, 1, None) for a in door_geoms for b in contacts)
             section.append((gap, degrees))
+            if physical_contact is None:
+                for contact in data.contact:
+                    a, b = contact.geom
+                    if contact.dist < -1e-5 and (a in door_set) != (b in door_set):
+                        physical_contact = dict(at_deg=degrees, geoms=[model.geom(a).name, model.geom(b).name])
+                        break
         results[joint] = dict(min_clearance_mm=float(min(section)[0] * 1000), at_deg=min(section)[1],
-                              first_contact_deg=next((angle for gap, angle in section if gap <= 0), None))
+                              first_contact_deg=next((angle for gap, angle in section if gap <= 0), None),
+                              first_enabled_physics_contact=physical_contact)
         data.joint(joint).qpos[:] = 0.
     return results
 

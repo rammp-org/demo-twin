@@ -164,3 +164,10 @@ The muk setup stages the VIZ1 capability at revision `8fb3609` under
 along with ROS logs, joint states and hand wrench. `sim goal` prints the run
 folder and exports the bag to the combined Foxglove layout. The layout's
 **VIZ1 stage views** tab uses the original viewer panels.
+
+The completed speed-1 open on the isolated muk graph used the chair's
+contact `observe` mode, the case's `auto` grasp, and its recorded front-grasp
+seed in the fridge node's ordinary grasp history. Every leg still goes
+through the normal planning and validation. The simulation action ran
+through release and push, with a measured MuJoCo terminal angle of 87.61°.
+[Powered result and trace](../REPORT_SIM2.md#powered-open)
