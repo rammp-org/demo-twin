@@ -1,0 +1,63 @@
+# Metres unless named otherwise. World = fridge station, floor below hinge pin,
+# +x out of the closed door, +y from hinge to handle, +z up.
+# Imported YAML sections preserve upstream field-by-field provenance.
+stations:
+  fridge: {spec: ws11-fridge/scene/fridge_cabinet.yaml, source: "11-30 tape and photo estimates, annotated in the referenced spec"}
+  microwave: {spec: ws11-fridge/scene/microwave_counter.yaml, source: "11-30 tape and photo placeholders, annotated in the referenced spec"}
+  fridge_dynamics:
+    # REPLAY1 can set MJCF hinge damping/frictionloss here and identify its fit.
+    # Seal breakaway and speed dependence belong to the simulation driver.
+    hinge: {}
+    source: "Uncalibrated. Default MJCF mass/friction inherited from WS11 scene builder pending REPLAY1."
+    driver: {}
+room_layout_placeholder:
+  source: "PLACEHOLDER pending room survey. Layout, wall thickness and lights inherit the fridge station's illustrative room."
+  # Provisional layout fit to the REAL1 open-003 scene camera. The counter itself abuts the fridge stile;
+  # the microwave sits farther to the right, and its front is set back from the counter edge.
+  microwave_xyz_m: [-0.11, 1.25, 0]
+  microwave_station_overrides:
+    counter_left_to_microwave_m: 0.73
+    counter_front_to_door_face_m: 0.13
+    counter_height_m: 0.80
+    lower_shelf_top_m: 0.50
+  microwave_yaw_deg: 0
+  whole_view: {eye: [2.7, -2.1, 2.0], target: [0.1, 0.58, 0.9], size: [1000, 700], fov_deg: 65, door_deg: 0}
+chair:
+  arm_model: gen3_2f85/gen3_2f85_fixed.xml  # RAMMS asset tree, Kinova Gen3 and Robotiq 2F-85
+  platform_visual_model: rammp_gen1/rammp_gen1_powered_front.xml # RAMMS Gen1 CAD stand-in for Gen1.5 base
+  platform_visual_reflect_y: true # seat mount is on the opposite side in the CAD asset
+  collision_layers:
+    - ws11-fridge/h-gen15/layer_mebot_seat.yaml       # Gen1.5 chair scan
+    - ws11-fridge/h-gen15/layer_mebot_platform.yaml   # MEBot URDF envelope
+  arm_base_rpy_deg: [0, 30, 0]     # gen_1_5/mount.yaml: measured installed plate
+  flange_from_bracelet_xyz_m: [0, 0, -0.061525]  # gen_1_5/curobo/arm_kinematics.json
+  flange_from_bracelet_rpy_deg: [180, 0, 0]      # same
+  tool_from_flange_xyz_m: [0, 0, 0.134]         # same
+  gripper_mount_in_bracelet_m: [0, 0, -0.082525] # bench v5/world.py, includes calibrated 14 mm sensor puck
+  puck_radius_m: 0.035            # bench proxy
+  puck_length_m: 0.014            # deployed kinematics
+  effort_nm: [39, 39, 39, 39, 9, 9, 9]  # bench v5/world.py, limits used by rehearsal
+  timestep_s: 0.004166666666666667       # bench physics at 240 Hz
+  park:
+    source: "11-30 look-pose-20261130.yaml. The recorded detector position is interpreted at the front surface of the bar."
+    bar_front_in_arm_mount_m: [0.6822, 0.0381, 0.3059]
+    door_normal_arm_mount_yaw_deg: 0.30 # signed toward robot left from straight ahead (into fridge)
+    look_joints_rad: [1.15122, -0.86254, -2.14326, -2.27853, 2.30541, 1.82422, 0.07330]
+    # Registration implies higher mount than the unpadded drive-wheel layer.
+    # Display/collision proxy floor registration keeps the lowest wheel box at z=0.
+    platform_floor_registration: true
+cameras:
+  mounts: ws11-fridge/monday-next/chair-state-20261130/cameras.yaml # real Gen1.5 extrinsics
+  intrinsics_source: "open-004-speed10-203223 /{scene,wrist}_camera/color/camera_info; same K and optical TF in open-003"
+  optical_rpy_deg: [-90, 0, -90] # OAK body -> color optical rotation from recorded /tf_static; zero translation
+  scene:
+    frame_id: scene_camera_color_optical_frame
+    size: [640, 400]
+    K: [[283.7750549316406, 0, 316.8430480957031], [0, 283.6971130371094, 196.45135498046875], [0, 0, 1]]
+  wrist:
+    frame_id: wrist_camera_color_optical_frame
+    size: [640, 400]
+    K: [[398.44305419921875, 0, 337.9923095703125], [0, 398.3498229980469, 203.1536102294922], [0, 0, 1]]
+appearance:  # sRGB and roughness are approximate finishes from the chair photos and the bench model
+  chair_seat: {srgb: "#292E38", roughness: 0.75}
+  chair_platform: {srgb: "#454650", roughness: 0.65}

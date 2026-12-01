@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Compose the WS11 station geometry with the deployed Gen1.5 kinematic frames."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+import mujoco as mj
+import numpy as np
+from scipy.spatial.transform import Rotation
+import yaml
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / "ws11-fridge/scene"))
+from build import BUILDERS, room_floor
+from stationlib import Station, box, cylinder, mesh, srgb, texture
+
+GL_FROM_OPTICAL = np.diag([1, -1, -1])
+
+
+def fmt(values):
+    return " ".join(f"{x:.12g}" for x in np.atleast_1d(values))
+
+
+def quat(rotation):
+    return fmt(np.roll(Rotation.from_matrix(rotation).as_quat(), 1))
+
+
+def transform(xyz, rotation):
+    result = np.eye(4)
+    result[:3, :3] = rotation
+    result[:3, 3] = xyz
+    return result
+
+
+def rpy(values):
+    return Rotation.from_euler("xyz", values, degrees=True).as_matrix()
+
+
+def read(path):
+    return yaml.safe_load(Path(path).read_text())
+
+
+def poses(config, fridge):
+    height = fridge["taped"]["floor_to_bar_middle_m"]
+    bar_front = [fridge["taped"]["hinge_pin_behind_front_face_m"] + fridge["taped"]["door_face_to_bar_front_m"],
+                 fridge["taped"]["hinge_pin_to_bar_centre_m"], height]
+    park = config["chair"]["park"]
+    # +X in arm_mount points toward the fridge, with the same vertical as world.
+    rotation = rpy([0, 0, 180 - park["door_normal_arm_mount_yaw_deg"]])
+    xyz = bar_front - rotation @ park["bar_front_in_arm_mount_m"]
+    park_matrix = transform(xyz, rotation)
+    mounts = read(REPO / config["cameras"]["mounts"])["mounts"]["ros__parameters"]
+    camera_matrices = {}
+    for name in ("scene", "wrist"):
+        mount = mounts[name + "_camera"]
+        camera_matrices[name] = transform(
+            mount["xyz"], Rotation.from_quat(mount["quat_xyzw"]).as_matrix() @ rpy(config["cameras"]["optical_rpy_deg"]))
+    return park_matrix, camera_matrices
+
+
+def model_camera(parent, name, pose, spec):
+    size, K = spec["size"], np.asarray(spec["K"])
+    # MuJoCo's principalpixel is an offset from the middle of the sensor.
+    ET.SubElement(parent, "camera", name=name, pos=fmt(pose[:3, 3]),
+                  quat=quat(pose[:3, :3] @ GL_FROM_OPTICAL), resolution=fmt(size),
+                  sensorsize=fmt(size), focalpixel=fmt([K[0, 0], K[1, 1]]),
+                  principalpixel=fmt(np.asarray(size) / 2 - K[:2, 2]))
+
+
+def part_groups(station, body, motion_body, assets, directory):
+    texture_dir = directory / "textures"
+    texture_dir.mkdir(parents=True, exist_ok=True)
+    materials = {}
+    directory.mkdir(parents=True, exist_ok=True)
+    for part in station.parts:
+        name = part["name"]
+        parent = motion_body if part["body"] == "door" else body
+        material = station.materials[part["material"]]
+        rgba = fmt([*srgb(material["srgb"]), material.get("opacity", 1)])
+        mesh = part["mesh"]
+        if part.get("render", True) and np.linalg.matrix_rank(mesh["v"] - mesh["v"].mean(axis=0), tol=1e-6) == 3:
+            key = part["material"]
+            if "texture" in material and key not in materials:
+                name_material = station.name + "_" + key
+                file = texture_dir / (name_material + ".png")
+                texture(material["texture"], material["srgb"], file)
+                ET.SubElement(assets, "texture", type="2d", name=name_material, file=str(file))
+                ET.SubElement(assets, "material", name=name_material, texture=name_material,
+                              specular=".15", shininess=".15", texuniform="false")
+                materials[key] = name_material
+            # Separate exact surface mesh from convex approximations used by physics.
+            obj = directory / (name + ".obj")
+            with obj.open("w") as stream:
+                stream.writelines("v " + fmt(v) + "\n" for v in mesh["v"])
+                stream.writelines("vt " + fmt(uv) + "\n" for uv in mesh["uv"] / material.get("tile_m", 1))
+                stream.writelines("vn " + fmt(normal) + "\n" for normal in mesh["n"])
+                stream.writelines("f " + " ".join(f"{i}/{i}/{i}" for i in f + 1) + "\n" for f in mesh["f"])
+            ET.SubElement(assets, "mesh", name=name + "_visual", file=str(obj))
+            visual_finish = {"material": materials[key]} if key in materials else {"rgba": rgba}
+            ET.SubElement(parent, "geom", name=name + "_visual", mesh=name + "_visual", type="mesh",
+                          contype="0", conaffinity="0", mass="0", group="4" if station.name == "chair" else "2",
+                          **visual_finish)
+        for index, geom in enumerate(part["geoms"]):
+            suffix = "" if len(part["geoms"]) == 1 else f"_{index}"
+            ET.SubElement(parent, "geom", name=name + suffix, rgba=rgba, group="3",
+                          **{key: value if isinstance(value, str) else fmt(value) for key, value in geom.items()})
+
+
+def material_for(station, model, geom_id):
+    material_id = model.geom_matid[geom_id]
+    color = model.geom_rgba[geom_id] if material_id < 0 else model.mat_rgba[material_id]
+    srgb_hex = "#" + "".join(f"{int(round(channel * 255)):02X}" for channel in color[:3])
+    material = srgb_hex[1:]
+    station.materials.setdefault(material, {"srgb": srgb_hex, "roughness": .40, "opacity": float(color[3])})
+    return material
+
+
+def compiled_shape(model, data, geom_id, xyz, axes):
+    """Convert a compiled geom to the requested local frame."""
+    position = axes.T @ (data.geom_xpos[geom_id] - xyz)
+    rotation = axes.T @ data.geom_xmat[geom_id].reshape(3, 3)
+    mesh_id = model.geom_dataid[geom_id]
+    if mesh_id >= 0 and model.geom_type[geom_id] == mj.mjtGeom.mjGEOM_MESH:
+        va, vn = model.mesh_vertadr[mesh_id], model.mesh_vertnum[mesh_id]
+        fa, fn = model.mesh_faceadr[mesh_id], model.mesh_facenum[mesh_id]
+        na, nn = model.mesh_normaladr[mesh_id], model.mesh_normalnum[mesh_id]
+        faces = model.mesh_face[fa:fa + fn]
+        coords = model.mesh_vert[va:va + vn][faces].reshape(-1, 3)
+        normals = model.mesh_normal[na:na + nn][model.mesh_facenormal[fa:fa + fn]].reshape(-1, 3)
+        local_faces = np.arange(len(coords)).reshape(-1, 3)
+        if np.linalg.det(axes) < 0:
+            local_faces = local_faces[:, ::-1]
+        return mesh(coords @ rotation.T + position, normals @ rotation.T,
+                    np.zeros((len(coords), 2)), local_faces)
+    radius, half_length = model.geom_size[geom_id, :2]
+    half = rotation[:, 2] * half_length
+    return cylinder(position - half, position + half, radius, 32)
+
+
+def arm_visuals(model):
+    robot = Station("arm", {"materials": {}}, None, None)
+    data = mj.MjData(model)
+    mj.mj_forward(model, data)
+    for geom_id in range(model.ngeom):
+        body_id = model.geom_bodyid[geom_id]
+        body_name = model.body(body_id).name
+        if model.geom_group[geom_id] != 4 or body_name == "chair":
+            continue
+        shape = compiled_shape(model, data, geom_id, data.xpos[body_id], data.xmat[body_id].reshape(3, 3))
+        robot.add(f"arm_{geom_id}_{body_name}", body_name, material_for(robot, model, geom_id), shape, geoms=None)
+    return robot
+
+
+def platform_visuals(proxy, asset, config, park):
+    """Use the RAMMS Gen1 base CAD at its rest pose. Retain Gen1.5 collision proxies."""
+    model = mj.MjModel.from_xml_path(str(asset))
+    data = mj.MjData(model)
+    mj.mj_forward(model, data)
+    chassis, arm = model.body("chassis").id, model.body("arm_base_link").id
+    import_ids = []
+    for geom_id in range(model.ngeom):
+        owner = model.geom_bodyid[geom_id]
+        if model.geom_group[geom_id] != 2 or model.body_rootid[owner] != chassis:
+            continue
+        while owner not in {arm, chassis}:
+            owner = model.body_parentid[owner]
+        if owner == chassis:
+            import_ids.append(geom_id)
+    origin = data.site("arm_mount").xpos
+    reflect_y = -1 if config["chair"]["platform_visual_reflect_y"] else 1
+    axes = np.diag([1., reflect_y, 1.])
+    shapes = [compiled_shape(model, data, geom, origin, axes) for geom in import_ids]
+    offset = -park[2, 3] - min(shape["v"][:, 2].min() for shape in shapes)
+    for geom_id, shape in zip(import_ids, shapes):
+        shape["v"][:, 2] += offset
+        proxy.add(f"wheelbase_{geom_id}", "fixed", material_for(proxy, model, geom_id), shape, geoms=None)
+
+
+def add_station(root, station, directory, pose, hinge_params):
+    source = ET.fromstring(station.mjcf()).find("worldbody/body")
+    source.set("pos", fmt(pose[:3, 3]))
+    source.set("quat", quat(pose[:3, :3]))
+    root.find("worldbody").append(source)
+    door = source.find("body")
+    for collider in source.findall("geom") + door.findall("geom"):
+        (source if collider in source else door).remove(collider)
+    door.find("joint").attrib.update({name: fmt(value) for name, value in hinge_params.items()})
+    part_groups(station, source, door, root.find("asset"), directory)
+
+
+def robot_model(config, arm_model, park, cameras):
+    root = ET.parse(arm_model).getroot()
+    root.set("model", "ws13_kitchen")
+    for tag in ("keyframe", "size"):
+        section = root.find(tag)
+        if section is not None:
+            root.remove(section)
+    for mesh in root.findall("asset/mesh"):
+        mesh.set("file", str(arm_model.parent / mesh.get("file")))
+    chair_config = config["chair"]
+    root.find("option").set("timestep", fmt(chair_config["timestep_s"]))
+    world = root.find("worldbody")
+    arm = world.find("body")
+    world.remove(arm)
+    chair = ET.SubElement(world, "body", name="chair", pos=fmt(park[:3, 3]), quat=quat(park[:3, :3]))
+    mount = ET.SubElement(chair, "body", name="arm_mount")
+    mount.append(arm)
+    arm.set("quat", quat(rpy(chair_config["arm_base_rpy_deg"])))
+    model_camera(mount, "scene_camera", cameras["scene"], config["cameras"]["scene"])
+
+    wrist = arm.find(".//body[@name='bracelet_link']")
+    for camera in wrist.findall("camera"):
+        wrist.remove(camera)
+    flange = ET.SubElement(wrist, "body", name="arm_end_effector_link",
+                           pos=fmt(chair_config["flange_from_bracelet_xyz_m"]),
+                           quat=quat(rpy(chair_config["flange_from_bracelet_rpy_deg"])))
+    model_camera(flange, "wrist_camera", cameras["wrist"], config["cameras"]["wrist"])
+    ET.SubElement(flange, "site", name="arm_tool_frame", pos=fmt(chair_config["tool_from_flange_xyz_m"]), rgba="0 0 0 0")
+    puck = chair_config["puck_length_m"] / 2
+    ET.SubElement(flange, "geom", name="puck_proxy", type="cylinder", pos=fmt([0, 0, puck]),
+                  size=fmt([chair_config["puck_radius_m"], puck]), rgba=".16 .16 .17 1", contype="0", conaffinity="0")
+    for default in root.findall(".//default"):
+        if default.get("class") in {"visual", "2f85_visual"}:
+            default.find("geom").set("group", "4")
+    flange.find("geom").set("group", "4")
+    wrist.find("body[@name='2f85_base_mount']").set("pos", fmt(chair_config["gripper_mount_in_bracelet_m"]))
+    actuators = root.find("actuator")
+    for number, max_effort in enumerate(chair_config["effort_nm"], 1):
+        joint = f"joint_{number}"
+        actuators.remove(actuators.find(f"general[@name='{joint}']"))
+        ET.SubElement(actuators, "motor", name=joint, joint=joint, forcerange=fmt([-max_effort, max_effort]))
+    return root, chair
+
+
+def chair_proxy(config, park):
+    proxy = Station("chair", {"materials": config["appearance"]}, None, None)
+    for name in config["chair"]["collision_layers"]:
+        layer = read(REPO / name)
+        kind = layer["layer"]
+        obstacles = layer["obstacles"]
+        offset_z = 0
+        if kind == "platform" and config["chair"]["park"]["platform_floor_registration"]:
+            lowest = min(item["position"][2] - item["dims"][2] / 2 for item in obstacles)
+            offset_z = -park[2, 3] - lowest
+        for item in obstacles:
+            xyz = np.asarray(item["position"]) + [0, 0, offset_z]
+            half = np.asarray(item["dims"]) / 2
+            proxy.add(f"chair_{kind}_{item['name']}", "fixed", f"chair_{kind}", box(xyz - half, xyz + half))
+            proxy.parts[-1]["render"] = kind != "platform"
+    return proxy
+
+
+def look_at(eye, target):
+    forward = np.subtract(target, eye, dtype=float)
+    forward /= np.linalg.norm(forward)
+    right = np.cross(forward, [0, 0, 1.])
+    right /= np.linalg.norm(right)
+    return transform(eye, np.column_stack([right, np.cross(forward, right), forward]))
+
+
+def add_view(world, name, spec, station_pose):
+    pose = station_pose @ look_at(spec["eye"], spec["target"])
+    width, height = spec["size"]
+    fovy = np.degrees(2 * np.arctan(height / width * np.tan(np.radians(spec["fov_deg"]) / 2)))
+    ET.SubElement(world, "camera", name=name, pos=fmt(pose[:3, 3]),
+                  quat=quat(pose[:3, :3] @ GL_FROM_OPTICAL), fovy=fmt(fovy))
+
+
+def build(config_path, output, arm_asset_root):
+    config = read(config_path)
+    output.mkdir(parents=True, exist_ok=True)
+    stations = {}
+    layout = config["room_layout_placeholder"]
+    for name, builder in zip(("fridge", "microwave"), ("fridge_cabinet", "microwave_counter")):
+        spec = read(REPO / config["stations"][name]["spec"])
+        if name == "microwave":
+            spec["placeholder"].update(layout["microwave_station_overrides"])
+            dz = spec["placeholder"]["counter_height_m"] - read(REPO / config["stations"][name]["spec"])["placeholder"]["counter_height_m"]
+            for view in spec["views"].values():
+                view["eye"][2] += dz
+                view["target"][2] += dz
+        station = BUILDERS[builder](spec)
+        station.parts = [part for part in station.parts if part["name"] != "floor" and not part["name"].startswith("room_")]
+        if name == "microwave":
+            for part in station.parts:
+                part["name"] = "microwave_" + part["name"]
+        stations[name] = station
+    fridge = stations["fridge"]
+    park, cameras = poses(config, fridge.config)
+    root, chair = robot_model(config, arm_asset_root / config["chair"]["arm_model"], park, cameras)
+    world, assets = root.find("worldbody"), root.find("asset")
+    visual = ET.SubElement(root, "visual")
+    ET.SubElement(visual, "global", offwidth="1280", offheight="1200")
+    ET.SubElement(visual, "map", znear=".005", zfar="10")
+    station_poses = {"fridge": np.eye(4), "microwave": transform(layout["microwave_xyz_m"], rpy([0, 0, layout["microwave_yaw_deg"]]))}
+
+    room_config = {key: fridge.config[key] for key in ("materials", "room")}
+    room = Station("room", room_config, None, None)
+    room_floor(room)
+    room_body = ET.SubElement(world, "body", name="room")
+    part_groups(room, room_body, None, assets, output / "mesh")
+    ET.SubElement(visual, "headlight", ambient=".32 .32 .32", diffuse=".2 .2 .2", specular=".01 .01 .01")
+    ET.SubElement(world, "light", pos=fmt(room_config["room"]["fill"][:3]), dir="-1 0 -.6",
+                  directional="true", castshadow="false", diffuse=".5 .5 .5", specular=".08 .08 .08")
+    proxy = chair_proxy(config, park)
+    platform_visuals(proxy, arm_asset_root / config["chair"]["platform_visual_model"], config, park)
+    part_groups(proxy, chair, None, assets, output / "mesh")
+    proxy.parts = [part for part in proxy.parts if part.get("render", True)]
+
+    for name, station in stations.items():
+        params = config["stations"]["fridge_dynamics"]["hinge"] if name == "fridge" else {}
+        add_station(root, station, output / "mesh", station_poses[name], params)
+        for view, spec in station.config["views"].items():
+            add_view(world, view, spec, station_poses[name])
+    add_view(world, "whole", layout["whole_view"], np.eye(4))
+
+    output_xml = output / "kitchen.xml"
+    ET.indent(root)
+    xml = ET.tostring(root, encoding="unicode")
+    model = mj.MjModel.from_xml_string(xml)
+    qpos = model.qpos0.copy()
+    for i, angle in enumerate(config["chair"]["park"]["look_joints_rad"], 1):
+        qpos[model.joint(f"joint_{i}").qposadr[0]] = angle
+    ET.SubElement(ET.SubElement(root, "keyframe"), "key", name="look", qpos=fmt(qpos))
+    ET.indent(root)
+    output_xml.write_text(ET.tostring(root, encoding="unicode") + "\n")
+
+    manifests = {}
+    for name, station in {**stations, "room": room, "chair": proxy, "arm": arm_visuals(model)}.items():
+        station.export(output / "ramms" / name, "/Game/WS13Kitchen/" + name)
+        manifests[name] = str(output / "ramms" / name / "manifest.json")
+    profile = dict(world_frame="fridge_hinge_floor", world_T_arm_mount=park.tolist(),
+                   arm_mount_T_scene_optical=cameras["scene"].tolist(), eef_T_wrist_optical=cameras["wrist"].tolist(),
+                   cameras={key: config["cameras"][key] for key in cameras}, look_joints_rad=config["chair"]["park"]["look_joints_rad"],
+                   stations={name: pose.tolist() for name, pose in station_poses.items()},
+                   room_layout_placeholder=layout, door_dynamics=config["stations"]["fridge_dynamics"],
+                   manifests=manifests, room=room_config["room"])
+    (output / "kitchen.json").write_text(json.dumps(profile, indent=2) + "\n")
+    print(output_xml)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=HERE / "kitchen.yaml")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--arm-assets", type=Path, required=True, help="RAMMS mujoco/ asset directory")
+    args = parser.parse_args()
+    build(args.config, args.out.resolve(), args.arm_assets.resolve())
+
+
+if __name__ == "__main__":
+    main()
