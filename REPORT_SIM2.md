@@ -15,13 +15,30 @@ ws13-sim/bin/sim check open-003
 `play` prints the MCAP to open and the ready-to-import Foxglove layout. The two
 columns put the recorded and twin wrist and scene cameras on one seekable
 clock, alongside joints, jaw, wrench when present, and the fridge node's log.
-On muk, exporting `open-001` yielded:
+All six recordings exported and passed ROS 2 MCAP decoding and CRC validation on muk. `play open-001` printed:
 
 ```text
+Node arm log alignment: -97 ms (tool RMS 0.1 mm)
 VIZ1 stages: 20261201_004345_open-stage.mcap, clock adjustment -5 h
 Foxglove → Open local file → /tmp/ws13-sim2/play/20261201_004345_open-b68258a87ff0.mcap
 Foxglove → Layouts → Import from file → /tmp/ws13-sim2/play/20261201_004345_open-b68258a87ff0.json
 ```
+
+| Recording | Real/twin wrist frame pairs | Real/twin scene frame pairs | Raw hand-wrench samples |
+| --- | ---: | ---: | ---: |
+| open-001 | 223 | 228 | — |
+| open-002 | 175 | 179 | — |
+| open-003 | 106 | 108 | — |
+| open-004 | 100 | 103 | — |
+| open-003-full | 1,225 | 1,837 | 5,955 |
+| open-004-full | 1,187 | 1,779 | 5,769 |
+
+For the four small bags, matching the tool trajectory in the arm log to bag
+TF shifted the arm-log clock by −89 to −97 ms from bag start and left a
+0.1–0.2 mm position residual at matched samples. VIZ1's standalone stage
+files assumed the chair log used Eastern time. The comparison aligns their
+stage messages and embedded header stamps to the bag clock with a −5 h
+correction. The original stage files are unchanged.
 
 All four small bags include both cameras and TF. All four lack joint states,
 jaw, wrench, and ROS log topics. Their run folders supply joints and jaw from
@@ -50,8 +67,10 @@ docker ps: no simulation containers for /tmp/ws13-sim2/run.OfRQApIQ
 ```
 
 `check` regenerated six real-versus-twin camera views, and the open-003
-reference extracted 392 tracked swing samples. For a new bag it shows paired
-RGB and depth. Add the annotation JSON to measure pixel edge errors.
+reference extracted 392 tracked swing samples. For a bag
+without reference annotations, `sim check open-004-full` extracted nine
+RGB-D frames and 427 swing samples. It outputs the images with depth and
+closed-door model render pairs. Add an annotation JSON to score pixel edges.
 
 ## Accuracy after each change
 
@@ -117,3 +136,10 @@ subject to the 04:30 EST desktop window.
 
 Foxglove Web reached its sign-in gate in Chrome on muk. The workspace has no
 signed-in Foxglove session available for a layout import test.
+
+## RAMMS
+
+The corrected kitchen exported its assets and prepared the RAMMS editor
+capture bundle at `/tmp/ws13-sim2/ramms` on muk. The existing WS11 editor
+launcher budgets about 7 GB of GPU memory. Desktop RAMMS capture requires a
+verified configuration within the 6 GB limit.
