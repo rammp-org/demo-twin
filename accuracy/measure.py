@@ -9,7 +9,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 
-COLORS = dict(door=(242, 100, 45), bar=(33, 230, 250), cabinet=(38, 210, 80), body=(230, 90, 225))
+COLORS = dict(door=(242, 100, 45), bar=(33, 230, 250), cabinet=(38, 210, 80), strip=(0, 180, 240), body=(230, 90, 225))
 
 
 def line_points(a, b, count=12):
@@ -31,8 +31,21 @@ def edges(bounds, handle_straight_m):
     outline = np.array((slab[0], trim[1]))
     lines = rect("door", front(outline, x=slab[1, 0]))
     lines["door.top"] = front(trim)[[2, 3]]
-    for part_name in ("cabinet_left", "cabinet_right", "cabinet_rail", "support"):
-        lines.update(rect("cabinet." + part_name, front(bounds[part_name])))
+    substitutes = {
+        "cabinet_left": "taped_left_front_stile",
+        "cabinet_right": "taped_right_front_stile",
+        "cabinet_rail": "taped_top_front_strip",
+        "support": "taped_bottom_front_strip",
+    }
+    for legacy, cad in substitutes.items():
+        visible_face = front(bounds[cad] if cad in bounds else bounds[legacy])
+        lines.update(rect("cabinet." + legacy, visible_face))
+        lines.update(rect("strip." + legacy, visible_face))
+    for part_name in ("case_left_side", "case_right_side", "case_shelf_3"):
+        if part_name in bounds:
+            lines.update(rect("cabinet." + part_name, front(bounds[part_name])))
+    if "case_shelf_3" not in bounds:
+        lines.update(rect("cabinet.case_shelf_3", front(bounds["cabinet_rail"])))
     lines.update(rect("body", front(bounds["carcass"])))
     lo, hi = np.asarray(bounds["handle_bar"])
     centre = (lo + hi) / 2
@@ -219,6 +232,10 @@ def compare(sample_dir, annotations, metadata, parts, out):
     world_T_arm = np.asarray(kitchen["world_T_arm_mount"])
     manifest = json.loads(parts.read_text())
     bounds = {p["name"].removeprefix("fridge_"): (p["lo"], p["hi"]) for p in manifest["parts"]}
+    for legacy, cad in (("cabinet_right", "taped_right_front_stile"),
+                        ("cabinet_left", "taped_left_front_stile")):
+        if cad in bounds:
+            bounds[legacy] = bounds[cad]
     if "door_slab" not in bounds:
         raise ValueError("No fridge door_slab in generated manifest")
     lines = edges(bounds, kitchen["fridge_taped"]["handle_straight_length_m"])
@@ -234,14 +251,15 @@ def compare(sample_dir, annotations, metadata, parts, out):
         camera = sample["cameras"][name]
         K, D = [np.asarray(camera[k]) for k in ("K", "D")]
         intrinsics = K, D, camera["distortion_model"]
-        bag_pose = world_T_arm @ np.asarray(frame["arm_mount_T_optical"])
+        bag_pose = (world_T_arm @ np.asarray(frame["arm_mount_T_optical"])
+                    if "arm_mount_T_optical" in frame else None)
         if name == "scene_camera":
             configured_pose = world_T_arm @ np.asarray(kitchen["arm_mount_T_scene_optical"])
         else:
             configured_pose = world_T_arm @ np.asarray(frame["arm_mount_T_eef"]) @ np.asarray(kitchen["eef_T_wrist_optical"])
         edges_seen = checks["edges"]
         rgb = cv2.imread(str(sample_dir / (label + ".jpg")))
-        z_real = np.load(sample_dir / (label + "_depth_m.npy"))
+        z_real = np.load(sample_dir / (label + "_depth_m.npy")) if checks.get("depth") else None
         poses = {"calibrated": configured_pose}
         if checks.get("register"):
             # Fit only door line offsets on the reference frame. Keep handle, cabinet and body out of the fit.
@@ -271,7 +289,7 @@ def compare(sample_dir, annotations, metadata, parts, out):
             metrics[variant] = dict(
                 edges=by_edge,
                 features={feature: dict(px=summary(pix), cm=summary(cm)) for feature, (pix, cm) in by_feature.items()},
-                depth=depth_metrics(z_real, pose, intrinsics, checks.get("depth", {}), bounds),
+                depth=depth_metrics(z_real, pose, intrinsics, checks["depth"], bounds) if z_real is not None else {},
             )
             if variant == "door-registered":
                 ref = lines["bar.axis"].mean(axis=0)[None, :]
@@ -281,15 +299,18 @@ def compare(sample_dir, annotations, metadata, parts, out):
                 metrics[variant]["shift_at_bar_px"] = float(np.linalg.norm(delta))
                 metrics[variant]["shift_at_bar_cm"] = float(100 * old_z[0] * np.linalg.norm(delta / [K[0, 0], K[1, 1]]))
             overlays[variant] = predictions
-        delta = np.linalg.inv(configured_pose) @ bag_pose
-        results["views"][label] = dict(
-            stamp=frame["stamp"], joints=frame["joints"], sync_ms=1000 * (frame["depth_stamp"] - frame["stamp"]),
-            joint_offset_ms=1000 * (frame["joint_stamp"] - frame["stamp"]),
-            rotation_from_bag_deg=float(np.degrees(Rotation.from_matrix(delta[:3, :3]).magnitude())),
-            translation_from_bag_mm=float(np.linalg.norm(delta[:3, 3]) * 1000), variants=metrics,
-        )
+        view = dict(stamp=frame["stamp"], variants=metrics)
+        if bag_pose is not None:
+            delta = np.linalg.inv(configured_pose) @ bag_pose
+            view.update(joints=frame["joints"], sync_ms=1000 * (frame["depth_stamp"] - frame["stamp"]),
+                        joint_offset_ms=1000 * (frame["joint_stamp"] - frame["stamp"]),
+                        rotation_from_bag_deg=float(np.degrees(Rotation.from_matrix(delta[:3, :3]).magnitude())),
+                        translation_from_bag_mm=float(np.linalg.norm(delta[:3, 3]) * 1000))
+        results["views"][label] = view
         overlay(rgb, edges_seen, overlays, out / f"{label}_projection.jpg")
-    results["tool_arc"] = arc_metrics(np.load(sample_dir / "tool_arc.npz")["samples"], world_T_arm, lines["bar.axis"], sample.get("node_arc"))
+    if (sample_dir / "tool_arc.npz").is_file():
+        results["tool_arc"] = arc_metrics(np.load(sample_dir / "tool_arc.npz")["samples"], world_T_arm,
+                                          lines["bar.axis"], sample.get("node_arc"))
     (out / "metrics.json").write_text(json.dumps(results, indent=2) + "\n")
     print(out / "metrics.json")
 

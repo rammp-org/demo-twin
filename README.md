@@ -6,7 +6,9 @@
 
 The recordings, exports and staged runtime live in `~/ws13-sim-data`. Set `WS13_WORK` to select a different data root.
 
-The kitchen starts with the Gen1.5 chair parked at the November 30 fridge look pose. The scene frame origin is the floor below the fridge pin. Positive X points out of the closed door, positive Y points from the hinge to the handle, and positive Z points up. MuJoCo owns robot and door state. RAMMS receives the same objects and poses for rendering.
+[December 1 collision reproduction, camera checks, and RAMMS comparisons](REPORT_SIM4.md)
+
+The default kitchen starts with the Gen1.5 chair parked at the November 30 fridge look pose. The December 1 cases use their recorded start joints and a 623 mm arm-mount height from the December 1 look. The scene frame origin is the floor below the fridge pin. Positive X points out of the closed door, positive Y points from the hinge to the handle, and positive Z points up. MuJoCo owns robot and door state. RAMMS receives the same objects and poses for rendering.
 
 ## Generate and inspect on a CPU host
 
@@ -26,7 +28,7 @@ ws13-sim/env/python.sh ws13-sim/env/snapshot.py --build "$BUILD" --out "$WS13_WO
 ws13-sim/env/python.sh ws13-sim/env/verify.py --build "$BUILD"
 ```
 
-`env/kitchen.yaml` is the entry point for the geometry, frames, chair pose and camera calibration. The two referenced station YAMLs carry per-field tape and photo provenance. Update station placement and provisional room measurements in `room_layout_placeholder`. Door dynamics plug into `stations.fridge_dynamics`. The MJCF `hinge` mapping feeds the named fridge hinge and the `driver` mapping carries the seal and pad properties that the stack adapter understands.
+`env/kitchen.yaml` is the entry point for the geometry, frames, chair pose and camera calibration. The two referenced station YAMLs carry appliance and finish provenance. [The CAD bay](env/cad/bay.yaml) defines the fridge case, counter case and taped front strips. The microwave’s placement on the CAD countertop and the surrounding room and lights are appearance estimates. [Dimension changes](env/cad/dimensions.md) Door dynamics plug into `stations.fridge_dynamics`. The MJCF `hinge` mapping feeds the named fridge hinge and the `driver` mapping carries the seal and pad properties that the stack adapter understands.
 
 ## Run a recorded start state
 
@@ -80,7 +82,7 @@ In the RAMMS editor, open an empty level and run the generated script from its P
 py /absolute/path/to/ws13-sim-data/ramms-job/run_in_editor.py
 ```
 
-Use your absolute path when `WS13_WORK` differs. The editor script imports assets, poses the models, writes RGB PNGs, and reads scene and wrist optical depth into row-major `float32` metres. It uses a custom projection for the off-centre real intrinsics. Check `done.json` or `error.txt` in the job directory. The fridge, microwave and whole-set RGB captures passed in RAMMS. Camera depth readback remains unverified. [Photos and RAMMS renders](REPORT_SIM3.md#ramms-station-and-room-stills)
+Use your absolute path when `WS13_WORK` differs. The editor script imports assets, poses the models, writes RGB PNGs, and reads scene and wrist optical depth into row-major `float32` metres. It uses a custom projection for the off-centre real intrinsics. Check `done.json` or `error.txt` in the job directory. The CAD fridge, microwave and whole-set RGB captures passed in RAMMS. The calibrated scene view also produced a depth readback. [Photos and RAMMS renders](REPORT_SIM4.md#ramms-and-evidence)
 
 ## SIM2 interface
 
@@ -96,8 +98,7 @@ Kitchen measurements, visuals and stack status are in [REPORT_SIM1.md](REPORT_SI
 
 ## Playback and goals
 
-`sim list` lists the four node runs and the two full-rate kit bags staged on
-muk. Use the short name, a run directory, a ROS 2 bag directory or a standalone
+`sim list` lists the November 30 node runs and full-rate kit bags, plus December 1 cases `open-101` and `open-102`. The December 1 cases have recorded arm data and plans and are marked `arm-log`. Playback exports require a staged ROS bag. Use the short name, a run directory, a ROS 2 bag directory or a standalone
 bag payload. The original recordings stay read-only. The first playback
 renders camera pairs offline and stores a seekable MCAP under
 `~/ws13-sim-data/play/`. The printed `scp` command fetches the two viewer files.
@@ -143,3 +144,44 @@ started GPU peer has its own launcher and lifecycle.
 For a new recording, `sim check BAG` extracts synchronized RGB-D views and
 renders matching twin views. Pass a second argument with hand-labelled
 pixel features to score those edges for that bag.
+
+
+## December 1 contact check and stack comparison
+
+Use the [report](REPORT_SIM4.md) to interpret the replay in relation to the
+real onset and the two camera views. In the commands below, run on muk from
+`~/ws13-sim` with the CPU environment from the generation example.
+
+```sh
+SIM4="$WS13_WORK/sim4"
+ws13-sim/env/python.sh ws13-sim/env/generate.py \
+  --arm-assets "$RAMMS_SOURCE/mujoco" --out "$SIM4/today" --look today
+ws13-sim/env/python.sh ws13-sim/env/replay_contacts.py \
+  "$SIM4/today/kitchen.xml" "$SIM4/raw/r2"
+WS13_BUILD_DIR="$SIM4/today" ws13-sim/bin/sim check \
+  "$SIM4/photos" ws13-sim/accuracy/sim4/today-annotations.json
+ws13-sim/bin/sim goal open-102 --build "$WS13_WORK/builds/tue4" --planner desktop
+```
+
+Use `--look LOOK_JSON` for another run with `handle_arm_mount` in metres and
+`inward_yaw_deg` in degrees. The arm-mount height is the taped bar height
+minus the look’s bar height. Use `--registration-variant
+ws13-sim/env/cad/contact-aligned-20261201.json` with the December 1 look to
+generate the experimental registration and run the same checks under a
+different output directory. `WS13_BUILD_DIR` selects a prebuilt model for
+the camera comparison. RGB-only prepared samples must include the camera
+intrinsics and still labels. [December 1 photo staging](accuracy/sim4/prepare_photos.py)
+
+On the staged scratch builds, run the exact-look A/B with the desktop planner
+peer available. Stop the peer after each run. The observation scratch build
+applies [recorded-look-sim.patch](stack/recorded-look-sim.patch) to tue4.
+The cabinet scratch build also applies WS11 CAB2’s `cabinet-world.patch` and
+[the small simulator wiring patch](stack/cabinet-world-sim.patch). The
+planner boxes are generated from the same bay file used by MuJoCo.
+
+```sh
+WS13_RECORDED_OBSERVATION=1 ws13-sim/bin/sim goal open-102 \
+  --build "$WS13_WORK/builds/tue4-sim4-observation" --planner desktop
+WS13_RECORDED_OBSERVATION=1 WS13_CABINET_WORLD=1 ws13-sim/bin/sim goal open-102 \
+  --build "$WS13_WORK/builds/tue4-sim4-cabinet" --planner desktop
+```

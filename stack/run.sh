@@ -45,6 +45,7 @@ done
 run=$(mktemp -d "${WS13_RUN_ROOT:-$stage}/run.XXXXXXXX")
 if [[ -n ${WS13_RUN_POINTER:-} ]]; then printf "%s\n" "$run" >"$WS13_RUN_POINTER"; fi
 echo "Logs are in $run"
+printf '%s\n' "$model" >"$run/model.path"
 mkdir -p "$run"/{data,worlds,ros}
 name="ws13-stack-${run##*.}"
 pids=()
@@ -65,6 +66,12 @@ kit="$repo/ws11-fridge/monday-next"
 cp "$kit/physics_device.py" "$run/physics_device.py"
 patch --batch --fuzz=0 -d "$run" -p0 <"$here/mujoco-device.patch"
 cp "${model%.xml}.json" "$run/kitchen.json"
+if [[ ${WS13_CABINET_WORLD:-0} == 1 ]]; then
+    cp "$(dirname "$model")/cabinet-world.json" "$run/cabinet-world.json"
+fi
+if [[ ${WS13_RECORDED_OBSERVATION:-0} == 1 ]]; then
+    cp "$(dirname "$model")/observation.json" "$run/observation.json"
+fi
 if [[ -f $goal ]]; then cp "$goal" "$run/goal.json"; fi
 if [[ -n ${WS13_REPLAY_CASE:-} ]]; then
     cp "$WS13_REPLAY_CASE" "$run/replay-case.json"

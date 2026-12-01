@@ -1,0 +1,13 @@
+diff --git a/capabilities/fridge/fridge/open_door.py b/capabilities/fridge/fridge/open_door.py
+--- a/capabilities/fridge/fridge/open_door.py
++++ b/capabilities/fridge/fridge/open_door.py
+@@ -486,5 +486,9 @@ def closed_door(geom, h, grasp_pos, cand=None):
+         **({"front_hold": list(map(float, cand["front"]))} if cand is not None and cand.get("front") else {}),
+         **shared.door_model(n, grasp_pos, h),
+     )
++    bay_path = "/run-ws13/cabinet-world.json"
++    if os.path.isfile(bay_path):
++        with open(bay_path) as stream:
++            door["cabinet_bay"] = json.load(stream)["cabinet_bay"]
+     door["open_sign"] = opening_sign(n, hinge, h)
+     return door

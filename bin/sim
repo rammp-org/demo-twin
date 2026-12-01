@@ -8,7 +8,7 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 work=$WS13_WORK
 recordings=${WS13_RECORDINGS:-$work/recordings}
 python=$root/env/python.sh
-build=$work/build
+build=${WS13_BUILD_DIR:-$work/build}
 active=$work/active
 catalog=$root/playback/recordings.tsv
 usage() {
@@ -42,13 +42,20 @@ identify_bag() {
     fi
 }
 build_model() (
+    if [[ -n ${WS13_BUILD_DIR:-} ]]; then
+        [[ -r $build/kitchen.xml && -r $build/kitchen.json ]] || die "Incomplete explicit build at $build"
+        return
+    fi
+    local look=${1:-}
+    local args=()
+    [[ -z $look ]] || args=(--look "$look")
     local assets=${RAMMS_SOURCE:-$HOME/atdev/ramms-sim-src}/mujoco
     [[ -d $assets ]] || die "Missing MuJoCo arm assets at $assets"
     mkdir -p "$work"
     exec 8>"$work/build.lock"
     flock 8
-    if [[ ! -f $build/kitchen.xml || $root/env/kitchen.yaml -nt $build/kitchen.xml || $root/env/generate.py -nt $build/kitchen.xml ]]; then
-        nice -n 10 "$python" "$root/env/generate.py" --arm-assets "$assets" --out "$build"
+    if [[ ! -f $build/kitchen.xml || $root/env/kitchen.yaml -nt $build/kitchen.xml || $root/env/generate.py -nt $build/kitchen.xml || $root/env/cad/bay.yaml -nt $build/kitchen.xml || $root/env/cad/bay_geometry.py -nt $build/kitchen.xml ]]; then
+        nice -n 10 "$python" "$root/env/generate.py" --arm-assets "$assets" --out "$build" "${args[@]}"
     fi
 )
 graph_name() { printf 'ws13-stack-%s\n' "${1##*.}"; }
@@ -67,6 +74,9 @@ case ${1:-help} in
             folder=$recordings/$entry
             [[ ! -d $folder/bag ]] || folder=$folder/bag
             if [[ -f $folder/metadata.yaml ]] && compgen -G "$folder/*.db3" >/dev/null; then state=ready; fi
+            if [[ $state == missing && -f $folder/arm.npz && -f $work/replay1/cases/$alias.json ]]; then
+                state=arm-log
+            fi
             printf '%-14s %-7s %s (%s)\n' "$alias" "$state" "$recordings/$entry" "$description"
         done <"$catalog"
         ;;
@@ -106,6 +116,14 @@ case ${1:-help} in
         ;;
     check)
         [[ $# == 2 || $# == 3 ]] || die "Usage: sim check BAG [ANNOTATIONS_JSON]"
+        if [[ -f $2/samples.json ]]; then
+            [[ $# == 3 ]] || die "Pass annotations with prepared RGB samples"
+            build_model
+            out=$(mktemp -d "$work/check.XXXXXXXX")
+            nice -n 10 "$python" "$root/accuracy/measure.py" "$2" "$3" \
+                --kitchen "$build/kitchen.json" --parts "$build/ramms/fridge/manifest.json" --out "$out/accuracy"
+            exit
+        fi
         identify_bag "$2"
         build_model
         out=$(mktemp -d "$work/check.XXXXXXXX")
@@ -177,14 +195,19 @@ case ${1:-help} in
             : "${WS13_DDS_BIND_IP:?Configure the muk simulation IP in hosts/sam3.conf}"
             : "${WS13_GPU_PEER_IP:?Configure the SAM 3 simulation IP in hosts/sam3.conf}"
         fi
-        build_model
-        [[ $case_id =~ ^open-00[1-4]$ ]] || die "Unknown replay case $case_id. See sim list."
+        [[ $case_id =~ ^open-(00[1-4]|10[12])$ ]] || die "Unknown replay case $case_id. See sim list."
         case_file=$work/replay1/cases/$case_id.json
         if [[ -f $case_file ]]; then
             export WS13_REPLAY_CASE=$case_file
         elif [[ $case_id != open-004 ]]; then
             die "REPLAY1 case is missing: $case_file"
         fi
+        look=
+        if [[ $case_id == open-10[12] ]]; then
+            look=today
+            [[ -n ${WS13_BUILD_DIR:-} ]] || build=$work/build-today
+        fi
+        build_model "$look"
         mkdir "$active" 2>/dev/null || die "A stack is already registered. Run sim down."
         trap '"$0" down; exit 130' INT
         trap '"$0" down; exit 143' TERM HUP
@@ -242,6 +265,12 @@ case ${1:-help} in
             [[ -n $capability ]] || die "Goal options require --build WORKTREE"
             [[ -n $planner ]] || die "Set --planner HOST for a build-selected goal"
             args=(--build "$capability" --planner "$planner")
+            folder=$goal
+            [[ -d $folder ]] || folder=$(dirname "$folder")
+            selected_case=$(awk -F '\t' -v key="${folder##*/}" '$2 == key { print $1 }' "$catalog")
+            if [[ -n $selected_case && -f $work/replay1/cases/$selected_case.json ]]; then
+                args+=(--case "$selected_case")
+            fi
             [[ -z $plan1 ]] || args+=(--plan1 "$plan1")
             "$0" up "${args[@]}"
             trap 'status=$?; "$0" down || status=1; exit "$status"' EXIT
@@ -303,7 +332,7 @@ PYTHON
             grep -E 'look [1-9]:|detections agree|hinge:|hinge from|plan:|planning:|open preflight|approach:|gripper after close|swing:|SWING|released:|off the handle|PUSH-OPEN|OPEN STOPPED|OPEN OK|no /rammp_curobo|stopped:|refused' "$latest" || true
         fi
         if [[ -n $latest && -f ${latest%/*}/bag/metadata.yaml ]]; then
-            "$0" play "${latest%/*}" || echo "Open ${latest%/*}/bag directly for the recorded goal."
+            WS13_BUILD_DIR="$(dirname "$(cat "$run/model.path")")" "$0" play "${latest%/*}" || echo "Open ${latest%/*}/bag directly for the recorded goal."
         fi
         if [[ -f $run/goal-result.json ]]; then
             echo "Open $run/goal-result.json for the action result."

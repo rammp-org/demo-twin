@@ -1,0 +1,18 @@
+diff --git a/capabilities/fridge/fridge/open_door.py b/capabilities/fridge/fridge/open_door.py
+--- a/capabilities/fridge/fridge/open_door.py
++++ b/capabilities/fridge/fridge/open_door.py
+@@ -1318,6 +1318,14 @@ def detect(ai, *, for_docking=False):
+     q0 = np.asarray(st["position"], dtype=float)
+     shared.FRAME_ARM = ai
+     h_raw, orient, n, door_z, door_mid, hinge_seen = shared.detect_handle()
++    look_path = "/run-ws13/observation.json"
++    if os.path.isfile(look_path):
++        with open(look_path) as stream:
++            look = json.load(stream)
++        yaw = np.deg2rad(look["inward_yaw_deg"])
++        h_raw = np.asarray(look["handle_arm_mount"], dtype=float)
++        n = np.array([-np.cos(yaw), -np.sin(yaw), 0.])
++        say(f"SIM4 recorded observation: handle {h_raw}, door normal {n}")
+     if shared.PLACEMENT_NOTE is not None:
+         say(shared.PLACEMENT_NOTE(h_raw, n, q0))
+     try:

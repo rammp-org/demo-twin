@@ -51,9 +51,13 @@ def main():
         allow_execute=args.mode != "cpu-smoke", open_step_through=False,
     )
     case = args.output / "replay-case.json"
-    if case.is_file() and not os.environ.get("WS13_CHAIR_KIT"):
+    if case.is_file():
         recorded = json.loads(case.read_text())
-        fridge["grasp"] = recorded["inferred_grasp_param"]
+        if not os.environ.get("WS13_CHAIR_KIT"):
+            fridge["grasp"] = recorded["inferred_grasp_param"]
+        for setting in ("open_push_first", "open_release_replan"):
+            if setting in recorded:
+                fridge[setting] = recorded[setting]
     if os.environ.get("WS13_STAGE_VIZ") == "1":
         fridge["stage_viz_enabled"] = True
     write_params(args.output, "fridge", fridge)

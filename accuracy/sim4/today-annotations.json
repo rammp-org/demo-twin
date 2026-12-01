@@ -1,0 +1,181 @@
+{
+  "bag": "ws11-chair-20261201-scene-jpegs",
+  "frames": {
+    "shared_start": {
+      "stamp": 1796144220,
+      "edges": {
+        "cabinet.cabinet_left.free": {
+          "pixels": [
+            [
+              101,
+              142
+            ],
+            [
+              91,
+              303
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              222,
+              133
+            ],
+            [
+              216,
+              383
+            ]
+          ]
+        },
+        "strip.cabinet_rail.bottom": {
+          "pixels": [
+            [
+              109,
+              133
+            ],
+            [
+              216,
+              120
+            ]
+          ]
+        },
+        "strip.cabinet_rail.top": {
+          "pixels": [
+            [
+              106,
+              123
+            ],
+            [
+              216,
+              107
+            ]
+          ]
+        }
+      }
+    },
+    "r1_end": {
+      "stamp": 1796145798,
+      "edges": {
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              222,
+              133
+            ],
+            [
+              216,
+              383
+            ]
+          ]
+        },
+        "strip.cabinet_rail.bottom": {
+          "pixels": [
+            [
+              112,
+              133
+            ],
+            [
+              216,
+              120
+            ]
+          ]
+        },
+        "strip.cabinet_rail.top": {
+          "pixels": [
+            [
+              106,
+              123
+            ],
+            [
+              216,
+              107
+            ]
+          ]
+        }
+      }
+    },
+    "r2_end": {
+      "stamp": 1796147146,
+      "edges": {
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              222,
+              133
+            ],
+            [
+              216,
+              383
+            ]
+          ]
+        },
+        "strip.cabinet_rail.bottom": {
+          "pixels": [
+            [
+              113,
+              133
+            ],
+            [
+              216,
+              120
+            ]
+          ]
+        },
+        "strip.cabinet_rail.top": {
+          "pixels": [
+            [
+              109,
+              123
+            ],
+            [
+              216,
+              107
+            ]
+          ]
+        }
+      }
+    },
+    "wrist_start": {
+      "stamp": 1796144220,
+      "edges": {
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              355,
+              25
+            ],
+            [
+              340,
+              375
+            ]
+          ]
+        },
+        "strip.cabinet_right.free": {
+          "pixels": [
+            [
+              382,
+              30
+            ],
+            [
+              365,
+              280
+            ]
+          ]
+        },
+        "bar.axis": {
+          "pixels": [
+            [
+              281,
+              153
+            ],
+            [
+              289,
+              295
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
