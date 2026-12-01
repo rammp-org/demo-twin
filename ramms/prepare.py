@@ -57,7 +57,7 @@ def jobs(build, output, state):
                     size=[width, height], fov_deg=fov, K=K)
 
     captures = [capture(name, name + "_camera", spec, True) for name, spec in profile["cameras"].items()]
-    captures.append(capture("whole", "whole", profile["room_layout_placeholder"]["whole_view"], True))
+    captures.append(capture("whole", "whole", (profile.get("whole_view") or profile["room_layout_placeholder"]["whole_view"]), True))
     for station in ("fridge", "microwave"):
         for name, spec in manifests[station]["views"].items():
             if state is None:

@@ -79,7 +79,8 @@ def clearance(model, data):
     hinge_ids = {joint: model.joint(joint).id for joint in ("fridge_hinge", "microwave_hinge")}
     doors = {joint: np.where((model.geom_bodyid == model.jnt_bodyid[joint_id]) & (model.geom_contype != 0))[0]
              for joint, joint_id in hinge_ids.items()}
-    fixtures = {"fridge_hinge": "cabinet_", "microwave_hinge": "microwave_frame_"}
+    fixtures = {"fridge_hinge": ("fridge_case_", "taped_", "cabinet_"),
+                "microwave_hinge": ("counter_case_", "countertop", "microwave_frame_")}
     results = {}
     for joint, door_geoms in doors.items():
         contacts = [i for i in range(model.ngeom) if model.geom(i).name.startswith(fixtures[joint]) and model.geom_contype[i]]

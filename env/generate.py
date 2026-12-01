@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "ws11-fridge/scene"))
 from build import BUILDERS, room_floor
+from cad.bay_geometry import closed_door_depth, fixed_panels, handle_relative_profile
 from stationlib import Station, box, cylinder, mesh, srgb, texture
 
 GL_FROM_OPTICAL = np.diag([1, -1, -1])
@@ -337,16 +338,23 @@ def add_view(world, name, spec, station_pose):
                   quat=quat(pose[:3, :3] @ GL_FROM_OPTICAL), fovy=fmt(fovy))
 
 
-def build(config_path, output, arm_asset_root):
-    config = read(config_path)
-    output.mkdir(parents=True, exist_ok=True)
+def station_geometry(config, config_path):
+    """Register both station builds to the one fridge-centered CAD bay."""
+    bay = read(config_path.parent / config["cad_bay"])
+    panels = fixed_panels(bay)
+    registration = bay["registration"]
+    countertop = panels["countertop"]
     stations = {}
-    layout = config["room_layout_placeholder"]
-    for name, builder in zip(("fridge", "microwave"), ("fridge_cabinet", "microwave_counter")):
+    for name, builder in (("fridge", "fridge_cabinet"), ("microwave", "microwave_counter")):
         spec = read(REPO / config["stations"][name]["spec"])
-        if name == "microwave":
-            spec["placeholder"].update(layout["microwave_station_overrides"])
-            dz = spec["placeholder"]["counter_height_m"] - read(REPO / config["stations"][name]["spec"])["placeholder"]["counter_height_m"]
+        if name == "fridge":
+            spec["estimated"]["bar_centre_from_free_edge_m"] = (
+                registration["door_width"] - registration["handle_to_hinge_side_edge"])
+            spec["taped"]["stand_height_m"] = panels["fridge_case_shelf_2"]["high"][2]
+        else:
+            counter_height = countertop["high"][2]
+            dz = counter_height - spec["placeholder"]["counter_height_m"]
+            spec["placeholder"]["counter_height_m"] = counter_height
             for view in spec["views"].values():
                 view["eye"][2] += dz
                 view["target"][2] += dz
@@ -357,19 +365,75 @@ def build(config_path, output, arm_asset_root):
         if handle:
             hull_dir = REPO / handle["collision_hulls"] if "collision_hulls" in handle else None
             printed_handle(station, REPO / handle["stl"], hull_dir)
-        station.parts = [part for part in station.parts if part["name"] != "floor" and not part["name"].startswith("room_")]
+        obsolete = {
+            "fridge": {"support"},
+            "microwave": {"counter", "counter_frame", "lower_shelf", "frame_left", "frame_right", "backsplash"},
+        }[name]
+        station.parts = [part for part in station.parts
+                         if part["name"] not in obsolete | {"floor"}
+                         and not part["name"].startswith(("room_", "cabinet_"))]
         if name == "microwave":
             for part in station.parts:
                 part["name"] = "microwave_" + part["name"]
         stations[name] = station
+
+    fridge = stations["fridge"].config["taped"]
+    front = fridge["hinge_pin_behind_front_face_m"] + closed_door_depth(bay)
+    centre = fridge["hinge_pin_to_bar_centre_m"] - (
+        registration["handle_to_hinge_side_edge"] - registration["door_width"] / 2)
+    microwave = {**stations["microwave"].config["placeholder"], **stations["microwave"].config["taped"]}
+    placement = config["stations"]["microwave"]["placement_estimate"]
+    microwave_xyz = np.array([
+        front - countertop["low"][0] - placement["behind_counter_front_m"]
+        - microwave["hinge_pin_behind_front_face_m"],
+        centre + countertop["low"][1] + placement["from_counter_left_m"]
+        + microwave["hinge_pin_from_left_edge_m"],
+        0.,
+    ])
+    for name, panel in panels.items():
+        d0, y0, z0 = panel["low"]
+        d1, y1, z1 = panel["high"]
+        on_counter = name.startswith("counter")
+        offset = microwave_xyz if on_counter else np.zeros(3)
+        material = "butcher_block" if name == "countertop" else "stained_wood"
+        stations["microwave" if on_counter else "fridge"].add(
+            name, "fixed", material,
+            box(np.array([front - d1, centre + y0, z0]) - offset,
+                np.array([front - d0, centre + y1, z1]) - offset,
+                grain=1 if name == "countertop" else 0))
+    back = panels["counter_case_back"]["low"]
+    tile_low = np.array([front - back[0], centre + back[1], countertop["high"][2]]) - microwave_xyz
+    tile_high = np.array([front - back[0] + .001, centre + panels["counter_case_back"]["high"][1],
+                          panels["counter_case_upper_top"]["low"][2]]) - microwave_xyz
+    stations["microwave"].add("backsplash_finish", "fixed", "marble_tile", box(tile_low, tile_high), geoms=None)
+    return stations, {"fridge": np.eye(4), "microwave": transform(microwave_xyz, np.eye(3))}, bay
+
+
+def build(config_path, output, arm_asset_root, look=None, registration_variant=None):
+    config = read(config_path)
+    output.mkdir(parents=True, exist_ok=True)
+    stations, station_poses, bay = station_geometry(config, config_path)
     fridge = stations["fridge"]
+    if look == "today":
+        look = bay["registration"]["today_look"]
+    if look is not None:
+        park_config = config["chair"]["park"]
+        park_config["bar_front_in_arm_mount_m"] = look["handle_arm_mount"]
+        park_config["door_normal_arm_mount_yaw_deg"] = -look["inward_yaw_deg"]
+        park_config["arm_mount_height_m"] = bay["registration"]["handle_height"] - look["handle_arm_mount"][2]
+    if registration_variant is not None:
+        if look is None:
+            raise ValueError("A registration variant requires a recorded look")
+        shift = np.asarray(registration_variant["translation_arm_mount_mm"]) / 1000
+        park_config["bar_front_in_arm_mount_m"] = np.asarray(look["handle_arm_mount"]) + shift
+        park_config["door_normal_arm_mount_yaw_deg"] -= registration_variant["inward_yaw_delta_deg"]
+        park_config["arm_mount_height_m"] -= shift[2]
     park, cameras = poses(config, fridge.config)
     root, chair = robot_model(config, arm_asset_root / config["chair"]["arm_model"], park, cameras)
     world, assets = root.find("worldbody"), root.find("asset")
     visual = ET.SubElement(root, "visual")
     ET.SubElement(visual, "global", offwidth="1280", offheight="1200")
     ET.SubElement(visual, "map", znear=".005", zfar="10")
-    station_poses = {"fridge": np.eye(4), "microwave": transform(layout["microwave_xyz_m"], rpy([0, 0, layout["microwave_yaw_deg"]]))}
 
     room_config = {key: fridge.config[key] for key in ("materials", "room")}
     room = Station("room", room_config, None, None)
@@ -389,7 +453,7 @@ def build(config_path, output, arm_asset_root):
         add_station(root, station, output / "mesh", station_poses[name], params)
         for view, spec in station.config["views"].items():
             add_view(world, view, spec, station_poses[name])
-    add_view(world, "whole", layout["whole_view"], np.eye(4))
+    add_view(world, "whole", config["whole_view"], np.eye(4))
 
     output_xml = output / "kitchen.xml"
     ET.indent(root)
@@ -411,9 +475,14 @@ def build(config_path, output, arm_asset_root):
                    arm_mount_T_scene_optical=cameras["scene"].tolist(), eef_T_wrist_optical=cameras["wrist"].tolist(),
                    cameras={key: config["cameras"][key] for key in cameras}, look_joints_rad=config["chair"]["park"]["look_joints_rad"],
                    stations={name: pose.tolist() for name, pose in station_poses.items()},
-                   room_layout_placeholder=layout, door_dynamics=config["stations"]["fridge_dynamics"],
+                   whole_view=config["whole_view"], door_dynamics=config["stations"]["fridge_dynamics"],
                    manifests=manifests, room=room_config["room"], fridge_taped=fridge.config["taped"])
+    if registration_variant is not None:
+        profile["registration_variant"] = registration_variant
     (output / "kitchen.json").write_text(json.dumps(profile, indent=2) + "\n")
+    (output / "cabinet-world.json").write_text(json.dumps(handle_relative_profile(bay), indent=2) + "\n")
+    if look is not None:
+        (output / "observation.json").write_text(json.dumps(look, indent=2) + "\n")
     print(output_xml)
 
 
@@ -422,8 +491,12 @@ def main():
     parser.add_argument("--config", type=Path, default=HERE / "kitchen.yaml")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--arm-assets", type=Path, required=True, help="RAMMS mujoco/ asset directory")
+    parser.add_argument("--look", help="today or a JSON file with handle_arm_mount and inward_yaw_deg")
+    parser.add_argument("--registration-variant", type=Path, help="Optional experimental arm-to-bay registration")
     args = parser.parse_args()
-    build(args.config, args.out.resolve(), args.arm_assets.resolve())
+    look = args.look if args.look in (None, "today") else read(args.look)
+    variant = read(args.registration_variant) if args.registration_variant else None
+    build(args.config, args.out.resolve(), args.arm_assets.resolve(), look, variant)
 
 
 if __name__ == "__main__":

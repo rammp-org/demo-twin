@@ -21,7 +21,7 @@ def snapshot(build, output, state=None):
             rgb, depth = cameras.frame(data, name)
             Image.fromarray(rgb).save(output / (name + "_rgb.png"))
             Image.fromarray(depth).save(output / (name + "_depth_mm.png"))
-        views = {"whole": (profile["room_layout_placeholder"]["whole_view"], None)}
+        views = {"whole": ((profile.get("whole_view") or profile["room_layout_placeholder"]["whole_view"]), None)}
         for station in ("fridge", "microwave"):
             manifest = json.loads(Path(profile["manifests"][station]).read_text())
             views.update({name: (spec, manifest["hinge_joint"])

@@ -1,0 +1,141 @@
+# Kitchenette MAIN ASM.STEP as 16 axis-aligned panel bounds, plus taped front stiles.
+# Box order: depth behind CAD front, lateral toward counter, height above floor.
+# Origin: centre of the fridge opening at the CAD case front and floor.
+units: m
+registration:
+  handle_height: 0.870  # tape midpoint of approximately 0.864–0.876 m
+  door_face_to_handle: 0.081  # tape, midpoint at front of handle bar
+  door_face_behind_strips_front_m: 0.0  # user reports slightly proud at middle and inset at hinge
+  door_face_setback_range_m: [-0.005, 0.016]  # user range, including curve and up to 5/8 in inset
+  door_width: 0.4477  # tape
+  handle_to_hinge_side_edge: 0.3651  # taped handle-to-pin; estimate pin on slab edge
+  lateral_centre: closed_door_centre  # user says centred in opening
+  today_look:
+    handle_arm_mount: [0.743, 0.039, 0.247]  # look, m
+    inward_yaw_deg: 2.6  # look, degrees from arm_mount +X toward +Y
+  # The checker substitutes each archive's own handle XYZ and inward yaw.
+  # Origin = handle + Rz(yaw) @ [bar offset - strip front depth - door setback,
+  #                              hinge-side edge - width/2, -handle height].
+  # Bay axes in arm_mount are Rz(yaw) @ (+X, -Y, +Z).
+boxes:
+  counter_case_back:
+    source: "STEP NAUO11: counter case back"
+    low: [0.5461, 0.3048, 0.0]
+    high: [0.5588, 1.4605, 1.778]
+  counter_case_left_side:
+    source: "STEP NAUO12: counter case left side"
+    low: [0.0381, 0.2921, 0.0]
+    high: [0.5588, 0.3048, 1.778]
+  counter_case_right_side:
+    source: "STEP NAUO13: counter case right side"
+    low: [0.0381, 1.4605, 0.0]
+    high: [0.5588, 1.4732, 1.778]
+  counter_case_toe_kick:
+    source: "STEP NAUO14: counter case toe kick"
+    low: [0.1397, 0.3048, 0.0]
+    high: [0.1524, 1.4605, 0.1016]
+  counter_case_bottom:
+    source: "STEP NAUO15: counter case bottom"
+    low: [0.0381, 0.3048, 0.1016]
+    high: [0.5461, 1.4605, 0.1143]
+  counter_case_middle:
+    source: "STEP NAUO16: counter case middle"
+    low: [0.0381, 0.3048, 0.508]
+    high: [0.5461, 1.4605, 0.5207]
+  counter_case_top:
+    source: "STEP NAUO17: counter case top (under the countertop)"
+    low: [0.0381, 0.3048, 0.7112]
+    high: [0.5461, 1.4605, 0.7239]
+  counter_case_upper_top:
+    source: "STEP NAUO18: counter case upper top (11.25 in deep)"
+    low: [0.273, 0.2921, 1.778]
+    high: [0.5588, 1.4732, 1.7907]
+  fridge_case_back:
+    source: "STEP NAUO4: fridge case back"
+    low: [0.5461, -0.2794, 0.0]
+    high: [0.5588, 0.2794, 1.778]
+  fridge_case_left_side:
+    source: "STEP NAUO5: fridge case left side"
+    low: [0.0, -0.2921, 0.0]
+    high: [0.5588, -0.2794, 1.778]
+  fridge_case_right_side:
+    source: "STEP NAUO6: fridge case right side"
+    low: [0.0, 0.2794, 0.0]
+    high: [0.5588, 0.2921, 1.778]
+  fridge_case_top:
+    source: "STEP NAUO7: fridge case top"
+    low: [0.0, -0.2921, 1.778]
+    high: [0.5588, 0.2921, 1.7907]
+  fridge_case_shelf_1:
+    source: "STEP NAUO8: fridge case shelf 1 (bottom)"
+    low: [0.0, -0.2794, 0.1016]
+    high: [0.5461, 0.2794, 0.1143]
+  fridge_case_shelf_2:
+    source: "STEP NAUO9: fridge case shelf 2 (fridge stands on it)"
+    low: [0.0, -0.2794, 0.4191]
+    high: [0.5461, 0.2794, 0.4318]
+  fridge_case_shelf_3:
+    source: "STEP NAUO10: fridge case shelf 3 (above the fridge)"
+    low: [0.0, -0.2794, 1.3462]
+    high: [0.5461, 0.2794, 1.3589]
+  countertop:
+    source: "STEP NAUO3: countertop"
+    low: [0.0127, 0.2921, 0.7239]
+    high: [0.5461, 1.4732, 0.7684]
+inferred_left_wall:
+  source: User inferred a 1 in wall from the measured face strip width and overhang; add outward from the CAD panel to preserve the taped opening.
+  thickness_m: 0.0254
+face_strips:
+  # The taped 511.2 mm opening governs (23.8 mm overhang each side, nominal centered fit).
+  # Measured 7/8 in overhang would yield a 514.35 mm opening.
+  # Negative depth means the strip is proud of the CAD front.
+  positioning_uncertainty_m: 0.005  # per strip; user confirmed positioning slop
+  front_behind_carcass_m: -0.01905  # 3/4 in proud, assuming the strips lie against the CAD front
+  boxes:
+    taped_left_front_stile:
+      source: User-confirmed 1 7/8 in wide x 3/4 in thick. Overhang from taped opening and STEP. Full panel height assumed.
+      side: left
+      width_m: 0.0476
+      overhang_into_opening_m: 0.0238
+      measured_overhang_m: 0.022225
+      front_to_back_thickness_m: 0.01905
+    taped_right_front_stile:
+      source: User-confirmed 1 7/8 in wide x 3/4 in thick. Overhang from taped opening and STEP. Full panel height assumed.
+      side: right
+      width_m: 0.0476
+      overhang_into_opening_m: 0.0238
+      measured_overhang_m: 0.022225
+      front_to_back_thickness_m: 0.01905
+    taped_top_front_strip:
+      source: User-confirmed strip flush to upper shelf top; anchor from STEP shelf 3.
+      side: shelf
+      panel: fridge_case_shelf_3
+      present: true
+      face_height_m: 0.047625
+      front_to_back_thickness_m: 0.01905
+    taped_bottom_front_strip:
+      source: User-confirmed strip flush to support shelf top; anchor from STEP shelf 2.
+      side: shelf
+      panel: fridge_case_shelf_2
+      present: true
+      face_height_m: 0.047625
+      front_to_back_thickness_m: 0.01905
+    taped_lower_shelf_front_strip:
+      source: User says strips cover every front edge; anchor from STEP shelf 1.
+      side: shelf
+      panel: fridge_case_shelf_1
+      present: true
+      face_height_m: 0.047625
+      front_to_back_thickness_m: 0.01905
+    taped_case_top_front_strip:
+      source: User says strips cover every front edge; anchor from STEP fridge case cap.
+      side: shelf
+      panel: fridge_case_top
+      present: true
+      face_height_m: 0.047625
+      front_to_back_thickness_m: 0.01905
+uncertainty:
+  - Tape has an approximately 32 mm gap on both sides of the closed door. CAD alone yields 55.55 mm.
+  - Above the fridge the rail extends 34.925 mm below the CAD shelf underside, to 1311.275 mm above floor.
+  - Nominal door face is flush with the lip. The measured relationship varies across its curved face.
+  - Confirm hinge position within the slab and actual shelf height if more clearance is needed.

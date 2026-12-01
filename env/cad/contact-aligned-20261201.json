@@ -1,0 +1,5 @@
+{
+  "translation_arm_mount_mm": [34, 14, 0],
+  "inward_yaw_delta_deg": 0.4,
+  "source": "Experimental contact registration for the December 1 look. Selected from executed r1/r2 joints and r2 effort onset before testing camera agreement."
+}
