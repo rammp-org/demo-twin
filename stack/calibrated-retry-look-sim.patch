@@ -1,7 +1,7 @@
 diff --git a/capabilities/fridge/fridge/open_door.py b/capabilities/fridge/fridge/open_door.py
 --- a/capabilities/fridge/fridge/open_door.py
 +++ b/capabilities/fridge/fridge/open_door.py
-@@ -1358,9 +1358,15 @@ def detect(ai, *, for_docking=False):
+@@ -1358,9 +1358,16 @@ def detect(ai, *, for_docking=False):
 -    if os.path.isfile(look_path):
 +    if os.path.isfile(look_path) and not getattr(detect, "_ws13_recorded", False):
 +        detect._ws13_recorded = True
@@ -12,9 +12,10 @@ diff --git a/capabilities/fridge/fridge/open_door.py b/capabilities/fridge/fridg
          n = np.array([-np.cos(yaw), -np.sin(yaw), 0.])
          say(f"SIM4 recorded observation: handle {h_raw}, door normal {n}")
 +    else:
-+        bias_path = Path("/run-ws13/live-reference-bias.json")
-+        if bias_path.is_file():
-+            h_raw = np.asarray(h_raw, float) - np.asarray(json.loads(bias_path.read_text()), float)
++        bias_path = "/run-ws13/live-reference-bias.json"
++        if os.path.isfile(bias_path):
++            with open(bias_path) as stream:
++                h_raw = np.asarray(h_raw, float) - np.asarray(json.load(stream), float)
 +            say(f"SIM live-fit reference correction: handle {h_raw}")
      if shared.PLACEMENT_NOTE is not None:
          say(shared.PLACEMENT_NOTE(h_raw, n, q0))
