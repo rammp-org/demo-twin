@@ -1,0 +1,98 @@
+--- physics_device.py
++++ physics_device.py
+@@ -10,15 +10,14 @@
+ import socket
+ import struct
+ import time
+-import xml.etree.ElementTree as ET
+
+ import mujoco as mj
+ import numpy as np
+-from scipy.spatial.transform import Rotation
+-
+-from cameras import BODY_R_OPTICAL, HEIGHT, INTRINSICS, MOUNTS, WIDTH
++
+ from gripper import Gripper
+-from world import CONTINUOUS, quat, scene_xml, vector
++from state import apply
++
++CONTINUOUS = [0, 2, 4, 6]
+
+ COMMAND = struct.Struct("<37d")
+ FEEDBACK = struct.Struct("<34d")
+@@ -35,25 +34,8 @@
+
+ class Device:
+     def __init__(self, arm, episode, controls):
+-        root = ET.fromstring(scene_xml(arm, episode))
+-        root.find("option").set("timestep", vector(DT))
+-        root.find(".//geom[@name='door_slab']").set("mass", str(5 * episode.get("mass_scale", 1)))
+-        plate = root.find("worldbody/body[@name='chair']/body")
+-        rotation = Rotation.from_euler("xyz", episode.get("mount_rpy", [0, 0, 0]), degrees=True)
+-        plate.set("quat", quat(rotation * Rotation.from_euler("y", 30, degrees=True)))
+-        plate.set("pos", vector(*episode.get("mount_xyz", [0, 0, 0])))
+-        for view, (position, orientation) in MOUNTS.items():
+-            parent = (root.find("worldbody/body[@name='chair']") if view == "scene"
+-                      else plate.find(".//body[@name='arm_end_effector_link']"))
+-            rotation = Rotation.from_quat(orientation).as_matrix() @ BODY_R_OPTICAL @ np.diag([1, -1, -1])
+-            k = INTRINSICS[view]
+-            ET.SubElement(
+-                parent, "camera", name=view, pos=vector(*position),
+-                quat=quat(Rotation.from_matrix(rotation)), resolution=vector(WIDTH, HEIGHT),
+-                sensorsize="1 1", focalpixel=vector(k[0, 0], k[1, 1]),
+-                principalpixel=vector(WIDTH / 2 - k[0, 2], HEIGHT / 2 - k[1, 2]),
+-            )
+-        self.model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
++        self.model = mj.MjModel.from_xml_path(str(arm))
++        self.model.opt.timestep = DT
+         self.data = mj.MjData(self.model)
+         self.qpos = np.array([self.model.joint(f"joint_{i}").qposadr[0] for i in range(1, 8)])
+         self.dofs = np.array([self.model.joint(f"joint_{i}").dofadr[0] for i in range(1, 8)])
+@@ -70,9 +52,7 @@
+             self.model, self.data,
+             friction=episode.get("pad_mu", .65) * episode.get("surface_scale", 1),
+         )
+-        self.data.qpos[self.qpos] = np.radians(episode["q"])
+-        self.data.qpos[self.hinge_qpos] = math.radians(episode.get("door_initial_deg", 0.))
+-        mj.mj_forward(self.model, self.data)
++        apply(self.model, self.data, episode.get("start_state"))
+         self.force_range = self.model.actuator_forcerange[self.motors]
+         def descendants(root):
+             ids = {self.model.body(root).id}
+@@ -162,11 +142,11 @@
+             # Single writer. The renderer discards anything spanning an odd or
+             # changing sequence. No open, write or rename in the cyclic thread.
+             STATE_HEADER.pack_into(
+-                self.snapshot, 0, 2 * self.frame - 1, time.time_ns(), data.time,
++                self.snapshot, 0, 2 * (self.frame + 1) - 1, time.time_ns(), data.time,
+                 math.degrees(data.qpos[self.hinge_qpos]),
+             )
+             self.snapshot[STATE_HEADER.size:] = data.qpos.tobytes()
+-            struct.pack_into("<Q", self.snapshot, 0, 2 * self.frame)
++            struct.pack_into("<Q", self.snapshot, 0, 2 * (self.frame + 1))
+         if self.started is None:
+             self.started = time.monotonic()
+
+@@ -204,9 +184,9 @@
+         mj.mj_kinematics(self.model, self.data)
+         # Measure actual terminal clearance from collision geometry, independently
+         # of the capability's reported trajectory and door angle.
+-        clearance = min(
++        clearance = min((
+             mj.mj_geomDistance(self.model, self.data, hand, door, 1., None)
+-            for hand in self.hand_geoms for door in self.door_geoms
++            for hand in self.hand_geoms for door in self.door_geoms), default=None,
+         )
+         return dict(
+             hand_to_door_m=clearance,
+@@ -234,7 +214,9 @@
+         with (args.socket.parent / "state.bin").open("w+b") as state:
+             state.truncate(size)
+             device.snapshot = mmap.mmap(state.fileno(), size)
+-            device.snapshot[:] = bytes(size)
++            STATE_HEADER.pack_into(device.snapshot, 0, 2, time.time_ns(), 0., math.degrees(
++                device.data.qpos[device.hinge_qpos]))
++            device.snapshot[STATE_HEADER.size:] = device.data.qpos.tobytes()
+     with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as server:
+         server.bind(str(args.socket))
+         try:

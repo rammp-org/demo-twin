@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Render the simulation ROS parameters from the chair deployment (read-only)."""
+import argparse
+import json
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+CHAIR = HERE.parents[1] / "ws11-fridge/monday-next/chair-state-20261130"
+
+
+def selected_alternative(manifest, node_name, alternative_id):
+    node = next(node for node in manifest["nodes"] if node["name"] == node_name)
+    return next(alt for alt in node["alternatives"] if alt["id"] == alternative_id)
+
+
+def write_params(output, node, params):
+    (output / f"{node}.yaml").write_text(yaml.safe_dump({f"/{node}": {"ros__parameters": params}}))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("profile", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--mode", choices=("cpu-smoke", "full", "remote-gpu"), required=True)
+    args = parser.parse_args()
+    manifest = yaml.safe_load(args.manifest.read_text())
+    profile = yaml.safe_load(args.profile.read_text())
+    overrides = profile["overrides"]
+    selected = profile["selections"]
+
+    def selection(node):
+        alternative = selected[node]
+        if isinstance(alternative, list):
+            alternative, = alternative
+        return selected_alternative(manifest, node, alternative)
+
+    def params(node):
+        return {**selection(node).get("params", {}), **overrides.get(node, {})}
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    fridge = params("fridge")
+    measurements = yaml.safe_load((CHAIR / "measurements-20261130-tape-hinge.yaml").read_text())
+    fridge.update(measurements["fridge"])
+    fridge.update(
+        data_dir="/run-ws13/data", planner_world_dir="/run-ws13/worlds",
+        use_orchestrator=args.mode != "cpu-smoke",
+        allow_execute=args.mode != "cpu-smoke", open_step_through=False,
+    )
+    write_params(args.output, "fridge", fridge)
+    orchestrator = params("orchestrator")
+    orchestrator["push_token_to_streaming_node"] = False  # No display/stream bridge in this parked graph.
+    write_params(args.output, "rammp_orchestrator", orchestrator)
+    write_params(args.output, "rammp_curobo", params("planner"))
+    write_params(args.output, "sam3", params("sam3"))
+    peers = {name: selection(name)["container"] for name in ("planner", "sam3", "orchestrator")}
+    (args.output / "selected-peers.json").write_text(json.dumps(peers, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,463 @@
+{
+  "bag": "20261201_012650_open",
+  "frames": {
+    "scene_look": {
+      "stamp": 1796088411.9030309,
+      "register": true,
+      "edges": {
+        "door.hinge": {
+          "pixels": [
+            [
+              83,
+              123
+            ],
+            [
+              80,
+              372
+            ]
+          ]
+        },
+        "door.free": {
+          "pixels": [
+            [
+              197,
+              115
+            ],
+            [
+              206,
+              394
+            ]
+          ]
+        },
+        "door.top": {
+          "pixels": [
+            [
+              95,
+              114
+            ],
+            [
+              184,
+              100
+            ]
+          ]
+        },
+        "door.bottom": {
+          "pixels": [
+            [
+              86,
+              377
+            ],
+            [
+              184,
+              398
+            ]
+          ]
+        },
+        "bar.axis": {
+          "pixels": [
+            [
+              158,
+              216
+            ],
+            [
+              160,
+              281
+            ]
+          ],
+          "endpoints": true
+        },
+        "cabinet.cabinet_left.free": {
+          "pixels": [
+            [
+              72,
+              111
+            ],
+            [
+              73,
+              355
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              198,
+              77
+            ],
+            [
+              208,
+              369
+            ]
+          ]
+        },
+        "cabinet.cabinet_rail.top": {
+          "pixels": [
+            [
+              73,
+              87
+            ],
+            [
+              193,
+              61
+            ]
+          ]
+        },
+        "cabinet.cabinet_rail.bottom": {
+          "pixels": [
+            [
+              75,
+              98
+            ],
+            [
+              194,
+              73
+            ]
+          ]
+        },
+        "cabinet.support.top": {
+          "pixels": [
+            [
+              85,
+              380
+            ],
+            [
+              168,
+              398
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "wood_stile_front": {
+          "roi": [
+            207,
+            118,
+            215,
+            248
+          ],
+          "parts": [
+            "cabinet_right"
+          ],
+          "trusted": true
+        },
+        "closed_black_door": {
+          "roi": [
+            91,
+            148,
+            134,
+            341
+          ],
+          "parts": [
+            "door_slab"
+          ],
+          "trusted": false
+        }
+      }
+    },
+    "scene_open": {
+      "stamp": 1796088521.973745,
+      "edges": {
+        "body.top": {
+          "pixels": [
+            [
+              110,
+              126
+            ],
+            [
+              192,
+              110
+            ]
+          ]
+        },
+        "body.free": {
+          "pixels": [
+            [
+              201,
+              121
+            ],
+            [
+              207,
+              374
+            ]
+          ]
+        },
+        "body.bottom": {
+          "pixels": [
+            [
+              116,
+              368
+            ],
+            [
+              199,
+              385
+            ]
+          ]
+        },
+        "body.hinge": {
+          "pixels": [
+            [
+              104,
+              132
+            ],
+            [
+              107,
+              356
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "interior_visible_liner": {
+          "roi": [
+            112,
+            170,
+            127,
+            331
+          ],
+          "parts": [
+            "body_liner_0",
+            "body_liner_1",
+            "body_liner_2",
+            "body_liner_3",
+            "body_liner_4",
+            "body_liner_5",
+            "body_liner_6"
+          ],
+          "trusted": true
+        },
+        "wood_stile_front": {
+          "roi": [
+            207,
+            118,
+            215,
+            248
+          ],
+          "parts": [
+            "cabinet_right"
+          ],
+          "trusted": true
+        }
+      }
+    },
+    "wrist_look": {
+      "stamp": 1796088411.9470322,
+      "edges": {
+        "bar.axis": {
+          "pixels": [
+            [
+              268,
+              150
+            ],
+            [
+              277,
+              275
+            ]
+          ]
+        },
+        "door.free": {
+          "pixels": [
+            [
+              325,
+              15
+            ],
+            [
+              322,
+              382
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              351,
+              16
+            ],
+            [
+              338,
+              379
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "bar_front": {
+          "roi": [
+            268,
+            162,
+            275,
+            230
+          ],
+          "parts": [
+            "handle_bar"
+          ],
+          "trusted": true
+        }
+      }
+    },
+    "wrist_approach_early": {
+      "stamp": 1796088448.55219,
+      "edges": {
+        "bar.axis": {
+          "pixels": [
+            [
+              325,
+              283
+            ],
+            [
+              310,
+              385
+            ]
+          ]
+        },
+        "door.free": {
+          "pixels": [
+            [
+              444,
+              15
+            ],
+            [
+              324,
+              385
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              477,
+              15
+            ],
+            [
+              378,
+              385
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "bar_front": {
+          "roi": [
+            316,
+            307,
+            326,
+            328
+          ],
+          "parts": [
+            "handle_bar"
+          ],
+          "trusted": true
+        }
+      }
+    },
+    "wrist_approach_mid": {
+      "stamp": 1796088450.7453108,
+      "edges": {
+        "bar.axis": {
+          "pixels": [
+            [
+              429,
+              274
+            ],
+            [
+              392,
+              386
+            ]
+          ]
+        },
+        "door.free": {
+          "pixels": [
+            [
+              575,
+              12
+            ],
+            [
+              435,
+              386
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              612,
+              13
+            ],
+            [
+              487,
+              386
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "bar_front": {
+          "roi": [
+            404,
+            301,
+            417,
+            325
+          ],
+          "parts": [
+            "handle_bar"
+          ],
+          "trusted": true
+        }
+      }
+    },
+    "wrist_approach_late": {
+      "stamp": 1796088453.8453102,
+      "edges": {
+        "bar.axis": {
+          "pixels": [
+            [
+              394,
+              247
+            ],
+            [
+              385,
+              385
+            ]
+          ]
+        },
+        "door.free": {
+          "pixels": [
+            [
+              534,
+              13
+            ],
+            [
+              454,
+              385
+            ]
+          ]
+        },
+        "cabinet.cabinet_right.hinge": {
+          "pixels": [
+            [
+              594,
+              13
+            ],
+            [
+              494,
+              386
+            ]
+          ]
+        }
+      },
+      "depth": {
+        "bar_front": {
+          "roi": [
+            374,
+            256,
+            404,
+            326
+          ],
+          "parts": [
+            "handle_bar"
+          ],
+          "trusted": false
+        }
+      }
+    }
+  }
+}

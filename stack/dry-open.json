@@ -1,0 +1,11 @@
+{
+  "engine_id": "fridge",
+  "action_id": "open",
+  "params_json": {
+    "execute": false,
+    "profile": "standard",
+    "speed": 0.2,
+    "drive_base": false,
+    "base_moves": false
+  }
+}

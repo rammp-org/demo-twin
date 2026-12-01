@@ -1,0 +1,22 @@
+{
+  "scene_look": {
+    "rigid_pose_difference_mm": 4.757712034017498e-10,
+    "rigid_pose_difference_deg": 6.308575807781557e-11
+  },
+  "wrist_look": {
+    "rigid_pose_difference_mm": 0.006371402975285273,
+    "rigid_pose_difference_deg": 0.000807545672419126
+  },
+  "wrist_approach_early": {
+    "rigid_pose_difference_mm": 0.567764644033267,
+    "rigid_pose_difference_deg": 0.04354371962245171
+  },
+  "wrist_approach_mid": {
+    "rigid_pose_difference_mm": 0.44090007638936424,
+    "rigid_pose_difference_deg": 0.043497624862745284
+  },
+  "wrist_approach_late": {
+    "rigid_pose_difference_mm": 0.5938489037342279,
+    "rigid_pose_difference_deg": 0.004709482854397802
+  }
+}
