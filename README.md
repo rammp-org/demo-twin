@@ -116,7 +116,12 @@ only has data for the full-rate bags.
 
 `sim up` starts the pinned CPU runtime and leaves it running for goals.
 `sim goal` accepts an original chair goal JSON or a recording alias and prints
-the reached stages, exact run directory and a Foxglove file with VIZ1’s live stage messages. Without `--planner`, execution
+the reached stages, exact run directory and a Foxglove file with VIZ1’s live
+stage messages. For one of the four archived runs, the stack loads REPLAY1’s
+recorded start joints, two look masks and the matching speed-case force
+parameters. If the running stack holds a different case or has already sent
+a goal, it restarts the plant before replaying. Use `sim up --case open-003`
+to start that particular case up front. Without `--planner`, execution
 stops at the missing planner before motion. With a configured GPU socket peer
 it can run powered motion. See the [GPU host guide](stack/README.md).
 

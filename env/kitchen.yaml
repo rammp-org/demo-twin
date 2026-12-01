@@ -15,11 +15,24 @@ stations:
         handle_plate_height_m: 0.24765
   microwave: {spec: ws11-fridge/scene/microwave_counter.yaml, source: "11-30 tape and photo placeholders, annotated in the referenced spec"}
   fridge_dynamics:
-    # REPLAY1 can set MJCF hinge damping/frictionloss here and identify its fit.
-    # Seal breakaway and speed dependence belong to the simulation driver.
-    hinge: {}
-    source: "Uncalibrated. Default MJCF mass/friction inherited from WS11 scene builder pending REPLAY1."
-    driver: {}
+    source: "WS11 REPORT_REPLAY1.md, Plant calibration, and replay1/cases/."
+    hinge: {damping: 0, frictionloss: 0.85} # nominal 1.0× case; driver selects the case Coulomb torque
+    effective_door_mass_kg: 5.0            # inherited 5 kg REPLAY1 slab, not weighed; mass lives on the outer slab
+    driver:
+      pad_mu: 0.16  # fit to hold/slip, not independently measured. Side slips at 35 N net vs 24 N on the chair.
+      # The inherited jaw motor law is unchanged. Real preload was 18–31 N vs about 2 N in REPLAY1;
+      # the simulated radial swing load had the wrong sign.
+      default_speed: 1.0
+      # Segments rise from zero at the closed stop to the measured peak, then fall to zero.
+      # Angles include arm, pad and bar compliance. The three goal speeds select empirical cases;
+      # the effect of pull rate alone was not measured. Coulomb fits are near the wrench baseline.
+      speed_cases:
+        0.2: {seal_peak_nm: 9.69, seal_peak_deg: 1.72, seal_zero_deg: 2.07, coulomb_nm: 0.77}
+        0.6: {seal_peak_nm: 14.81, seal_peak_deg: 2.53, seal_zero_deg: 3.31, coulomb_nm: 1.75}
+        1.0: {seal_peak_nm: 11.20, seal_peak_deg: 2.06, seal_zero_deg: 2.65, coulomb_nm: 0.85}
+    # REPLAY1 validation failed. Its Standard push reached 84.6–85.4° on the 69.9 mm
+    # physical slab/liner; the planner used 106.7 mm. SIM2 preserves this geometry mismatch
+    # to reproduce the chair plan. The opposite radial load and weak preload leave grip margins unqualified.
 room_layout_placeholder:
   source: "PLACEHOLDER pending room survey. Layout, wall thickness and lights inherit the fridge station's illustrative room."
   # Provisional layout fit to the REAL1 open-003 scene camera. The counter itself abuts the fridge stile;

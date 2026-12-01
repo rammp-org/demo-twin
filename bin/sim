@@ -16,7 +16,7 @@ usage() {
 Usage: sim list
        sim play RUN_OR_BAG
        sim check BAG [ANNOTATIONS_JSON]
-       sim up [--planner HOST] [--detections recorded|live]
+       sim up [--planner HOST] [--detections recorded|live] [--case RUN]
        sim goal GOAL_JSON_OR_RUN
        sim down
 EOF
@@ -131,11 +131,13 @@ case ${1:-help} in
         shift
         planner=
         detections=recorded
+        case_id=open-004
         while [[ $# -gt 0 ]]; do
             [[ $# -ge 2 ]] || die "Missing value for $1"
             case $1 in
                 --planner) planner=$2 ;;
                 --detections) detections=$2 ;;
+                --case) case_id=$2 ;;
                 *) die "Unknown option $1" ;;
             esac
             shift 2
@@ -161,13 +163,21 @@ case ${1:-help} in
             : "${WS13_GPU_PEER_IP:?Configure the SAM 3 simulation IP in hosts/sam3.conf}"
         fi
         build_model
+        [[ $case_id =~ ^open-00[1-4]$ ]] || die "Unknown replay case $case_id. See sim list."
+        case_file=$work/replay1/cases/$case_id.json
+        if [[ -f $case_file ]]; then
+            export WS13_REPLAY_CASE=$case_file
+        elif [[ $case_id != open-004 ]]; then
+            die "REPLAY1 case is missing: $case_file"
+        fi
         mkdir "$active" 2>/dev/null || die "A stack is already registered. Run sim down."
+        printf '%s\n' "$planner" "$detections" "$case_id" >"$active/settings"
         export WS13_KITCHEN=$build/kitchen.xml WS13_RUN_ROOT=$work WS13_RUN_POINTER=$active/run
         export WS13_PERSIST=1 WS13_ACTION_ENDPOINT=/fridge/execute_action WS13_DETECTIONS=$detections
         if [[ -f $work/viz1/capability/capabilities/fridge/fridge/stage_viz.py ]]; then
             export WS13_CAPABILITY_REPO=$work/viz1/capability WS13_STAGE_VIZ=1
         fi
-        if [[ $detections == recorded && -f /tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz ]]; then
+        if [[ $detections == recorded && ! -f $case_file && -f /tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz ]]; then
             export WS13_RECORDED_LOOK=/tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz
         fi
         cores=$(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:8])))')
@@ -179,7 +189,8 @@ case ${1:-help} in
                 if [[ -f $run/ready ]]; then
                     echo "Stack ready ($mode). Open $run/action.log for the ROS checks."
                     cat "$run/action.log"
-                    echo "Send a chair goal with sim goal open-004. Stop the graph with sim down."
+                    sed -n '/^REPLAY1 plant/p' "$run/device.log"
+                    echo "Send a chair goal with sim goal $case_id. Stop the graph with sim down."
                     exit 0
                 fi
             fi
@@ -203,10 +214,24 @@ case ${1:-help} in
         [[ ! -d $goal ]] || goal=$goal/run.json
         [[ -f $goal ]] || die "Missing goal JSON at $goal"
         [[ -f $active/run ]] || die "Start the stack with sim up first"
+        exec 9>"$work/goal.lock"
+        flock -n 9 || die "Another goal is running"
         read -r run <"$active/run"
         [[ -f $run/ready ]] || die "The stack is not ready"
-        exec 9>"$run/goal.lock"
-        flock -n 9 || die "Another goal is running"
+        recorded=$(awk -F '\t' -v key="$(basename "$(dirname "$goal")")" '$2 == key { print $1 }' "$catalog")
+        if [[ -n $recorded && -f $work/replay1/cases/$recorded.json && -f $active/settings ]]; then
+            mapfile -t options <"$active/settings"
+            if [[ ${options[2]} != "$recorded" || -f $run/goal.started ]]; then
+                echo "Loading $recorded's recorded start joints, looks and force calibration."
+                "$0" down
+                args=(--case "$recorded" --detections "${options[1]}")
+                [[ -z ${options[0]} ]] || args+=(--planner "${options[0]}")
+                # The background graph must not retain the caller's goal lock.
+                "$0" up "${args[@]}" 9>&-
+                read -r run <"$active/run"
+            fi
+            echo "REPLAY1 reference: $work/replay1/cases/$recorded.json"
+        fi
         rm -f "$run/goal-result.json"
         touch "$run/goal.started"
         cp "$goal" "$run/goal.json"
@@ -258,7 +283,7 @@ PYTHON
         else
             echo "No registered simulation stack."
         fi
-        rm -f "$active/pid" "$active/run"
+        rm -f "$active/pid" "$active/run" "$active/settings"
         rmdir "$active" 2>/dev/null || true
         ;;
     help|-h|--help) usage ;;

@@ -56,7 +56,7 @@ cleanup() {
     for pid in "${pids[@]}"; do wait "$pid" 2>/dev/null || true; done
     if [[ -n ${graph:-} ]]; then wait "$graph" 2>/dev/null || true; fi
     docker ps --filter "name=$name" --format '{{.Names}}'
-    pgrep -af "[r]ender_camera.py.*$run|[r]ender_physics.py.*$run|[p]hysics_device.py.*$run" || true
+    pgrep -af "[r]ender_camera.py.*$run|[r]ender_physics.py.*$run|[p]hysics_device.py.*$run|[c]alibrated_device.py.*$run" || true
 }
 trap cleanup EXIT
 trap 'exit 143' TERM INT HUP
@@ -65,6 +65,14 @@ cp "$kit/physics_device.py" "$run/physics_device.py"
 patch --batch --fuzz=0 -d "$run" -p0 <"$here/mujoco-device.patch"
 cp "${model%.xml}.json" "$run/kitchen.json"
 if [[ -f $goal ]]; then cp "$goal" "$run/goal.json"; fi
+if [[ -n ${WS13_REPLAY_CASE:-} ]]; then
+    cp "$WS13_REPLAY_CASE" "$run/replay-case.json"
+    if [[ $detections == recorded ]]; then
+        for look in "${WS13_REPLAY_CASE%.json}"/*.npz; do
+            [[ ! -f $look ]] || cp "$look" "$run/recorded-look-${look##*/}"
+        done
+    fi
+fi
 if [[ -n ${WS13_RECORDED_LOOK:-} ]]; then
     cp "$WS13_RECORDED_LOOK" "$run/recorded-look.npz"
 fi
@@ -74,6 +82,7 @@ export MUJOCO_GL=egl EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 PYTHONDONT
 "$python" "$here/configure.py" "$manifest" "$profile" "$run" --mode "$mode"
 "$python" - "$run/kitchen.json" "$run/episode.json" "$run/fridge.yaml" "${WS13_START_STATE:-}" <<'PY'
 import json
+import math
 from pathlib import Path
 import sys
 import yaml
@@ -81,6 +90,10 @@ import yaml
 profile = json.loads(Path(sys.argv[1]).read_text())
 params = yaml.safe_load(Path(sys.argv[3]).read_text())["/fridge"]["ros__parameters"]
 state = json.loads(Path(sys.argv[4]).read_text()) if sys.argv[4] else {}
+case_file = Path(sys.argv[2]).with_name("replay-case.json")
+case = json.loads(case_file.read_text()) if case_file.is_file() else {}
+if case and not state:
+    state = {"arm_joints_rad": [math.radians(x) for x in case["start_joints_deg"]]}
 episode = dict(
     start_state=state or None,
     geometry={"hinge_along_door_m": params["hinge_along_door_m"]},
@@ -90,6 +103,11 @@ dynamics = profile["door_dynamics"].get("driver", {})
 for name in ("pad_mu", "seal_n", "closing_spring", "surface_scale"):
     if name in dynamics:
         episode[name] = dynamics[name]
+if dynamics.get("speed_cases"):
+    by_speed = {float(speed): fields for speed, fields in dynamics["speed_cases"].items()}
+    target_speed = float(case.get("speed", dynamics["default_speed"]))
+    speed = min(by_speed, key=lambda value: abs(value - target_speed))
+    episode.update(replay1_speed=speed, replay1=by_speed[speed])
 Path(sys.argv[2]).write_text(json.dumps({"episode": episode}))
 PY
 transport=(--network none -e ROS_LOCALHOST_ONLY=1)
@@ -126,7 +144,7 @@ else
     fi
 fi
 export PYTHONPATH="$run:$stage/bench:$here:$repo/ws13-sim/env:${PYTHONPATH:-}"
-setsid nice -n 10 "$python" "$run/physics_device.py" \
+setsid nice -n 10 "$python" "$here/calibrated_device.py" \
     --arm "$model" --episode "$run/episode.json" --socket "$run/device.sock" --render >"$run/device.log" 2>&1 &
 pids+=("$!")
 for view in wrist scene; do

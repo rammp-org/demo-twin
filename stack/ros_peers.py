@@ -149,9 +149,9 @@ def run(args):
     mib = node.create_publisher(MibStatus, "/rammp/mib/status", qos_profile_sensor_data)
     feeds = {view: CameraFeed(node, view) for view, _ in CAMERAS}
     generated = json.loads(args.generated.read_text())
-    recorded = None
-    if args.recorded_look:
-        recorded = RecordedLook(node, args.recorded_look, feeds["wrist"].model["color_frame"], generated["cameras"]["wrist"])
+    recorded = [RecordedLook(node, path, feeds["wrist"].model["color_frame"], generated["cameras"]["wrist"])
+                for path in args.recorded_look]
+    recorded_index = 0
     static.sendTransform(list(world_transforms(generated, args.config, feeds, node.get_clock().now().to_msg())))
     slots, latest = {}, {}
     mib_seq = 0
@@ -198,17 +198,20 @@ def run(args):
         latest[view] = counter, stamp, info, mask
 
     def detect(request, response):
+        nonlocal recorded_index
         view = "scene" if "/scene_camera/" in request.image_topic else "wrist"
         if view not in latest or time.time_ns() - latest[view][1] > 500_000_000:
             response.message = "no recent simulated frame"
             return response
         _, _, stamp, mask = latest[view]
-        if recorded is not None and view == "wrist":
-            mask = recorded.match()
+        if recorded and view == "wrist":
+            look = recorded[recorded_index % len(recorded)]
+            mask = look.match()
             if mask is None:
                 response.message = "live wrist pose differs from saved look (10 mm / 1.5 deg maximum)"
                 return response
-            node.get_logger().info(f"using recorded wrist look mask with {mask.sum()} pixels")
+            recorded_index += 1
+            node.get_logger().info(f"using recorded wrist look {recorded_index} with {mask.sum()} pixels")
         response.success = True
         response.detections.header.stamp = stamp
         if mask.any() and any("handle" in prompt.lower() for prompt in request.prompts):
@@ -238,5 +241,5 @@ if __name__ == "__main__":
     parser.add_argument("generated", type=Path)
     parser.add_argument("config", type=Path)
     parser.add_argument("--geometric", action="store_true")
-    parser.add_argument("--recorded-look", type=Path)
+    parser.add_argument("--recorded-look", type=Path, action="append", default=[])
     run(parser.parse_args())

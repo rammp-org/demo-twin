@@ -111,11 +111,49 @@ so it is almost insensitive to this length and vertical shift.
 [Final geometry metrics](accuracy/sim2/height-and-handle.json) ·
 [Height-only wrist fits](accuracy/sim2/height-fit.json) · [Final wrist fits](accuracy/sim2/cad-fit.json)
 
+## REPLAY1 contact calibration
+
+The calibrated device applies the measured piecewise seal torque and the
+per-case Coulomb hinge friction. The two friction surfaces that contact
+during the pinch now both use the REPLAY1 fitted sliding coefficient 0.16.
+The door has a 5 kg effective moving mass at the outer slab. This follows
+REPLAY1's assumed slab mass and is unaudited by physical weighing.
+
+| Goal speed | Seal peak | Angle at peak | Torque zero by | Running Coulomb torque |
+| --- | ---: | ---: | ---: | ---: |
+| 0.2 | 9.69 N·m | 1.72° | 2.07° | 0.77 N·m |
+| 0.6 | 14.81 N·m | 2.53° | 3.31° | 1.75 N·m |
+| 1.0 | 11.20 N·m | 2.06° | 2.65° | 0.85 N·m |
+
+A CPU test sampled the actual MuJoCo passive torque at the closed stop,
+half-peak angle, peak, release and after release for all three cases. It
+read `[0, 5.60, 11.20, 0, 0]` N·m for speed 1.0. The speed 0.2 and 0.6
+tests read their configured 9.69 and 14.81 N·m peaks. The same test checked
+the actual moving-body mass and friction on pads and handle. These are
+implementation checks of the imported curve. The force at the hand is a
+separate contact outcome.
+
+REPLAY1's bench validation failed. Its side grasp dropped at 35 N against
+24 N measured, its preload was about 2 N against 18–31 N real, and its
+radial load was in the opposite direction. Its Standard pushes ended at
+84.6–85.4° with the 106.7 mm planner slab and 69.9 mm physical slab/liner.
+These limits and the calibration source sit next to the parameters in
+[env/kitchen.yaml](env/kitchen.yaml). SIM2 keeps the taped physical geometry
+and the chair's planning parameters.
+
+On muk, `sim goal open-003` switched from the default open-004 case, restarted
+at its recorded joints and used the 0.6-speed force profile before reaching
+world update. The original case JSON files, archived masks, stage timings,
+fitted hinge and force samples are staged under
+`/tmp/ws13-sim2/replay1/cases`. The original goal JSON controls the attempt.
+The stack independently records contact force in `hand.npz` beside
+`trace.npz` when the graph disconnects.
+
 ## Powered open
 
 CPU preflight reached world update after both live-depth fits agreed.
 `/rammp_curobo/set_world` was unavailable in the CPU-only graph. It submitted
-zero plans and refused before motion. The recorded-mask stack preflight read z = 310.9 mm. The geometry-mask accuracy
+zero plans and refused before motion. The recorded-mask stack preflight read z = 311.0 mm after two archived looks. The geometry-mask accuracy
 numbers in the table use a different mask on the same simulated depth. The
 archived mask can cover mismatched pixels, so the accuracy numbers do not
 imply sub-millimetre parity under the recorded-mask configuration.

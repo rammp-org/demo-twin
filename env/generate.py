@@ -215,7 +215,7 @@ def chair_visuals(proxy, config, park):
         proxy.add("scan_" + key, "fixed", "chair_" + key, shape, geoms=None)
 
 
-def add_station(root, station, directory, pose, hinge_params):
+def add_station(root, station, directory, pose, dynamics):
     source = ET.fromstring(station.mjcf()).find("worldbody/body")
     source.set("pos", fmt(pose[:3, 3]))
     source.set("quat", quat(pose[:3, :3]))
@@ -223,8 +223,12 @@ def add_station(root, station, directory, pose, hinge_params):
     door = source.find("body")
     for collider in source.findall("geom") + door.findall("geom"):
         (source if collider in source else door).remove(collider)
-    door.find("joint").attrib.update({name: fmt(value) for name, value in hinge_params.items()})
+    door.find("joint").attrib.update({name: fmt(value) for name, value in dynamics.get("hinge", {}).items()})
     part_groups(station, source, door, root.find("asset"), directory)
+    if "effective_door_mass_kg" in dynamics:
+        for geom in door.findall("geom"):
+            mass = dynamics["effective_door_mass_kg"] if geom.get("name") == "door_slab" else 0.
+            geom.set("mass", fmt(mass))
 
 
 def robot_model(config, arm_model, park, cameras):
@@ -352,7 +356,7 @@ def build(config_path, output, arm_asset_root):
     proxy.parts = [part for part in proxy.parts if part.get("render", True)]
 
     for name, station in stations.items():
-        params = config["stations"]["fridge_dynamics"]["hinge"] if name == "fridge" else {}
+        params = config["stations"]["fridge_dynamics"] if name == "fridge" else {}
         add_station(root, station, output / "mesh", station_poses[name], params)
         for view, spec in station.config["views"].items():
             add_view(world, view, spec, station_poses[name])

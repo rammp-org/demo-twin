@@ -26,7 +26,9 @@ peers=()
 if [[ $WS13_MODE == cpu-smoke || $WS13_MODE == planner-rpc ]]; then arbitration=disabled; fi
 if [[ $WS13_DETECTIONS == recorded ]]; then
     peers=(--geometric)
-    if [[ -f /run-ws13/recorded-look.npz ]]; then peers+=(--recorded-look /run-ws13/recorded-look.npz); fi
+    for look in /run-ws13/recorded-look*.npz; do
+        [[ ! -f $look ]] || peers+=(--recorded-look "$look")
+    done
 fi
 spawn arm "$driver" --sim --rt-priority 0 --cpu "$WS13_RT_CPU" --ros-args \
     --params-file /config/robot/arm_presets.yaml -p "arbitration_mode:=$arbitration"
