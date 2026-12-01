@@ -68,6 +68,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bay", type=Path)
     parser.add_argument("profile", type=Path)
+    parser.add_argument(
+        "--inflation-faces", type=int, choices=(0, 1), nargs=6,
+        metavar=("DEPTH_MINUS", "DEPTH_PLUS", "LATERAL_MINUS", "LATERAL_PLUS", "Z_MINUS", "Z_PLUS"),
+        help="enable additional arm-planner padding per face in depth, lateral and height order",
+    )
+    parser.add_argument("--push-settle-margin-deg", type=float, help="request a checked extension beyond 90 degrees")
     args = parser.parse_args()
     profile = handle_relative_profile(yaml.safe_load(args.bay.read_text()))
+    if args.inflation_faces is not None:
+        profile["inflation_faces"] = [args.inflation_faces[i:i + 2] for i in (0, 2, 4)]
+    if args.push_settle_margin_deg is not None:
+        profile["push_settle_margin_deg"] = args.push_settle_margin_deg
     args.profile.write_text(yaml.safe_dump(profile, sort_keys=False))

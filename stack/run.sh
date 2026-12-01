@@ -69,8 +69,20 @@ cp "${model%.xml}.json" "$run/kitchen.json"
 if [[ ${WS13_CABINET_WORLD:-0} == 1 ]]; then
     cp "$(dirname "$model")/cabinet-world.json" "$run/cabinet-world.json"
 fi
+if [[ -n ${WS13_CABINET_BAY_FILE:-} ]]; then
+    cp "$WS13_CABINET_BAY_FILE" "$run/cabinet-bay.yaml"
+fi
 if [[ ${WS13_RECORDED_OBSERVATION:-0} == 1 ]]; then
     cp "$(dirname "$model")/observation.json" "$run/observation.json"
+fi
+if [[ -n ${WS13_GRASP_SEED_FILE:-} ]]; then
+    cp "$WS13_GRASP_SEED_FILE" "$run/grasp-seed.json"
+fi
+if [[ -n ${WS13_LIVE_REFERENCE_BIAS_FILE:-} ]]; then
+    cp "$WS13_LIVE_REFERENCE_BIAS_FILE" "$run/live-reference-bias.json"
+fi
+if [[ -n ${WS13_SWING_OFFSET_DEG:-} ]]; then
+    printf '%s\n' "$WS13_SWING_OFFSET_DEG" >"$run/swing-offset-deg"
 fi
 if [[ -f $goal ]]; then cp "$goal" "$run/goal.json"; fi
 if [[ -n ${WS13_REPLAY_CASE:-} ]]; then
@@ -118,11 +130,12 @@ case_file = Path(sys.argv[2]).with_name("replay-case.json")
 case = json.loads(case_file.read_text()) if case_file.is_file() else {}
 if case and not state:
     state = {"arm_joints_rad": [math.radians(x) for x in case["start_joints_deg"]]}
-if case.get("proven_seed"):
-    # The chair had an existing successful grasp to try first. Replan and
-    # validate every leg normally with that same ordering input.
+seed_file = Path(sys.argv[2]).with_name("grasp-seed.json")
+ordering_seed = json.loads(seed_file.read_text()) if seed_file.is_file() else case.get("proven_seed")
+if ordering_seed:
+    # Replan and validate every leg normally with this ordering input.
     seed = Path(sys.argv[2]).parent / "data" / "proven_opens.json"
-    seed.write_text(json.dumps([case["proven_seed"]]) + "\n")
+    seed.write_text(json.dumps([ordering_seed]) + "\n")
 episode = dict(
     start_state=state or None,
     geometry={"hinge_along_door_m": params["hinge_along_door_m"]},

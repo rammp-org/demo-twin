@@ -1,0 +1,20 @@
+diff --git a/capabilities/fridge/fridge/open_door.py b/capabilities/fridge/fridge/open_door.py
+--- a/capabilities/fridge/fridge/open_door.py
++++ b/capabilities/fridge/fridge/open_door.py
+@@ -1779,3 +1779,16 @@ def execute_open(ai, planner, plan, *, fast=False):
++    swing_offset = Path("/run-ws13/swing-offset-deg")
++    if not hook and swing_offset.is_file():
++        angle = plan["swing_deg"] + float(swing_offset.read_text())
++        real = dict(cand, pos=np.asarray(st["ee_pos"][:3]), quat=np.asarray(st["ee_pos"][3:7]))
++        sw, why = timing.timed("sim_offset_swing_plan")(planner.motion)(
++            swing_goals(model, real, angle, plan.get("lag", 0.0)),
++            st["position"],
++            start_pose=(real["pos"], real["quat"]),
++        )
++        if sw is None:
++            raise Refused(f"SIM offset swing did not plan: {why}")
++        say(f"SIM physical swing target {angle:.1f} deg; checked release remains at {plan['swing_deg']:.1f} deg")
++
+     save_door_geometry(**plan["hinge_fields"])
+     # Reuse the checked preflight pull when the measured grasp agrees.
+     if sw.joined is None:

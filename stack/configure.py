@@ -58,6 +58,15 @@ def main():
         for setting in ("open_push_first", "open_release_replan"):
             if setting in recorded:
                 fridge[setting] = recorded[setting]
+    if os.environ.get("WS13_CABINET_BAY_FILE"):
+        fridge["cabinet_bay_file"] = "/run-ws13/cabinet-bay.yaml"
+        fridge["cabinet_inflation_m"] = float(os.environ.get("WS13_CABINET_INFLATION_M", "0"))
+    if os.environ.get("WS13_MEASURED_DOOR_DEPTH") == "1":
+        tape = json.loads((args.output / "kitchen.json").read_text())["fridge_taped"]
+        fridge["door_depth_m"] = tape["door_slab_thickness_m"] + tape["door_liner_thickness_m"]
+    if push := os.environ.get("WS13_PUSH_FIRST"):
+        fridge["open_push_first"] = [float(value) for value in json.loads(push)]
+        fridge["open_release_replan"] = "same"
     if os.environ.get("WS13_STAGE_VIZ") == "1":
         fridge["stage_viz_enabled"] = True
     write_params(args.output, "fridge", fridge)

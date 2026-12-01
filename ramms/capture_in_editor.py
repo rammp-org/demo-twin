@@ -45,7 +45,7 @@ def make_lights(actors, lights):
             component.set_editor_property(name, value)
 
 
-def capture(actors, world, spec, bias):
+def capture(actors, world, spec, bias, mesh_actors):
     width, height = spec["size"]
     camera = tagged(actors.spawn_actor_from_class(unreal.SceneCapture2D, unreal.Vector()))
     camera.set_actor_transform(pose(spec["pose"]), False, True)
@@ -70,6 +70,15 @@ def capture(actors, world, spec, bias):
     for _ in range(32):
         component.capture_scene()
     renderer.export_render_target(world, target, str(JOB), spec["name"] + "_rgb.png")
+    if animation := spec.get("animation"):
+        folder = JOB / "frames"
+        folder.mkdir(exist_ok=True)
+        moving = [mesh_actors[i] for i in animation["moving_parts"]]
+        for index, frame in enumerate(animation["frames"]):
+            for actor, transform in zip(moving, frame, strict=True):
+                actor.set_actor_transform(pose(transform), False, True)
+            component.capture_scene()
+            renderer.export_render_target(world, target, str(folder), f"{index:05d}.png")
     if spec["K"]:
         depth = renderer.create_render_target2d(world, width, height, unreal.TextureRenderTargetFormat.RTF_RGBA32F)
         component.set_editor_property("texture_target", depth)
@@ -86,10 +95,11 @@ def capture(actors, world, spec, bias):
 def main():
     job = json.loads((JOB / "capture.json").read_text())
     load_manifest = runpy.run_path(str(JOB / "import_materials.py"))["import_manifest"]
-    for file in job["manifests"].values():
-        report = load_manifest(file)
-        if report["errors"]:
-            raise RuntimeError(report["errors"])
+    if not job.get("preimported"):
+        for file in job["manifests"].values():
+            report = load_manifest(file)
+            if report["errors"]:
+                raise RuntimeError(report["errors"])
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     try:
@@ -98,12 +108,14 @@ def main():
                 if TAG in map(str, actor.tags):
                     actors.destroy_actor(actor)
             make_lights(actors, job["lights"])
+            mesh_actors = []
             for item in view["meshes"]:
                 mesh = unreal.load_asset(item["asset"])
                 actor = tagged(actors.spawn_actor_from_object(mesh, unreal.Vector(), unreal.Rotator()))
                 actor.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
                 actor.set_actor_transform(pose(item["pose"]), False, True)
-            capture(actors, world, view, job["exposure"])
+                mesh_actors.append(actor)
+            capture(actors, world, view, job["exposure"], mesh_actors)
     finally:
         for actor in actors.get_all_level_actors():
             if TAG in map(str, actor.tags):
