@@ -110,7 +110,7 @@ def ray_box(rays, origin, lo, hi):
 
 def depth_metrics(raw, T, intrinsics, patches, bounds):
     """Compare only pixels in annotated regions to the named generated geometry.
-    
+
     The camera ray uses unit optical z, so the predicted intersection parameter is the
     rectified optical depth in metres. Eroded rectangles should sit away from boundaries.
     """
