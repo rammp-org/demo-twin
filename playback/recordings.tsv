@@ -1,0 +1,6 @@
+open-001	20261201_004345_open	node bag + arm.npz + console.log; no hand wrench
+open-002	20261201_011503_open	node bag + arm.npz + console.log; no hand wrench
+open-003	20261201_012650_open	node bag + arm.npz + console.log; wrench in open-003-full
+open-004	20261201_013230_open	node bag + arm.npz + console.log; wrench in open-004-full
+open-003-full	open-003-speed06-202643	full-rate bag
+open-004-full	open-004-speed10-203223	full-rate bag

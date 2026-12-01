@@ -8,29 +8,41 @@ model=${WS13_KITCHEN:-/tmp/ws13-sim1/build/kitchen.xml}
 python=${WS13_PYTHON:-$repo/ws13-sim/env/python.sh}
 mode=${1:-cpu-smoke}
 goal=${2:-}
-[[ $mode == cpu-smoke || $mode == full || $mode == remote-gpu ]] || { echo "usage: $0 [cpu-smoke|full|remote-gpu] [GOAL_JSON]" >&2; exit 2; }
+detections=${WS13_DETECTIONS:-}
+if [[ -z $detections ]]; then
+    case $mode in
+        cpu-smoke|planner-rpc) detections=recorded ;;
+        *) detections=live ;;
+    esac
+fi
+[[ $mode == cpu-smoke || $mode == full || $mode == remote-gpu || $mode == planner-rpc ]] || { echo "usage: $0 [cpu-smoke|full|remote-gpu|planner-rpc] [GOAL_JSON]" >&2; exit 2; }
 cpu_set=$(taskset -pc "$$" | awk '{print $NF}')
 rt_cpu=${WS13_RT_CPU:-${cpu_set%%[-,]*}}
 image=${WS13_ROS_IMAGE:-rammp-arm-test:dev}
 docker image inspect "$image" >/dev/null
 if [[ $mode != cpu-smoke ]]; then
-    [[ -f $goal ]] || { echo "Pass the chair ExecuteAction JSON as the second argument" >&2; exit 2; }
+    [[ ${WS13_PERSIST:-0} == 1 || -f $goal ]] || { echo "Pass the chair ExecuteAction JSON as the second argument" >&2; exit 2; }
     if [[ $mode == full ]]; then
         nvidia-smi --query-gpu=name,memory.free --format=csv ||
             { echo "Full mode needs native cuRobo and SAM3, and no NVIDIA GPU is available" >&2; exit 75; }
-    else
+    elif [[ $mode == remote-gpu ]]; then
         : "${WS13_DDS_BIND_IP:?set the local sim-network IPv4 address}"
         : "${WS13_GPU_PEER_IP:?set the remote sim-network IPv4 address}"
         [[ -d ${WS13_SHARED_WORLDS:-} ]] || { echo "Set WS13_SHARED_WORLDS to the directory shared with the remote planner" >&2; exit 2; }
     fi
 fi
+if [[ $mode == planner-rpc ]]; then
+    [[ -S ${WS13_PLANNER_SOCKET:-} ]] || { echo "Planner socket unavailable: ${WS13_PLANNER_SOCKET:-unset}" >&2; exit 2; }
+fi
 [[ -f $model && -f ${model%.xml}.json ]] || { echo "Missing generated kitchen.xml and kitchen.json" >&2; exit 2; }
+capability=${WS13_CAPABILITY_REPO:-$stage/repo}
 manifest="$stage/deployment/sheppy-manifest.yaml"
 profile=${WS13_PROFILE:-$stage/deployment/profiles/gen_1_5_monday_dry.yaml}
-for required in "$manifest" "$profile" "$stage/runtime/install/local_setup.bash" "$stage/repo/capabilities/fridge/fridge/node.py" "$stage/bench/gripper.py"; do
+for required in "$manifest" "$profile" "$stage/runtime/install/local_setup.bash" "$capability/capabilities/fridge/fridge/node.py" "$stage/bench/gripper.py"; do
     [[ -r $required ]] || { echo "Missing stack dependency $required" >&2; exit 2; }
 done
-run=$(mktemp -d "$stage/run.XXXXXXXX")
+run=$(mktemp -d "${WS13_RUN_ROOT:-$stage}/run.XXXXXXXX")
+if [[ -n ${WS13_RUN_POINTER:-} ]]; then printf "%s\n" "$run" >"$WS13_RUN_POINTER"; fi
 echo "Logs are in $run"
 mkdir -p "$run"/{data,worlds,ros}
 name="ws13-stack-${run##*.}"
@@ -44,7 +56,7 @@ cleanup() {
     for pid in "${pids[@]}"; do wait "$pid" 2>/dev/null || true; done
     if [[ -n ${graph:-} ]]; then wait "$graph" 2>/dev/null || true; fi
     docker ps --filter "name=$name" --format '{{.Names}}'
-    pgrep -af "[r]ender_camera.py.*$run|[r]ender_physics.py.*$run|[p]hysics_device.py.*$run|[U]nrealEditor" || true
+    pgrep -af "[r]ender_camera.py.*$run|[r]ender_physics.py.*$run|[p]hysics_device.py.*$run" || true
 }
 trap cleanup EXIT
 trap 'exit 143' TERM INT HUP
@@ -54,7 +66,6 @@ patch --batch --fuzz=0 -d "$run" -p0 <"$here/mujoco-device.patch"
 cp "${model%.xml}.json" "$run/kitchen.json"
 if [[ -f $goal ]]; then cp "$goal" "$run/goal.json"; fi
 if [[ -n ${WS13_RECORDED_LOOK:-} ]]; then
-    [[ $mode == cpu-smoke ]] || { echo "A recorded look requires cpu-smoke mode" >&2; exit 2; }
     cp "$WS13_RECORDED_LOOK" "$run/recorded-look.npz"
 fi
 export ROS_DOMAIN_ID=46 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_NUM_THREADS=1
@@ -83,15 +94,36 @@ Path(sys.argv[2]).write_text(json.dumps({"episode": episode}))
 PY
 transport=(--network none -e ROS_LOCALHOST_ONLY=1)
 native_peer_args=()
-if [[ $mode == remote-gpu ]]; then
+if [[ $mode == remote-gpu || ( $mode != full && $detections == live ) ]]; then
     "$python" "$here/dds_profile.py" "$WS13_DDS_BIND_IP" "$WS13_GPU_PEER_IP" "$run/fastdds.xml"
     transport=(--network host -e ROS_LOCALHOST_ONLY=0
-       -e FASTRTPS_DEFAULT_PROFILES_FILE=/run-ws13/fastdds.xml
-       -v "$WS13_SHARED_WORLDS:/run-ws13/worlds")
-    native_peer_args=(--remote local --shared-worlds "$WS13_SHARED_WORLDS")
+       -e FASTRTPS_DEFAULT_PROFILES_FILE=/run-ws13/fastdds.xml)
+    if [[ $mode == remote-gpu ]]; then
+        transport+=(-v "$WS13_SHARED_WORLDS:/run-ws13/worlds")
+        native_peer_args=(--remote local --shared-worlds "$WS13_SHARED_WORLDS")
+    fi
 fi
-if [[ $mode != cpu-smoke ]]; then
-    "$python" "$here/full_peers.py" "$name" "$run" "$stage" "${native_peer_args[@]}" --check
+if [[ $mode == planner-rpc ]]; then
+    python3 - "$WS13_PLANNER_SOCKET" <<'PYTHON'
+import json
+import socket
+import sys
+
+with socket.socket(socket.AF_UNIX) as connection:
+    connection.settimeout(15)
+    connection.connect(sys.argv[1])
+    connection.sendall(b'["model", [], []]\n')
+    with connection.makefile("rb") as file:
+        result = json.loads(file.readline())
+    if not result.get("urdf"):
+        raise SystemExit(f"Planner socket health check failed: {result.get('error', result)}")
+PYTHON
+    sed 's|/run-mon3/worlds|/run-ws13/worlds|' "$kit/planner_rpc_ros.py" >"$run/planner_rpc_ros.py"
+    transport+=(-e MON3_PLANNER_SOCKET=/run-ws13/planner.sock -v "$WS13_PLANNER_SOCKET:/run-ws13/planner.sock")
+else
+    if [[ $mode != cpu-smoke ]]; then
+        "$python" "$here/full_peers.py" "$name" "$run" "$stage" "${native_peer_args[@]}" --check
+    fi
 fi
 export PYTHONPATH="$run:$stage/bench:$here:$repo/ws13-sim/env:${PYTHONPATH:-}"
 setsid nice -n 10 "$python" "$run/physics_device.py" \
@@ -112,13 +144,13 @@ nice -n 10 docker run --rm --name "$name" "${transport[@]}" --ipc shareable --pu
     -e ROS_DOMAIN_ID=46 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
     -e HOME=/run-ws13 -e ROS_LOG_DIR=/run-ws13/ros -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
     -e KINOVA_SIM_PHYSICS_SOCKET=/run-ws13/device.sock -e PYTHONDONTWRITEBYTECODE=1 \
-    -e "WS13_MODE=$mode" -e "WS13_RT_CPU=$rt_cpu" -e "WS13_ACTION_ENDPOINT=${WS13_ACTION_ENDPOINT:-/rammp_orchestrator/execute_action}" \
-    -v "$run:/run-ws13" -v "$stage/runtime:/runtime:ro" -v "$stage/repo:/repo:ro" \
+    -e "WS13_STAGE_VIZ=${WS13_STAGE_VIZ:-0}" -e "WS13_PERSIST=${WS13_PERSIST:-0}" -e "WS13_DETECTIONS=$detections" -e "WS13_MODE=$mode" -e "WS13_RT_CPU=$rt_cpu" -e "WS13_ACTION_ENDPOINT=${WS13_ACTION_ENDPOINT:-/rammp_orchestrator/execute_action}" \
+    -v "$run:/run-ws13" -v "$stage/runtime:/runtime:ro" -v "$capability:/repo:ro" \
     -v "$stage/deployment/config/robots/gen_1_5:/config/robot:ro" \
     -v "$here:/stack:ro" -v "$repo/ws11-fridge/cam:/cam:ro" \
     --entrypoint /bin/bash "$image" /stack/container.sh >"$run/action.log" 2>&1 &
 graph=$!
-if [[ $mode != cpu-smoke ]]; then
+if [[ $mode == full || $mode == remote-gpu ]]; then
     setsid nice -n 10 "$python" "$here/full_peers.py" "$name" "$run" "$stage" "${native_peer_args[@]}" >"$run/full-peers.log" 2>&1 &
     pids+=("$!")
 fi

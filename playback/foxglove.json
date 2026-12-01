@@ -1,0 +1,761 @@
+{
+  "configById": {
+    "Image!recorded-wrist": {
+      "foxglovePanelTitle": "Recorded wrist",
+      "imageMode": {
+        "imageTopic": "/recorded/wrist"
+      }
+    },
+    "Image!twin-wrist": {
+      "foxglovePanelTitle": "Twin wrist",
+      "imageMode": {
+        "imageTopic": "/twin/wrist"
+      }
+    },
+    "Image!recorded-scene": {
+      "foxglovePanelTitle": "Recorded scene",
+      "imageMode": {
+        "imageTopic": "/recorded/scene"
+      }
+    },
+    "Image!twin-scene": {
+      "foxglovePanelTitle": "Twin scene",
+      "imageMode": {
+        "imageTopic": "/twin/scene"
+      }
+    },
+    "Plot!joints": {
+      "foxglovePanelTitle": "Recorded arm joints (rad)",
+      "paths": [
+        {
+          "value": "/joint_states.position[0]",
+          "label": "J1",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[1]",
+          "label": "J2",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[2]",
+          "label": "J3",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[3]",
+          "label": "J4",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[4]",
+          "label": "J5",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[5]",
+          "label": "J6",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[6]",
+          "label": "J7",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!jaw": {
+      "foxglovePanelTitle": "Recorded jaw (rad)",
+      "paths": [
+        {
+          "value": "/joint_states.position[7]",
+          "label": "Jaw",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!wrench": {
+      "foxglovePanelTitle": "Wrench at the hand (/ee_state)",
+      "paths": [
+        {
+          "value": "/ee_state.wrench.force.x",
+          "label": "Fx N",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/ee_state.wrench.force.y",
+          "label": "Fy N",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/ee_state.wrench.force.z",
+          "label": "Fz N",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/ee_state.wrench.torque.x",
+          "label": "Tx N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/ee_state.wrench.torque.y",
+          "label": "Ty N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/ee_state.wrench.torque.z",
+          "label": "Tz N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "RosOut!fridge": {
+      "foxglovePanelTitle": "Fridge stage logs",
+      "searchTerms": [],
+      "minLogLevel": 1,
+      "topicToRender": "/rosout"
+    },
+    "StateTransitions!fridge": {
+      "foxglovePanelTitle": "Fridge stages from the node log",
+      "paths": [
+        {
+          "value": "/ws13/stage.data",
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "isSynced": true
+    },
+    "3D!stage": {
+      "foxglovePanelTitle": "Stage markers (arm_mount)",
+      "followTf": "arm_mount",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "perspective": true,
+        "distance": 2.2,
+        "phi": 55,
+        "thetaOffset": 120,
+        "targetOffset": [
+          0.5,
+          0,
+          0.3
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.05,
+        "far": 50
+      },
+      "scene": {
+        "transforms": {
+          "axisScale": 0.6,
+          "labelSize": 0.05
+        }
+      },
+      "transforms": {},
+      "topics": {
+        "/fridge/stage/markers": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "grid",
+          "layerId": "foxglove.Grid",
+          "size": 4,
+          "divisions": 8,
+          "lineWidth": 1,
+          "color": "#888888ff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "frameId": "arm_mount"
+        }
+      },
+      "imageMode": {}
+    },
+    "Image!debug": {
+      "foxglovePanelTitle": "Look: mask and fit",
+      "imageMode": {
+        "imageTopic": "/fridge/stage/image/compressed"
+      },
+      "cameraState": {},
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {}
+    },
+    "Image!wrist": {
+      "foxglovePanelTitle": "Wrist camera",
+      "imageMode": {
+        "imageTopic": "/recorded/wrist"
+      },
+      "cameraState": {},
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {}
+    },
+    "Image!scene": {
+      "foxglovePanelTitle": "Scene camera",
+      "imageMode": {
+        "imageTopic": "/recorded/scene"
+      },
+      "cameraState": {},
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {}
+    },
+    "RawMessages!status": {
+      "foxglovePanelTitle": "Stage status (JSON)",
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/fridge/stage/status.data",
+      "fontSize": 12
+    },
+    "Plot!stage": {
+      "foxglovePanelTitle": "Stage index, jaw, door angle from the hand",
+      "paths": [
+        {
+          "value": "/fridge/stage/numbers.data[0]",
+          "label": "stage index",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.position[7]",
+          "label": "jaw (rad)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[3]",
+          "label": "door deg from the hand (jaw closed)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!error": {
+      "foxglovePanelTitle": "Joint deviation from the planned path (deg), tool to grasp (cm)",
+      "paths": [
+        {
+          "value": "/fridge/stage/numbers.data[4]",
+          "label": "max joint deviation from planned path, deg",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[5]",
+          "label": "tool to grasp, cm",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!torque": {
+      "foxglovePanelTitle": "Joint torques (/joint_states.effort)",
+      "paths": [
+        {
+          "value": "/joint_states.effort[0]",
+          "label": "J1 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[1]",
+          "label": "J2 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[2]",
+          "label": "J3 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[3]",
+          "label": "J4 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[4]",
+          "label": "J5 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[5]",
+          "label": "J6 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/joint_states.effort[6]",
+          "label": "J7 N m",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!pull": {
+      "foxglovePanelTitle": "PULL: hand force on the door (N), seal",
+      "paths": [
+        {
+          "value": "/fridge/stage/numbers.data[6]",
+          "label": "opening the door (along the arc)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[7]",
+          "label": "toward the hinge (along the door)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[8]",
+          "label": "size",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[11]",
+          "label": "seal let go (0/1)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[3]",
+          "label": "door from the hand, deg",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!grip": {
+      "foxglovePanelTitle": "GRIP CHECK: jaw against its latch and the lost threshold",
+      "paths": [
+        {
+          "value": "/joint_states.position[7]",
+          "label": "jaw (rad)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[9]",
+          "label": "latched at the grasp",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[10]",
+          "label": "grip LOST above this",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!planner": {
+      "foxglovePanelTitle": "SEARCH: planner requests so far, failed, waiting at a stop",
+      "paths": [
+        {
+          "value": "/fridge/stage/numbers.data[12]",
+          "label": "requests",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[13]",
+          "label": "failed",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[14]",
+          "label": "waiting at a stop (0/1)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[0]",
+          "label": "stage index",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "Plot!base": {
+      "foxglovePanelTitle": "BASE: chair travel and distance to the fridge plane (m)",
+      "paths": [
+        {
+          "value": "/fridge/stage/numbers.data[15]",
+          "label": "chair moved since the goal started (odometry)",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/numbers.data[16]",
+          "label": "arm mount to the fridge's front plane",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 90
+    },
+    "StateTransitions!calls": {
+      "foxglovePanelTitle": "SEARCH timeline: each planner request as it returns (n result kind leg seconds)",
+      "paths": [
+        {
+          "value": "/fridge/stage/search_call.data",
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/fridge/stage/status.data",
+          "timestampMethod": "receiveTime",
+          "enabled": false
+        }
+      ],
+      "isSynced": true
+    },
+    "RawMessages!search": {
+      "foxglovePanelTitle": "SEARCH table (JSON: summary, candidates, rows)",
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/fridge/stage/search.data",
+      "fontSize": 12
+    },
+    "3D!top": {
+      "foxglovePanelTitle": "TOP DOWN: fridge plane (red), chair start, advised (yellow) and commanded (cyan) move, odometry path (green)",
+      "followTf": "arm_mount",
+      "followMode": "follow-pose",
+      "cameraState": {
+        "perspective": false,
+        "distance": 3.0,
+        "phi": 0,
+        "thetaOffset": 90,
+        "targetOffset": [
+          0.4,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.05,
+        "far": 50
+      },
+      "scene": {
+        "transforms": {
+          "axisScale": 0.6,
+          "labelSize": 0.05
+        }
+      },
+      "transforms": {},
+      "topics": {
+        "/fridge/stage/markers": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "grid",
+          "layerId": "foxglove.Grid",
+          "size": 4,
+          "divisions": 8,
+          "lineWidth": 1,
+          "color": "#888888ff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "frameId": "arm_mount"
+        }
+      },
+      "imageMode": {}
+    },
+    "Tab!ws13": {
+      "activeTabIdx": 0,
+      "tabs": [
+        {
+          "title": "Camera comparison",
+          "layout": {
+            "direction": "column",
+            "first": {
+              "direction": "row",
+              "first": {
+                "direction": "column",
+                "first": "Image!recorded-wrist",
+                "second": "Image!recorded-scene",
+                "splitPercentage": 50
+              },
+              "second": {
+                "direction": "column",
+                "first": "Image!twin-wrist",
+                "second": "Image!twin-scene",
+                "splitPercentage": 50
+              },
+              "splitPercentage": 50
+            },
+            "second": {
+              "direction": "row",
+              "first": {
+                "direction": "column",
+                "first": "Plot!joints",
+                "second": "Plot!jaw",
+                "splitPercentage": 67
+              },
+              "second": {
+                "direction": "column",
+                "first": "Plot!wrench",
+                "second": {
+                  "direction": "column",
+                  "first": "StateTransitions!fridge",
+                  "second": "RosOut!fridge",
+                  "splitPercentage": 32
+                },
+                "splitPercentage": 48
+              },
+              "splitPercentage": 50
+            },
+            "splitPercentage": 65
+          }
+        },
+        {
+          "title": "VIZ1 stage views",
+          "layout": {
+            "direction": "row",
+            "splitPercentage": 72,
+            "first": {
+              "direction": "row",
+              "splitPercentage": 38,
+              "first": {
+                "direction": "column",
+                "splitPercentage": 58,
+                "first": "3D!stage",
+                "second": {
+                  "direction": "row",
+                  "splitPercentage": 45,
+                  "first": "RawMessages!status",
+                  "second": "Image!debug"
+                }
+              },
+              "second": {
+                "direction": "row",
+                "splitPercentage": 36,
+                "first": {
+                  "direction": "column",
+                  "splitPercentage": 50,
+                  "first": "Image!wrist",
+                  "second": "Image!scene"
+                },
+                "second": {
+                  "direction": "column",
+                  "splitPercentage": 25,
+                  "first": "Plot!stage",
+                  "second": {
+                    "direction": "column",
+                    "splitPercentage": 33,
+                    "first": "Plot!error",
+                    "second": {
+                      "direction": "column",
+                      "splitPercentage": 50,
+                      "first": "Plot!wrench",
+                      "second": "Plot!torque"
+                    }
+                  }
+                }
+              }
+            },
+            "second": {
+              "direction": "column",
+              "splitPercentage": 22,
+              "first": "3D!top",
+              "second": {
+                "direction": "column",
+                "splitPercentage": 20,
+                "first": "StateTransitions!calls",
+                "second": {
+                  "direction": "column",
+                  "splitPercentage": 22,
+                  "first": "Plot!planner",
+                  "second": {
+                    "direction": "column",
+                    "splitPercentage": 30,
+                    "first": "Plot!pull",
+                    "second": {
+                      "direction": "column",
+                      "splitPercentage": 40,
+                      "first": "Plot!grip",
+                      "second": {
+                        "direction": "column",
+                        "splitPercentage": 50,
+                        "first": "Plot!base",
+                        "second": "RawMessages!search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": "Tab!ws13"
+}

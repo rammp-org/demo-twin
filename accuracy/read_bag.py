@@ -105,7 +105,7 @@ def process_rosout(marks, text, time):
     return None
 
 
-def read_bag(bag, out, timeline=None, bag_name=None, select=None):
+def read_bag(bag, out, timeline=None, bag_name=None, select=None, run=None):
     info, marks, poses, frames = {}, {}, {}, {}
     got_images = {camera: {"rgb": [], "depth": []} for camera in CAMERAS}
     joints, ee = [], []
@@ -153,8 +153,14 @@ def read_bag(bag, out, timeline=None, bag_name=None, select=None):
                         arc = process_rosout(marks, item["msg"], item["stamp"])
                         if node_arc is None:
                             node_arc = arc
+        if run is not None and not joints:
+            with np.load(run / "arm.npz", allow_pickle=False) as arm:
+                start = stream.start_time * 1e-9
+                joints = [(start + float(t), q.tolist()) for t, q in zip(arm["t"], arm["joints"])]
         if not joints:
-            raise ValueError("No joint states. For a node-only recording provide --timeline with its full-rate signals.")
+            raise ValueError("No joint states. Use a run folder with arm.npz or provide a full-rate timeline.")
+        if not any(v["rgb"] and v["depth"] for v in got_images.values()):
+            raise ValueError("The recording has no complete camera RGB/depth pair.")
         graph = {}
         for child, edges in poses.items():
             times = sorted(edges)
@@ -236,7 +242,8 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--name", help="Name for the recording within the output metadata")
     parser.add_argument("--timeline", type=Path, help="REAL1 signals.npz and rosout.jsonl for a bag without these topics")
+    parser.add_argument("--run", type=Path, help="Node run folder containing arm.npz")
     parser.add_argument("--select", type=Path, help="Read specific image timestamps from an existing annotation JSON")
     args = parser.parse_args()
     select = json.loads(args.select.read_text()) if args.select else None
-    read_bag(args.bag, args.out, args.timeline, args.name or (select["bag"] if select else None), select)
+    read_bag(args.bag, args.out, args.timeline, args.name or (select["bag"] if select else None), select, args.run)

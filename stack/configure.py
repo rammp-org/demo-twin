@@ -2,6 +2,7 @@
 """Render the simulation ROS parameters from the chair deployment (read-only)."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 import yaml
@@ -24,7 +25,7 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("profile", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=("cpu-smoke", "full", "remote-gpu"), required=True)
+    parser.add_argument("--mode", choices=("cpu-smoke", "full", "remote-gpu", "planner-rpc"), required=True)
     args = parser.parse_args()
     manifest = yaml.safe_load(args.manifest.read_text())
     profile = yaml.safe_load(args.profile.read_text())
@@ -46,9 +47,11 @@ def main():
     fridge.update(measurements["fridge"])
     fridge.update(
         data_dir="/run-ws13/data", planner_world_dir="/run-ws13/worlds",
-        use_orchestrator=args.mode != "cpu-smoke",
+        use_orchestrator=args.mode in ("full", "remote-gpu"),
         allow_execute=args.mode != "cpu-smoke", open_step_through=False,
     )
+    if os.environ.get("WS13_STAGE_VIZ") == "1":
+        fridge["stage_viz_enabled"] = True
     write_params(args.output, "fridge", fridge)
     orchestrator = params("orchestrator")
     orchestrator["push_token_to_streaming_node"] = False  # No display/stream bridge in this parked graph.

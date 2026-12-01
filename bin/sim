@@ -1,0 +1,266 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+export PATH="$HOME/.local/bin:$PATH" ROS_DOMAIN_ID=46
+export WS13_WORK=${WS13_WORK:-/tmp/ws13-sim2}
+export MUJOCO_GL=egl EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+work=$WS13_WORK
+recordings=${WS13_RECORDINGS:-$work/recordings}
+python=$root/env/python.sh
+build=$work/build
+active=$work/active
+catalog=$root/playback/recordings.tsv
+usage() {
+    cat <<EOF
+Usage: sim list
+       sim play RUN_OR_BAG
+       sim check BAG [ANNOTATIONS_JSON]
+       sim up [--planner HOST] [--detections recorded|live]
+       sim goal GOAL_JSON_OR_RUN
+       sim down
+EOF
+}
+die() { echo "$*" >&2; exit 1; }
+resolve() {
+    local path=$1 alias entry description
+    [[ -e $path ]] && { realpath "$path"; return; }
+    while IFS=$'\t' read -r alias entry description; do
+        if [[ $path == "$alias" ]]; then path=$entry; break; fi
+    done <"$catalog"
+    [[ -e $recordings/$path ]] || die "Unknown recording $1. See sim list."
+    realpath "$recordings/$path"
+}
+identify_bag() {
+    bag=$(resolve "$1")
+    run=
+    if [[ -d $bag/bag ]]; then run=$bag; bag=$bag/bag; fi
+    if [[ -f $(dirname "$bag")/run.json ]]; then run=$(dirname "$bag"); fi
+    if [[ -f $bag && $bag == *.db3 && -f $(dirname "$bag")/metadata.yaml ]]; then
+        bag=$(dirname "$bag")
+        if [[ -f $(dirname "$bag")/run.json ]]; then run=$(dirname "$bag"); fi
+    fi
+}
+build_model() (
+    local assets=${RAMMS_SOURCE:-$HOME/atdev/ramms-sim-src}/mujoco
+    [[ -d $assets ]] || die "Missing MuJoCo arm assets at $assets"
+    mkdir -p "$work"
+    exec 8>"$work/build.lock"
+    flock 8
+    if [[ ! -f $build/kitchen.xml || $root/env/kitchen.yaml -nt $build/kitchen.xml || $root/env/generate.py -nt $build/kitchen.xml ]]; then
+        nice -n 10 "$python" "$root/env/generate.py" --arm-assets "$assets" --out "$build"
+    fi
+)
+graph_name() { printf 'ws13-stack-%s\n' "${1##*.}"; }
+proof() {
+    local status=0
+    if pgrep -af "[p]hysics_device.py.*$1|[r]ender_camera.py.*$1"; then status=1; else echo "pgrep: no simulation device or camera for $1"; fi
+    local names
+    names=$(docker ps --filter "name=$(graph_name "$1")" --format '{{.Names}}')
+    if [[ -n $names ]]; then echo "$names"; status=1; else echo "docker ps: no simulation containers for $1"; fi
+    return "$status"
+}
+case ${1:-help} in
+    list)
+        while IFS=$'\t' read -r alias entry description; do
+            state=missing
+            folder=$recordings/$entry
+            [[ ! -d $folder/bag ]] || folder=$folder/bag
+            if [[ -f $folder/metadata.yaml ]] && compgen -G "$folder/*.db3" >/dev/null; then state=ready; fi
+            printf '%-14s %-7s %s (%s)\n' "$alias" "$state" "$recordings/$entry" "$description"
+        done <"$catalog"
+        ;;
+    play)
+        [[ $# == 2 ]] || die "Usage: sim play RUN_OR_BAG"
+        identify_bag "$2"
+        build_model
+        mkdir -p "$work/play"
+        key=$(printf '%s' "$bag" | sha256sum | cut -c1-12)
+        name=$(basename "${run:-$bag}")
+        out=$work/play/$name-$key.mcap
+        case $name in
+            open-003-speed06-202643) stage_run=20261201_012650_open ;;
+            open-004-speed10-203223) stage_run=20261201_013230_open ;;
+            *) stage_run=$name ;;
+        esac
+        stages=$work/viz1/recordings/$stage_run-stage.mcap
+        if [[ ! -s $out || $build/kitchen.xml -nt $out || $root/playback/export.py -nt $out || $root/playback/viz.py -nt $out || $root/playback/alignment.py -nt $out || $stages -nt $out ]]; then
+            tmp=$(mktemp "$work/play/.recording.XXXXXXXX")
+            trap 'rm -f "$tmp"' EXIT
+            args=()
+            [[ -z $run ]] || args=(--run "$run")
+            [[ ! -f $stages ]] || args+=(--stages "$stages")
+            echo "Preparing seekable playback for $bag"
+            nice -n 10 "$python" "$root/playback/export.py" "$bag" "$build/kitchen.xml" "$tmp" "${args[@]}"
+            mv "$tmp" "$out"
+        fi
+        layout=${out%.mcap}.json
+        cp "$root/playback/foxglove.json" "$layout"
+        echo "Foxglove → Open local file → $out"
+        echo "Foxglove → Layouts → Import from file → $layout"
+        echo "Select Camera comparison or VIZ1 stage views."
+        if [[ -d $work/viz1/screenshots/$stage_run ]]; then
+            echo "VIZ1 stage screenshots: $work/viz1/screenshots/$stage_run"
+        fi
+        echo "From another machine: scp muk:{$out,$layout} ."
+        ;;
+    check)
+        [[ $# == 2 || $# == 3 ]] || die "Usage: sim check BAG [ANNOTATIONS_JSON]"
+        identify_bag "$2"
+        build_model
+        out=$(mktemp -d "$work/check.XXXXXXXX")
+        args=()
+        annotations=${3:-}
+        if [[ ${run##*/} == 20261201_012650_open && -z $annotations ]]; then
+            annotations=$root/accuracy/run-003-annotations.json
+        fi
+        [[ -z $annotations ]] || args+=(--select "$annotations")
+        if [[ ${run##*/} == 20261201_012650_open && -f $work/timeline/signals.npz ]]; then
+            args+=(--timeline "$work/timeline")
+        fi
+        [[ -z $run || ! -f $run/arm.npz ]] || args+=(--run "$run")
+        nice -n 10 "$python" "$root/accuracy/read_bag.py" "$bag" "$out/samples" "${args[@]}"
+        nice -n 10 "$python" "$root/accuracy/render_pairs.py" "$out/samples" --build "$build" --out "$out/renders"
+        if [[ -n $annotations ]]; then
+            nice -n 10 "$python" "$root/accuracy/measure.py" "$out/samples" "$annotations" \
+                --kitchen "$build/kitchen.json" --parts "$build/ramms/fridge/manifest.json" --out "$out/accuracy"
+        fi
+        echo "Open camera comparisons in $out/renders; numeric edge scoring uses an annotations JSON."
+        ;;
+    up)
+        shift
+        planner=
+        detections=recorded
+        while [[ $# -gt 0 ]]; do
+            [[ $# -ge 2 ]] || die "Missing value for $1"
+            case $1 in
+                --planner) planner=$2 ;;
+                --detections) detections=$2 ;;
+                *) die "Unknown option $1" ;;
+            esac
+            shift 2
+        done
+        [[ $detections == recorded || $detections == live ]] || die "Use --detections recorded or live"
+        mode=cpu-smoke
+        if [[ -n $planner ]]; then
+            settings=$work/hosts/$planner.conf
+            [[ $planner =~ ^[a-zA-Z0-9._-]+$ && -f $settings ]] || die "Configure $settings using stack/README.md"
+            set -a
+            source "$settings"
+            set +a
+            mode=planner-rpc
+            [[ -S ${WS13_PLANNER_SOCKET:-} ]] || die "Planner tunnel socket is unavailable. See stack/README.md."
+        fi
+        if [[ $detections == live ]]; then
+            if [[ -f $work/hosts/sam3.conf ]]; then
+                set -a
+                source "$work/hosts/sam3.conf"
+                set +a
+            fi
+            : "${WS13_DDS_BIND_IP:?Configure the muk simulation IP in hosts/sam3.conf}"
+            : "${WS13_GPU_PEER_IP:?Configure the SAM 3 simulation IP in hosts/sam3.conf}"
+        fi
+        build_model
+        mkdir "$active" 2>/dev/null || die "A stack is already registered. Run sim down."
+        export WS13_KITCHEN=$build/kitchen.xml WS13_RUN_ROOT=$work WS13_RUN_POINTER=$active/run
+        export WS13_PERSIST=1 WS13_ACTION_ENDPOINT=/fridge/execute_action WS13_DETECTIONS=$detections
+        if [[ -f $work/viz1/capability/capabilities/fridge/fridge/stage_viz.py ]]; then
+            export WS13_CAPABILITY_REPO=$work/viz1/capability WS13_STAGE_VIZ=1
+        fi
+        if [[ $detections == recorded && -f /tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz ]]; then
+            export WS13_RECORDED_LOOK=/tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz
+        fi
+        cores=$(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:8])))')
+        nohup nice -n 10 taskset -c "$cores" "$root/stack/run.sh" "$mode" >"$work/up.log" 2>&1 </dev/null &
+        echo "$!" >"$active/pid"
+        for ((i=0; i<150; i++)); do
+            if [[ -f $active/run ]]; then
+                read -r run <"$active/run"
+                if [[ -f $run/ready ]]; then
+                    echo "Stack ready ($mode). Open $run/action.log for the ROS checks."
+                    cat "$run/action.log"
+                    echo "Send a chair goal with sim goal open-004. Stop the graph with sim down."
+                    exit 0
+                fi
+            fi
+            if ! kill -0 "$(cat "$active/pid")" 2>/dev/null; then
+                cat "$work/up.log" >&2
+                "$0" down
+                die "Stack exited during startup"
+            fi
+            sleep 1
+        done
+        "$0" down
+        die "Stack readiness timed out. Open $work/up.log."
+        ;;
+    goal)
+        [[ $# == 2 ]] || die "Usage: sim goal GOAL_JSON_OR_RUN"
+        goal=$(resolve "$2")
+        case ${goal##*/} in
+            open-003-speed06-202643) goal=$recordings/20261201_012650_open ;;
+            open-004-speed10-203223) goal=$recordings/20261201_013230_open ;;
+        esac
+        [[ ! -d $goal ]] || goal=$goal/run.json
+        [[ -f $goal ]] || die "Missing goal JSON at $goal"
+        [[ -f $active/run ]] || die "Start the stack with sim up first"
+        read -r run <"$active/run"
+        [[ -f $run/ready ]] || die "The stack is not ready"
+        exec 9>"$run/goal.lock"
+        flock -n 9 || die "Another goal is running"
+        rm -f "$run/goal-result.json"
+        touch "$run/goal.started"
+        cp "$goal" "$run/goal.json"
+        status=0
+        docker exec "$(graph_name "$run")" bash /stack/container.sh goal || status=$?
+        python3 - "$run/state.bin" <<'PYTHON'
+import struct
+import sys
+
+with open(sys.argv[1], "rb") as state:
+    for _ in range(10):
+        before = state.read(32)
+        state.seek(0)
+        if before == state.read(32):
+            seq, _, time_s, door = struct.unpack("<QQdd", before)
+            if not seq & 1:
+                print(f"MuJoCo door at result: {door:.2f}° (plant time {time_s:.2f} s)")
+                break
+        state.seek(0)
+PYTHON
+        latest=$(find "$run/data" -name console.log -newer "$run/goal.started" -printf '%T@ %p\n' | sort -rn | awk 'NR == 1 { sub(/^[^ ]+ /, ""); print }')
+        if [[ -n $latest ]]; then
+            echo "Run folder: ${latest%/*}"
+            grep -E 'look [1-9]:|detections agree|hinge:|world|plan:|planning:|approach:|gripper after close|swing:|SWING|released:|PUSH-OPEN|ERROR|WARN' "$latest" || true
+        fi
+        if [[ -n $latest && -f ${latest%/*}/bag/metadata.yaml ]]; then
+            "$0" play "${latest%/*}" || echo "Open ${latest%/*}/bag directly for the recorded goal."
+        fi
+        if [[ -f $run/goal-result.json ]]; then
+            echo "Open $run/goal-result.json for the action result."
+        fi
+        exit "$status"
+        ;;
+    down)
+        if [[ -f $active/pid ]]; then
+            read -r pid <"$active/pid"
+            if [[ -r /proc/$pid/cmdline && $(tr '\0' ' ' </proc/"$pid"/cmdline) == *"$root/stack/run.sh"* ]]; then
+                kill -TERM "$pid"
+            fi
+        fi
+        if [[ -s $active/run ]]; then
+            read -r run <"$active/run"
+            docker stop -t 2 "$(graph_name "$run")" >/dev/null 2>&1 || true
+            for ((i=0; i<20; i++)); do
+                if proof "$run" >"$work/down.log"; then break; fi
+                sleep .25
+            done
+            proof "$run"
+        else
+            echo "No registered simulation stack."
+        fi
+        rm -f "$active/pid" "$active/run"
+        rmdir "$active" 2>/dev/null || true
+        ;;
+    help|-h|--help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

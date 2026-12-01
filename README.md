@@ -1,5 +1,8 @@
 # WS13 kitchen simulation
 
+**Replay on muk:** `~/ws13-sim/ws13-sim/bin/sim play open-004-full` prints the MCAP and layout to open in Foxglove.
+**Test the stack on muk:** `cd ~/ws13-sim && ws13-sim/bin/sim up && ws13-sim/bin/sim goal open-004; ws13-sim/bin/sim down` runs the CPU preflight and cleans up.
+
 The kitchen starts with the Gen1.5 chair parked at the November 30 fridge look pose. The scene frame origin is the floor below the fridge pin. Positive X points out of the closed door, positive Y points from the hinge to the handle, and positive Z points up. MuJoCo owns robot and door state. RAMMS receives the same objects and poses for rendering.
 
 ## Generate and inspect on a CPU host
@@ -87,3 +90,37 @@ Use your absolute path when `WS13_WORK` differs. The editor script imports asset
 | `ws13-sim/stack/run.sh` | Isolated CPU preflight and GPU-enabled stack entry points. See the [stack runtime and endpoints](stack/README.md). |
 
 Kitchen measurements, visuals and stack status are in [REPORT_SIM1.md](REPORT_SIM1.md).
+
+## Playback and goals
+
+`sim list` lists the four node runs and the two full-rate kit bags staged on
+muk. Use the short name, a run directory, a ROS 2 bag directory or a standalone
+bag payload. The original recordings stay read-only. The first playback
+renders camera pairs offline and stores a seekable MCAP under
+`/tmp/ws13-sim2/play/`. The printed `scp` command fetches the two viewer files.
+In Foxglove, open the MCAP and import the provided layout once. All four camera
+panels share the recording timeline. Switch to the VIZ1 stage views tab for
+the original stage viewer's geometry, look images, grip, pull and search. The twin uses recorded arm joints and a
+closed door, so use the recorded panels to inspect real door motion after the
+pull. Playback is distinct from running the powered stack against the physical
+door in the twin.
+
+The small bags contain both RGB and depth cameras and TF, with RGB-D sampled
+at about 1 Hz. They lack `/joint_states`, `/gripper_state`, `/ee_state`, and
+`/rosout`. Playback uses the associated `arm.npz` for joints and jaw in radians
+and `console.log` for stage logs, at its one-second timestamp precision. The
+two full-rate bags include raw joint, jaw and hand wrench signals and the node
+logs. VIZ1's stage views include its door-frame force derivation from separate
+kit captures for all four runs. The Camera comparison tab's raw wrench panel
+only has data for the full-rate bags.
+
+`sim up` starts the pinned CPU runtime and leaves it running for goals.
+`sim goal` accepts an original chair goal JSON or a recording alias and prints
+the reached stages, exact run directory and a Foxglove file with VIZ1’s live stage messages. Without `--planner`, execution
+stops at the missing planner before motion. With a configured GPU socket peer
+it can run powered motion. See the [GPU host guide](stack/README.md).
+
+`sim check open-003` re-runs the published camera comparison and accuracy table.
+For a new recording, `sim check BAG` extracts synchronized RGB-D views and
+renders matching twin views. Pass a second argument with hand-labelled
+pixel features to score those edges for that bag.

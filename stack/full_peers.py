@@ -21,6 +21,8 @@ def peer_commands(args):
     selected = json.loads((args.run / "selected-peers.json").read_text())
     native = {"x86_64": "amd64", "aarch64": "arm64"}[platform.machine()]
     for peer, node in (("planner", "rammp_curobo"), ("sam3", "sam3"), ("orchestrator", "rammp_orchestrator")):
+        if args.only and peer not in args.only:
+            continue
         if (args.remote == "local" and peer != "orchestrator") or (args.remote == "gpu" and peer == "orchestrator"):
             continue
         config = selected[peer]
@@ -50,8 +52,9 @@ def peer_commands(args):
         ]
         if args.remote:
             cmd.extend(("--network", "host", "-e", "ROS_LOCALHOST_ONLY=0",
-                        "-e", "FASTRTPS_DEFAULT_PROFILES_FILE=/run-ws13/fastdds.xml",
-                        "-v", f"{args.shared_worlds}:/run-ws13/worlds"))
+                        "-e", "FASTRTPS_DEFAULT_PROFILES_FILE=/run-ws13/fastdds.xml"))
+            if args.shared_worlds:
+                cmd.extend(("-v", f"{args.shared_worlds}:/run-ws13/worlds"))
         else:
             cmd.extend(("--network", f"container:{args.name}", "--ipc", f"container:{args.name}",
                         "-e", "ROS_LOCALHOST_ONLY=1"))
@@ -68,11 +71,14 @@ def main():
     parser.add_argument("name")
     parser.add_argument("run", type=Path)
     parser.add_argument("stage", type=Path)
+    parser.add_argument("--only", nargs="+", choices=("planner", "sam3", "orchestrator"))
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--remote", choices=("local", "gpu"))
     parser.add_argument("--shared-worlds", type=Path)
     args = parser.parse_args()
-    if args.remote and (not args.shared_worlds or not args.shared_worlds.is_dir()):
+    runs_remote_planner = args.remote == "gpu" and (not args.only or "planner" in args.only)
+    if (runs_remote_planner and args.shared_worlds is None
+            or args.shared_worlds is not None and not args.shared_worlds.is_dir()):
         parser.error("--remote needs --shared-worlds on the shared filesystem")
     if args.remote and not (args.run / "fastdds.xml").is_file():
         parser.error("Generate the run's fastdds.xml with dds_profile.py")
