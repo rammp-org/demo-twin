@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import time
 
 import mujoco as mj
 import mujoco.viewer
@@ -17,15 +18,10 @@ def main():
     model = mj.MjModel.from_xml_path(str(args.xml))
     data = mj.MjData(model)
     apply(model, data, json.loads(args.state.read_text()) if args.state else None)
-    mj.mjv_defaultFreeCamera(model, camera := mj.MjvCamera())
-    camera.type = mj.mjtCamera.mjCAMERA_FIXED
-    camera.fixedcamid = model.camera("whole").id
     with mujoco.viewer.launch_passive(model, data) as viewer:
-        import time
-
         with viewer.lock():
-            viewer.cam.type = camera.type
-            viewer.cam.fixedcamid = camera.fixedcamid
+            viewer.cam.type = mj.mjtCamera.mjCAMERA_FIXED
+            viewer.cam.fixedcamid = model.camera("whole").id
             viewer.opt.geomgroup[3] = 0
             viewer.opt.geomgroup[4] = 1
             viewer.opt.sitegroup[:] = 0

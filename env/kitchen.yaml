@@ -24,8 +24,8 @@ room_layout_placeholder:
   whole_view: {eye: [2.7, -2.1, 2.0], target: [0.1, 0.58, 0.9], size: [1000, 700], fov_deg: 65, door_deg: 0}
 chair:
   arm_model: gen3_2f85/gen3_2f85_fixed.xml  # RAMMS asset tree, Kinova Gen3 and Robotiq 2F-85
-  platform_visual_model: rammp_gen1/rammp_gen1_powered_front.xml # RAMMS Gen1 CAD stand-in for Gen1.5 base
-  platform_visual_reflect_y: true # seat mount is on the opposite side in the CAD asset
+  visual_scan: ws13-sim/env/assets/chair_scan.npz # registered Gen1.5 deployment scan, with the captured arm removed
+  visual_source: "WS12 chair scan, sha256 ffc09b0999f9346ef14cf382914011f804ce37a2df6a5bd0eecc7c059930cbae. arm_mount registration and arm removal follow deployment's gen_1_5 mebot_layers.yaml."
   collision_layers:
     - ws11-fridge/h-gen15/layer_mebot_seat.yaml       # Gen1.5 chair scan
     - ws11-fridge/h-gen15/layer_mebot_platform.yaml   # MEBot URDF envelope
@@ -41,7 +41,7 @@ chair:
   park:
     source: "11-30 look-pose-20261130.yaml. The recorded detector position is interpreted at the front surface of the bar."
     bar_front_in_arm_mount_m: [0.6822, 0.0381, 0.3059]
-    door_normal_arm_mount_yaw_deg: 0.30 # signed toward robot left from straight ahead (into fridge)
+    door_normal_arm_mount_yaw_deg: 0.30 # outward normal starts at robot -X and turns toward robot +Y
     look_joints_rad: [1.15122, -0.86254, -2.14326, -2.27853, 2.30541, 1.82422, 0.07330]
     # Registration implies higher mount than the unpadded drive-wheel layer.
     # Display/collision proxy floor registration keeps the lowest wheel box at z=0.
@@ -61,3 +61,5 @@ cameras:
 appearance:  # sRGB and roughness are approximate finishes from the chair photos and the bench model
   chair_seat: {srgb: "#292E38", roughness: 0.75}
   chair_platform: {srgb: "#454650", roughness: 0.65}
+  chair_rubber: {srgb: "#25262A", roughness: 0.90}
+  chair_hardware: {srgb: "#6A6D73", roughness: 0.50}

@@ -49,7 +49,7 @@ def poses(config, fridge):
                  fridge["taped"]["hinge_pin_to_bar_centre_m"], height]
     park = config["chair"]["park"]
     # +X in arm_mount points toward the fridge, with the same vertical as world.
-    rotation = rpy([0, 0, 180 - park["door_normal_arm_mount_yaw_deg"]])
+    rotation = rpy([0, 0, 180 + park["door_normal_arm_mount_yaw_deg"]])
     xyz = bar_front - rotation @ park["bar_front_in_arm_mount_m"]
     park_matrix = transform(xyz, rotation)
     mounts = read(REPO / config["cameras"]["mounts"])["mounts"]["ros__parameters"]
@@ -154,29 +154,37 @@ def arm_visuals(model):
     return robot
 
 
-def platform_visuals(proxy, asset, config, park):
-    """Use the RAMMS Gen1 base CAD at its rest pose. Retain Gen1.5 collision proxies."""
-    model = mj.MjModel.from_xml_path(str(asset))
-    data = mj.MjData(model)
-    mj.mj_forward(model, data)
-    chassis, arm = model.body("chassis").id, model.body("arm_base_link").id
-    import_ids = []
-    for geom_id in range(model.ngeom):
-        owner = model.geom_bodyid[geom_id]
-        if model.geom_group[geom_id] != 2 or model.body_rootid[owner] != chassis:
-            continue
-        while owner not in {arm, chassis}:
-            owner = model.body_parentid[owner]
-        if owner == chassis:
-            import_ids.append(geom_id)
-    origin = data.site("arm_mount").xpos
-    reflect_y = -1 if config["chair"]["platform_visual_reflect_y"] else 1
-    axes = np.diag([1., reflect_y, 1.])
-    shapes = [compiled_shape(model, data, geom, origin, axes) for geom in import_ids]
-    offset = -park[2, 3] - min(shape["v"][:, 2].min() for shape in shapes)
-    for geom_id, shape in zip(import_ids, shapes):
-        shape["v"][:, 2] += offset
-        proxy.add(f"wheelbase_{geom_id}", "fixed", material_for(proxy, model, geom_id), shape, geoms=None)
+def chair_visuals(proxy, config, park):
+    """Attach the registered Gen1.5 scan. Stretch only the below-mount region to the floor."""
+    import trimesh
+
+    scan = REPO / config["chair"]["visual_scan"]
+    with np.load(scan, allow_pickle=False) as data:
+        chair = trimesh.Trimesh(vertices=data["vertices"], faces=data["faces"], process=False)
+    centres = chair.triangles_center
+    x, y, z = centres.T
+    wheels = []
+    for file in config["chair"]["collision_layers"]:
+        layer = read(REPO / file)
+        if layer["layer"] == "platform":
+            wheels = [item for item in layer["obstacles"] if "wheel" in item["name"]]
+    rubber = np.zeros(len(centres), dtype=bool)
+    for wheel in wheels:
+        rubber |= np.all(np.abs(centres - wheel["position"]) < np.asarray(wheel["dims"]) / 2 + .008, axis=1)
+    upholstery = ((x < -.431) & (y > -.55) & (y < -.02) & (z > .055)) | (
+        (x > -.43) & (x < .09) & (y > -.56) & (y < -.06) & (z > .06) & (z < .15))
+    hardware = ((y > -.04) & (z > .21) & (z < .34)) | ((y > -.65) & (y < -.52) & (z > .24))
+    groups = np.select([upholstery, rubber, hardware], ["seat", "rubber", "hardware"], default="platform")
+    vertices = chair.vertices.copy()
+    low = vertices[:, 2] < 0
+    vertices[low, 2] *= -park[2, 3] / vertices[:, 2].min()
+    chair.vertices = vertices
+    for key in np.unique(groups):
+        triangles = chair.faces[groups == key]
+        indices, faces = np.unique(triangles, return_inverse=True)
+        coords, normals = chair.vertices[indices], chair.vertex_normals[indices]
+        shape = mesh(coords, normals, np.zeros((len(coords), 2)), faces)
+        proxy.add("scan_" + key, "fixed", "chair_" + key, shape, geoms=None)
 
 
 def add_station(root, station, directory, pose, hinge_params):
@@ -249,7 +257,7 @@ def chair_proxy(config, park):
             xyz = np.asarray(item["position"]) + [0, 0, offset_z]
             half = np.asarray(item["dims"]) / 2
             proxy.add(f"chair_{kind}_{item['name']}", "fixed", f"chair_{kind}", box(xyz - half, xyz + half))
-            proxy.parts[-1]["render"] = kind != "platform"
+            proxy.parts[-1]["render"] = False
     return proxy
 
 
@@ -306,7 +314,7 @@ def build(config_path, output, arm_asset_root):
     ET.SubElement(world, "light", pos=fmt(room_config["room"]["fill"][:3]), dir="-1 0 -.6",
                   directional="true", castshadow="false", diffuse=".5 .5 .5", specular=".08 .08 .08")
     proxy = chair_proxy(config, park)
-    platform_visuals(proxy, arm_asset_root / config["chair"]["platform_visual_model"], config, park)
+    chair_visuals(proxy, config, park)
     part_groups(proxy, chair, None, assets, output / "mesh")
     proxy.parts = [part for part in proxy.parts if part.get("render", True)]
 
@@ -337,7 +345,7 @@ def build(config_path, output, arm_asset_root):
                    cameras={key: config["cameras"][key] for key in cameras}, look_joints_rad=config["chair"]["park"]["look_joints_rad"],
                    stations={name: pose.tolist() for name, pose in station_poses.items()},
                    room_layout_placeholder=layout, door_dynamics=config["stations"]["fridge_dynamics"],
-                   manifests=manifests, room=room_config["room"])
+                   manifests=manifests, room=room_config["room"], fridge_taped=fridge.config["taped"])
     (output / "kitchen.json").write_text(json.dumps(profile, indent=2) + "\n")
     print(output_xml)
 

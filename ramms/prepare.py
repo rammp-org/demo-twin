@@ -28,7 +28,7 @@ def camera_pose(data, name):
     return unreal_pose(np.column_stack([-gl[:, 2], -gl[:, 0], gl[:, 1]]), camera.xpos)
 
 
-def jobs(build, output, state, installer):
+def jobs(build, output, state):
     profile = json.loads((build / "kitchen.json").read_text())
     manifests = {name: json.loads(Path(file).read_text()) for name, file in profile["manifests"].items()}
     model = mj.MjModel.from_xml_path(str(build / "kitchen.xml"))
@@ -67,13 +67,7 @@ def jobs(build, output, state, installer):
             captures.append(capture(name, name, spec, False))
 
     output.mkdir(parents=True, exist_ok=True)
-    # Reuse the already tested WS11 glTF/material importer with an isolated job directory.
-    source = installer.read_text()
-    anchor = 'BUILD = Path("/mnt/data/ws11-fridge-scene/build")'
-    if source.count(anchor) != 1:
-        raise ValueError(f"Unexpected WS11 importer layout in {installer}")
-    patched = source.replace(anchor, f"BUILD = Path({str(output)!r})")
-    (output / "import_station.py").write_text(patched)
+    (output / "import_materials.py").write_bytes((HERE / "import_materials.py").read_bytes())
     lights = [dict(xyz=[100 * x, -100 * y, 100 * z], rpy=[0, -90, 0], lumens=lumens, size=[120, 60])
               for x, y, z, lumens in room["lights"]]
     x, y, z, lumens = room["fill"]
@@ -89,10 +83,9 @@ def main():
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--state", type=Path)
-    parser.add_argument("--installer", type=Path, required=True,
-                        help="RAMMS checkout's Scripts/ws11_scene/import_station.py")
     args = parser.parse_args()
-    jobs(args.build, args.out.resolve(), json.loads(args.state.read_text()) if args.state else None, args.installer)
+    jobs(args.build, args.out.resolve(), json.loads(args.state.read_text()) if args.state else None)
+
 
 
 if __name__ == "__main__":

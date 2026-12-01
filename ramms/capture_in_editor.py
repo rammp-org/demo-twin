@@ -85,10 +85,9 @@ def capture(actors, world, spec, bias):
 
 def main():
     job = json.loads((JOB / "capture.json").read_text())
+    load_manifest = runpy.run_path(str(JOB / "import_materials.py"))["import_manifest"]
     for file in job["manifests"].values():
-        (JOB / "current").write_text(file)
-        runpy.run_path(str(JOB / "import_station.py"))
-        report = json.loads((Path(file).parent / "import.json").read_text())
+        report = load_manifest(file)
         if report["errors"]:
             raise RuntimeError(report["errors"])
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

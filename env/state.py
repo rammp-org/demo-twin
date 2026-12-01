@@ -31,6 +31,18 @@ def from_bag(path, *, offset_s=0.):
     raise ValueError(f"No complete seven-joint state at {offset_s}s in {path}")
 
 
+def from_arm_log(path, *, offset_s=0.):
+    """Load an initial sample from the arm.npz stored beside a real run.json."""
+    with np.load(path, allow_pickle=False) as data:
+        times = data["t"]
+        index = int(np.searchsorted(times, times[0] + offset_s))
+        if index == len(times):
+            raise ValueError(f"No arm sample at {offset_s}s in {path}")
+        return dict(arm_joints_rad=data["joints"][index].tolist(), door_deg={"fridge_hinge": 0.},
+                    recorded_finger_position_rad=float(data["gripper"][index]),
+                    source=str(path), arm_timestamp_s=float(times[index]))
+
+
 def apply(model, data, state=None):
     """Reset to look, then apply optional case state; angles and jaw are radians."""
     mj.mj_resetDataKeyframe(model, data, model.key("look").id)
@@ -49,11 +61,18 @@ def apply(model, data, state=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bag", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--bag", type=Path)
+    source.add_argument("--arm-log", type=Path, help="arm.npz from a chair run directory")
     parser.add_argument("--offset-s", type=float, default=0.)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--fridge-door-deg", type=float, default=0.)
     args = parser.parse_args()
-    out = from_bag(args.bag, offset_s=args.offset_s)
+    if args.offset_s < 0 or not math.isfinite(args.offset_s):
+        parser.error("--offset-s must be finite and nonnegative")
+    out = (from_bag(args.bag, offset_s=args.offset_s) if args.bag
+           else from_arm_log(args.arm_log, offset_s=args.offset_s))
+    out["door_deg"]["fridge_hinge"] = args.fridge_door_deg
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2) + "\n")
 
