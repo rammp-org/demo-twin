@@ -33,6 +33,20 @@ ws13-sim/env/python.sh ws13-sim/env/snapshot.py --build "$BUILD" --state "$WS13_
 
 The state JSON supplies seven Kinova angles in ROS joint order and named door angles in degrees. The default hinge state is closed, matching these recordings. Use `--offset-s` and `--fridge-door-deg` to select a sample and set a known nonzero angle. The gripper starts open for these look states. The JSON preserves the recorded finger reading when the source is `arm.npz`. The stack launcher accepts this JSON in `WS13_START_STATE`.
 
+## Run the staged CPU stack on muk
+
+The checkout, generated model and staged runtime are available on muk. The original speed-1 chair goal can exercise the same fridge node’s perception with live simulation frames and its archived wrist mask.
+
+```sh
+cd ~/ws13-sim
+export PATH="$HOME/.local/bin:$PATH"
+WS13_START_STATE=/tmp/ws13-sim1/start.json \
+WS13_RECORDED_LOOK=/tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz \
+  nice taskset -c 8-15 ws13-sim/stack/run.sh cpu-smoke /tmp/ws13-sim1/inputs/run.json
+```
+
+Expect a refused result at the missing planner service in CPU dry mode. The same goal reached that boundary with both camera streams, two accepted wrist fits, and the door and arm still at their start poses. For the full graph and independent GPU host set-up, see the [stack guide](stack/README.md).
+
 ## Validate against a new bag
 
 ```sh
