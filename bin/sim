@@ -84,7 +84,7 @@ case ${1:-help} in
             *) stage_run=$name ;;
         esac
         stages=$work/viz1/recordings/$stage_run-stage.mcap
-        if [[ ! -s $out || $build/kitchen.xml -nt $out || $root/playback/export.py -nt $out || $root/playback/viz.py -nt $out || $root/playback/alignment.py -nt $out || $stages -nt $out ]]; then
+        if [[ ! -s $out || $build/kitchen.xml -nt $out || $root/playback/export.py -nt $out || $root/playback/viz.py -nt $out || $root/playback/alignment.py -nt $out || $root/playback/jaw.py -nt $out || $stages -nt $out ]]; then
             tmp=$(mktemp "$work/play/.recording.XXXXXXXX")
             trap 'rm -f "$tmp"' EXIT
             args=()

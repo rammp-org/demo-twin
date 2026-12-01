@@ -16,6 +16,7 @@ sys.path[:0] = [str(ROOT / "env"), str(ROOT / "accuracy"), str(ROOT.parent / "ws
 from alignment import align_arm_log
 from bagio import reader, typestore
 from camera import Cameras, mj
+from jaw import Jaw, KNUCKLE
 from read_bag import image_array
 from state import ARM_JOINTS, apply
 from stages import stage
@@ -90,7 +91,8 @@ def load_arm(bag, run, recording):
             values = dict(zip(msg.name, msg.position))
             angles = [values.get("arm_" + name, values.get(name)) for name in ARM_JOINTS]
             if None not in angles:
-                samples.append((stamp(msg.header), *angles))
+                jaw = values.get(KNUCKLE, values.get("finger_joint", 0.))
+                samples.append((stamp(msg.header) or at, *angles, jaw))
             recording.add("/joint_states", JOINTS, at, raw=raw)
     elif run and (run / "arm.npz").is_file():
         with np.load(run / "arm.npz") as arm:
@@ -99,15 +101,15 @@ def load_arm(bag, run, recording):
                 times += align_arm_log(bag, times, arm["ee"][:, :3])
             for t, angles, jaw in zip(times, arm["joints"], arm["gripper"]):
                 at = round(t * 10**9)
-                samples.append((at, *angles))
+                samples.append((at, *angles, jaw))
                 msg = recording.types.types[JOINTS](
-                    recording.header(at), [*ARM_JOINTS, "finger_joint"],
+                    recording.header(at), [*ARM_JOINTS, KNUCKLE],
                     np.asarray([*angles, jaw], dtype=np.float64), np.empty(0), np.empty(0))
                 recording.add("/joint_states", JOINTS, at, msg=msg)
     if not samples:
         raise ValueError("Missing arm samples. Use a full bag or a node bag beside arm.npz.")
     data = np.asarray(sorted(samples))
-    return data[:, 0], data[:, 1:]
+    return data[:, 0], np.unwrap(data[:, 1:8], axis=0), data[:, 8]
 
 
 def console_log(run, bag, recording):
@@ -131,10 +133,10 @@ def export(args):
     profile = json.loads(args.model.with_suffix(".json").read_text())
     model = mj.MjModel.from_xml_path(str(args.model))
     data = mj.MjData(model)
+    jaw_model = Jaw(model)
     with args.output.open("wb") as file, reader(args.bag) as bag, Cameras(model, profile) as cameras:
         recording = Recording(file)
-        times, angles = load_arm(bag, args.run, recording)
-        angles = np.unwrap(angles, axis=0)
+        times, angles, jaw = load_arm(bag, args.run, recording)
         topics = set(VIEWS) | {"/ee_state", "/rosout", "/tf", "/tf_static"}
         connections = [c for c in bag.connections if c.topic in topics or c.topic.startswith("/fridge/stage/")]
         if args.stages:
@@ -149,6 +151,7 @@ def export(args):
                 when = stamp(msg.header) or at
                 joints = [np.interp(when, times, joint) for joint in angles.T]
                 apply(model, data, {"arm_joints_rad": joints})
+                jaw_model.apply(data, np.interp(when, times, jaw))
                 rgb, _ = cameras.frame(data, view)
                 recording.image(f"/twin/{view}", at, msg.header, rgb)
             elif c.topic == "/rosout":

@@ -100,7 +100,7 @@ renders camera pairs offline and stores a seekable MCAP under
 `/tmp/ws13-sim2/play/`. The printed `scp` command fetches the two viewer files.
 In Foxglove, open the MCAP and import the provided layout once. All four camera
 panels share the recording timeline. Switch to the VIZ1 stage views tab for
-the original stage viewer's geometry, look images, grip, pull and search. The twin uses recorded arm joints and a
+the original stage viewer's geometry, look images, grip, pull and search. The twin uses recorded arm and jaw joints and a
 closed door, so use the recorded panels to inspect real door motion after the
 pull. Playback is distinct from running the powered stack against the physical
 door in the twin.

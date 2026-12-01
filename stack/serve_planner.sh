@@ -70,6 +70,9 @@ if [[ ${WS13_PLANNER_EXCLUSIVE:-0} == 1 ]]; then
             own_pid=$(docker inspect --format '{{.State.Pid}}' "$name" 2>/dev/null || true)
             other_containers=$(docker ps --format '{{.Names}}' | grep -E '^ws11-' || true)
             gpu_rows=$(nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits)
+            if [[ -n $gpu_rows ]]; then
+                printf '%s\t%s\n' "$(date -Iseconds)" "$gpu_rows" >>"$work/gpu-usage.tsv"
+            fi
             violation=$(awk -F, -v pid="$own_pid" -v limit="${WS13_GPU_LIMIT_MIB:-5700}"                 'NF >= 2 && ($1 != pid || $2 >= limit) { print }' <<<"$gpu_rows")
             if [[ -n $other_containers || -n $violation ]]; then
                 printf 'Ending exclusive GPU run. WS11 containers: %s; GPU rows: %s\n' "$other_containers" "$violation" >&2
