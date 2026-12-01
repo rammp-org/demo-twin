@@ -1,7 +1,10 @@
 # WS13 kitchen simulation
 
-**Replay on muk:** `~/ws13-sim/ws13-sim/bin/sim play open-004-full` prints the MCAP and layout to open in Foxglove.
-**Test the stack on muk:** `cd ~/ws13-sim && ws13-sim/bin/sim up && ws13-sim/bin/sim goal open-004; ws13-sim/bin/sim down` runs the CPU preflight and cleans up.
+**Replay on muk** · `cd ~/ws13-sim && ws13-sim/bin/sim play open-004` prints the MCAP and Foxglove layout. Use `sim list` for available recordings.
+
+**Test the chair build on muk** · From `~/ws13-sim`, run `ws13-sim/bin/sim goal ~/ws13-sim-data/sim3/std-dry.json --build ~/ws13-sim-data/builds/tue3` with the desktop planner socket peer running. This starts and stops a fresh graph.
+
+The recordings, exports and staged runtime live in `~/ws13-sim-data`. Set `WS13_WORK` to select a different data root.
 
 The kitchen starts with the Gen1.5 chair parked at the November 30 fridge look pose. The scene frame origin is the floor below the fridge pin. Positive X points out of the closed door, positive Y points from the hinge to the handle, and positive Z points up. MuJoCo owns robot and door state. RAMMS receives the same objects and poses for rendering.
 
@@ -12,7 +15,7 @@ Run from the workspace root. On muk, add its installed uv to your PATH. Point `R
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 export RAMMS_SOURCE="$HOME/atdev/ramms-sim-src"
-export WS13_WORK=/tmp/ws13-sim1
+export WS13_WORK="${WS13_WORK:-$HOME/ws13-sim-data}"
 export BUILD="$WS13_WORK/build"
 export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
@@ -43,9 +46,9 @@ The checkout, generated model and staged runtime are available on muk. The origi
 ```sh
 cd ~/ws13-sim
 export PATH="$HOME/.local/bin:$PATH"
-WS13_START_STATE=/tmp/ws13-sim1/start.json \
-WS13_RECORDED_LOOK=/tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz \
-  nice taskset -c 8-15 ws13-sim/stack/run.sh cpu-smoke /tmp/ws13-sim1/inputs/run.json
+ws13-sim/bin/sim up
+ws13-sim/bin/sim goal open-004
+ws13-sim/bin/sim down
 ```
 
 Expect a refused result at the missing planner service in CPU dry mode. The same goal reached that boundary with both camera streams, two accepted wrist fits, and the door and arm still at their start poses. For the full graph and independent GPU host set-up, see the [stack guide](stack/README.md).
@@ -74,10 +77,10 @@ ws13-sim/env/python.sh ws13-sim/ramms/prepare.py --build "$BUILD" \
 In the RAMMS editor, open an empty level and run the generated script from its Python console.
 
 ```text
-py /tmp/ws13-sim1/ramms-job/run_in_editor.py
+py /absolute/path/to/ws13-sim-data/ramms-job/run_in_editor.py
 ```
 
-Use your absolute path when `WS13_WORK` differs. The editor script imports assets, poses the models, writes RGB PNGs, and reads scene and wrist optical depth into row-major `float32` metres. It uses a custom projection for the off-centre real intrinsics. Check `done.json` or `error.txt` in the job directory. The bundle preparation passed on CPU. The editor capture and RAMMS depth readback still need their first verification on a GPU host.
+Use your absolute path when `WS13_WORK` differs. The editor script imports assets, poses the models, writes RGB PNGs, and reads scene and wrist optical depth into row-major `float32` metres. It uses a custom projection for the off-centre real intrinsics. Check `done.json` or `error.txt` in the job directory. The fridge, microwave and whole-set RGB captures passed in RAMMS. Camera depth readback remains unverified. [Photos and RAMMS renders](REPORT_SIM3.md#ramms-station-and-room-stills)
 
 ## SIM2 interface
 
@@ -97,7 +100,7 @@ Kitchen measurements, visuals and stack status are in [REPORT_SIM1.md](REPORT_SI
 muk. Use the short name, a run directory, a ROS 2 bag directory or a standalone
 bag payload. The original recordings stay read-only. The first playback
 renders camera pairs offline and stores a seekable MCAP under
-`/tmp/ws13-sim2/play/`. The printed `scp` command fetches the two viewer files.
+`~/ws13-sim-data/play/`. The printed `scp` command fetches the two viewer files.
 In Foxglove, open the MCAP and import the provided layout once. All four camera
 panels share the recording timeline. Switch to the VIZ1 stage views tab for
 the original stage viewer's geometry, look images, grip, pull and search. The twin uses recorded arm and jaw joints and a
@@ -124,6 +127,17 @@ a goal, it restarts the plant before replaying. Use `sim up --case open-003`
 to start that particular case up front. Without `--planner`, execution
 stops at the missing planner before motion. With a configured GPU socket peer
 it can run powered motion. See the [GPU host guide](stack/README.md).
+
+A goal file can be the chair action envelope, a saved `run.json`, or the raw
+`params_json` payload for a fridge open. With `--build WORKTREE`, the build
+must be readable on muk. The launcher renders the front-grasp, base-off,
+report-checks, stage-view profile with the staged chair kit. It starts from
+open-002's park, look masks and speed-0.2 force calibration for the morning
+goal files. Use `--plan1 2` for the Plan 2 profile and `--planner HOST` to
+select a configured socket peer. The build-selected command defaults to the
+`desktop` peer. The ROS graph and plant exit after the goal. The separately
+started GPU peer has its own launcher and lifecycle.
+[Morning runs and dry-step transcript](REPORT_SIM3.md)
 
 `sim check open-003` re-runs the published camera comparison and accuracy table.
 For a new recording, `sim check BAG` extracts synchronized RGB-D views and

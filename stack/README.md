@@ -10,10 +10,10 @@ Stage the existing desktop-built amd64 Humble underlays and chair profile on muk
 ws13-sim/stack/stage_runtime.sh
 ```
 
-Keep the WS13 checkout staged under `/tmp/ws13-sim1/src` on muk with the parent kitchen documentation’s MuJoCo build and Python toolchain. The setup uses muk’s existing `rammp-arm-test:dev` image without changing it and unpacks required packages under the stack stage.
+Keep the WS13 checkout staged under `$HOME/ws13-sim` on muk with the parent kitchen documentation’s MuJoCo build and Python toolchain. The setup uses muk’s existing `rammp-arm-test:dev` image without changing it and unpacks required packages under the stack stage.
 
 ```sh
-cd /tmp/ws13-sim1/src
+cd $HOME/ws13-sim
 export PATH="$HOME/.local/bin:$PATH"
 ws13-sim/stack/stage_muk_deps.sh
 ```
@@ -21,7 +21,7 @@ ws13-sim/stack/stage_muk_deps.sh
 ## CPU smoke
 
 ```sh
-cd /tmp/ws13-sim1/src
+cd $HOME/ws13-sim
 nice taskset -c 8-15 ws13-sim/stack/run.sh cpu-smoke
 ```
 
@@ -51,7 +51,7 @@ For the remote 5090 split, mount one shared planner-world directory on both host
 
 ```sh
 # On the 5090 host, use its staged deployment and a new writable peer run directory.
-stage=/tmp/ws13-sim1/stack
+stage=${WS13_WORK:-$HOME/ws13-sim-data}/stack
 peer_run=$stage/remote-peer-run
 mkdir -p "$peer_run/ros"
 python3 ws13-sim/stack/configure.py "$stage/deployment/sheppy-manifest.yaml" \
@@ -98,7 +98,7 @@ WS13_PLANNER_WORK=/path/to/scratch
 WS13_PLANNER_ROS=/path/to/staged/opt/ros
 # Optional. Have the launcher establish and clean up the tunnel.
 WS13_PLANNER_FORWARD_HOST=muk
-WS13_PLANNER_FORWARD_SOCKET=/tmp/ws13-sim2/peer-wsl5090.sock
+WS13_PLANNER_FORWARD_SOCKET=/absolute/muk/home/ws13-sim-data/peer-wsl5090.sock
 ```
 
 If the optional forward settings are omitted, forward the printed socket
@@ -106,15 +106,16 @@ path from the GPU host in a separate terminal. Use a unique muk socket name.
 
 ```sh
 ssh -NT -o ExitOnForwardFailure=yes -o StreamLocalBindMask=0177 \
-  -R /tmp/ws13-sim2/peer-wsl5090.sock:/path/to/printed-planner.sock muk
+  -R /absolute/muk/home/ws13-sim-data/peer-wsl5090.sock:/path/to/printed-planner.sock muk
 ```
 
 On muk, make the host setting once.
 
 ```sh
-mkdir -p /tmp/ws13-sim2/hosts
-printf '%s\n' 'WS13_PLANNER_SOCKET=/tmp/ws13-sim2/peer-wsl5090.sock' \
-  >/tmp/ws13-sim2/hosts/wsl5090.conf
+work=${WS13_WORK:-$HOME/ws13-sim-data}
+mkdir -p "$work/hosts"
+printf 'WS13_PLANNER_SOCKET=%q\n' "$work/peer-wsl5090.sock" \
+  >"$work/hosts/wsl5090.conf"
 
 ~/ws13-sim/ws13-sim/bin/sim up --planner wsl5090 --detections recorded
 ~/ws13-sim/ws13-sim/bin/sim goal open-004
@@ -146,7 +147,7 @@ live simulated depth. See the native graph above for orchestrator handoff.
    from muk. A stale socket from a killed tunnel can be removed after the owning
    tunnel is confirmed dead.
 4. For `--detections live`, configure `WS13_DDS_BIND_IP` and
-   `WS13_GPU_PEER_IP` in `/tmp/ws13-sim2/hosts/sam3.conf` on muk and run the `sam3` peer only with
+   `WS13_GPU_PEER_IP` in `~/ws13-sim-data/hosts/sam3.conf` on muk and run the `sam3` peer only with
    `full_peers.py --remote gpu --only sam3` using the reciprocal Fast DDS profile.
    SAM 3 uses the pinned peer addresses and needs bidirectional UDP reachability,
    including through the WSL firewall or a dedicated VPN, and a matching
@@ -159,7 +160,7 @@ live simulated depth. See the native graph above for orchestrator handoff.
 ## VIZ1 in the SIM2 graph
 
 The muk setup stages the VIZ1 capability at revision `8fb3609` under
-`/tmp/ws13-sim2/viz1/capability`. With that copy available, `sim up` enables
+`~/ws13-sim-data/viz1/capability`. With that copy available, `sim up` enables
 `stage_viz_enabled` and records the node's own stage topics in the action bag
 along with ROS logs, joint states and hand wrench. `sim goal` prints the run
 folder and exports the bag to the combined Foxglove layout. The layout's
@@ -171,3 +172,26 @@ seed in the fridge node's ordinary grasp history. Every leg still goes
 through the normal planning and validation. The simulation action ran
 through release and push, with a measured MuJoCo terminal angle of 87.61°.
 [Powered result and trace](../REPORT_SIM2.md#powered-open)
+
+## Chair candidate builds
+
+On muk, put the current chair kit's `prepare.py` and companion
+`measurements.yaml` in `$WS13_WORK/chair-kit`. The runtime deployment needs
+its source `profiles/gen_1_5_full.yaml` beside the staged Monday profile.
+Pass a capability checkout or a source archive directory as `--build`.
+A Git checkout's commit is captured in the run directory. For an archive,
+include a `.ws13-commit` containing the full source revision. Use the same
+archive or checkout revision that supplies the chair image.
+
+```sh
+work=${WS13_WORK:-$HOME/ws13-sim-data}
+ws13-sim/bin/sim goal "$work/sim3/std-dry.json" --build "$work/builds/tue3"
+ws13-sim/bin/sim goal "$work/sim3/plan2-std-dry.json" --build "$work/builds/tue3" --plan1 2
+```
+
+Both commands expect the desktop socket peer already running. Use
+`--planner HOST` to select a different configured peer. The rendered
+profile and the applied ROS parameters are in the printed graph run
+directory. For two-terminal dry stepping, start the graph with
+`sim up --build WORKTREE --planner HOST` and run the patched step client in
+the graph container. See the [SIM3 report](../REPORT_SIM3.md).
