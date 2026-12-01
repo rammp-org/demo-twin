@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the missing Humble / Python runtime under the stack staging area on muk.
 set -euo pipefail
-stage=${WS13_STACK_STAGE:-/tmp/ws13-sim1/stack}
+stage=${WS13_STACK_STAGE:-${WS13_WORK:-$HOME/ws13-sim-data}/stack}
 mkdir -p "$stage/runtime/"{deps,python}
 image=${WS13_ROS_IMAGE:-rammp-arm-test:dev}
 name="ws13-stack-deps-$$"

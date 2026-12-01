@@ -4,7 +4,7 @@ if [[ -d /mnt/data/ws11-fridge-monday/uv-cache ]]; then
   work=${WS13_WORK:-/mnt/data/ws13-sim}
   cache=/mnt/data/ws11-fridge-monday/uv-cache
 else
-  work=${WS13_WORK:-/tmp/ws13-sim1}
+  work=${WS13_WORK:-$HOME/ws13-sim-data}
   cache=$work/uv-cache
 fi
 mkdir -p "$work"/{tmp,cache}

@@ -51,7 +51,7 @@ def main():
         allow_execute=args.mode != "cpu-smoke", open_step_through=False,
     )
     case = args.output / "replay-case.json"
-    if case.is_file():
+    if case.is_file() and not os.environ.get("WS13_CHAIR_KIT"):
         recorded = json.loads(case.read_text())
         fridge["grasp"] = recorded["inferred_grasp_param"]
     if os.environ.get("WS13_STAGE_VIZ") == "1":

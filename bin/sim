@@ -2,7 +2,7 @@
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 export PATH="$HOME/.local/bin:$PATH" ROS_DOMAIN_ID=46
-export WS13_WORK=${WS13_WORK:-/tmp/ws13-sim2}
+export WS13_WORK=${WS13_WORK:-$HOME/ws13-sim-data}
 export MUJOCO_GL=egl EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 work=$WS13_WORK
@@ -16,8 +16,8 @@ usage() {
 Usage: sim list
        sim play RUN_OR_BAG
        sim check BAG [ANNOTATIONS_JSON]
-       sim up [--planner HOST] [--detections recorded|live] [--case RUN]
-       sim goal GOAL_JSON_OR_RUN
+       sim up [--planner HOST] [--detections recorded|live] [--case RUN] [--build WORKTREE [--plan1 2]]
+       sim goal GOAL_JSON_OR_RUN [--build WORKTREE [--plan1 2] [--planner HOST]]
        sim down
 EOF
 }
@@ -54,7 +54,7 @@ build_model() (
 graph_name() { printf 'ws13-stack-%s\n' "${1##*.}"; }
 proof() {
     local status=0
-    if pgrep -af "[p]hysics_device.py.*$1|[r]ender_camera.py.*$1"; then status=1; else echo "pgrep: no simulation device or camera for $1"; fi
+    if pgrep -af "[p]hysics_device.py.*$1|[c]alibrated_device.py.*$1|[r]ender_camera.py.*$1|[r]ender_physics.py.*$1"; then status=1; else echo "pgrep: no simulation device or camera for $1"; fi
     local names
     names=$(docker ps --filter "name=$(graph_name "$1")" --format '{{.Names}}')
     if [[ -n $names ]]; then echo "$names"; status=1; else echo "docker ps: no simulation containers for $1"; fi
@@ -131,17 +131,32 @@ case ${1:-help} in
         shift
         planner=
         detections=recorded
-        case_id=open-004
+        case_id=
+        capability=
+        plan1=
         while [[ $# -gt 0 ]]; do
             [[ $# -ge 2 ]] || die "Missing value for $1"
             case $1 in
                 --planner) planner=$2 ;;
                 --detections) detections=$2 ;;
                 --case) case_id=$2 ;;
+                --build) capability=$(realpath -e -- "$2") ;;
+                --plan1) plan1=$2 ;;
                 *) die "Unknown option $1" ;;
             esac
             shift 2
         done
+        [[ -z $plan1 || ( $plan1 == 2 && -n $capability ) ]] || die "Use --plan1 2 with --build"
+        if [[ -n $capability ]]; then
+            [[ -r $capability/capabilities/fridge/rammp-alternative.yaml ]] || die "No fridge build at $capability"
+            export WS13_CAPABILITY_REPO=$capability WS13_STAGE_VIZ=1
+            export WS13_CHAIR_KIT=$work/chair-kit/prepare.py WS13_PLAN1=$plan1
+            [[ -r $WS13_CHAIR_KIT ]] || die "Stage the current chair prepare.py at $WS13_CHAIR_KIT"
+        fi
+        if [[ -z $case_id ]]; then
+            case_id=open-004
+            [[ -z $capability ]] || case_id=open-002
+        fi
         [[ $detections == recorded || $detections == live ]] || die "Use --detections recorded or live"
         mode=cpu-smoke
         if [[ -n $planner ]]; then
@@ -171,14 +186,16 @@ case ${1:-help} in
             die "REPLAY1 case is missing: $case_file"
         fi
         mkdir "$active" 2>/dev/null || die "A stack is already registered. Run sim down."
-        printf '%s\n' "$planner" "$detections" "$case_id" >"$active/settings"
+        trap '"$0" down; exit 130' INT
+        trap '"$0" down; exit 143' TERM HUP
+        printf '%s\n' "$planner" "$detections" "$case_id" "$capability" "$plan1" >"$active/settings"
         export WS13_KITCHEN=$build/kitchen.xml WS13_RUN_ROOT=$work WS13_RUN_POINTER=$active/run
         export WS13_PERSIST=1 WS13_ACTION_ENDPOINT=/fridge/execute_action WS13_DETECTIONS=$detections
-        if [[ -f $work/viz1/capability/capabilities/fridge/fridge/stage_viz.py ]]; then
+        if [[ -z $capability && -f $work/viz1/capability/capabilities/fridge/fridge/stage_viz.py ]]; then
             export WS13_CAPABILITY_REPO=$work/viz1/capability WS13_STAGE_VIZ=1
         fi
-        if [[ $detections == recorded && ! -f $case_file && -f /tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz ]]; then
-            export WS13_RECORDED_LOOK=/tmp/ws13-sim1/inputs/20261201_013231_look1_try1.npz
+        if [[ $detections == recorded && ! -f $case_file && -f $work/20261201_013231_look1_try1.npz ]]; then
+            export WS13_RECORDED_LOOK="$work/20261201_013231_look1_try1.npz"
         fi
         cores=$(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:8])))')
         nohup nice -n 10 taskset -c "$cores" "$root/stack/run.sh" "$mode" >"$work/up.log" 2>&1 </dev/null &
@@ -205,8 +222,34 @@ case ${1:-help} in
         die "Stack readiness timed out. Open $work/up.log."
         ;;
     goal)
-        [[ $# == 2 ]] || die "Usage: sim goal GOAL_JSON_OR_RUN"
+        [[ $# -ge 2 ]] || die "Usage: sim goal GOAL_JSON_OR_RUN [--build WORKTREE [--plan1 2] [--planner HOST]]"
         goal=$(resolve "$2")
+        shift 2
+        if (( $# )); then
+            planner=desktop
+            capability=
+            plan1=
+            while (( $# )); do
+                [[ $# -ge 2 ]] || die "Missing value for $1"
+                case $1 in
+                    --build) capability=$2 ;;
+                    --plan1) plan1=$2 ;;
+                    --planner) planner=$2 ;;
+                    *) die "Unknown option $1" ;;
+                esac
+                shift 2
+            done
+            [[ -n $capability ]] || die "Goal options require --build WORKTREE"
+            [[ -n $planner ]] || die "Set --planner HOST for a build-selected goal"
+            args=(--build "$capability" --planner "$planner")
+            [[ -z $plan1 ]] || args+=(--plan1 "$plan1")
+            "$0" up "${args[@]}"
+            trap 'status=$?; "$0" down || status=1; exit "$status"' EXIT
+            trap 'exit 130' INT
+            trap 'exit 143' TERM HUP
+            "$0" goal "$goal"
+            exit
+        fi
         case ${goal##*/} in
             open-003-speed06-202643) goal=$recordings/20261201_012650_open ;;
             open-004-speed10-203223) goal=$recordings/20261201_013230_open ;;
@@ -226,6 +269,8 @@ case ${1:-help} in
                 "$0" down
                 args=(--case "$recorded" --detections "${options[1]}")
                 [[ -z ${options[0]} ]] || args+=(--planner "${options[0]}")
+                [[ -z ${options[3]:-} ]] || args+=(--build "${options[3]}")
+                [[ -z ${options[4]:-} ]] || args+=(--plan1 "${options[4]}")
                 # The background graph must not retain the caller's goal lock.
                 "$0" up "${args[@]}" 9>&-
                 read -r run <"$active/run"

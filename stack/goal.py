@@ -11,9 +11,12 @@ from rclpy.action import ActionClient
 
 
 def run(args):
-    goal = json.loads(args.goal.read_text())
+    source = args.goal.read_text()
+    goal = json.loads(source)
     if "args" in goal and "what" in goal:  # capability run.json artifact
         goal = {"engine_id": "fridge", "action_id": goal["what"], "params_json": goal["args"]}
+    elif "params_json" not in goal:
+        goal = {"engine_id": "fridge", "action_id": "open", "params_json": source}
     params = goal["params_json"]
     if not isinstance(params, str):
         params = json.dumps(params)

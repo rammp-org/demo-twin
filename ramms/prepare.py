@@ -75,7 +75,9 @@ def jobs(build, output, state):
     spec = dict(captures=captures, lights=lights, exposure=room["exposure"], manifests=profile["manifests"])
     (output / "capture.json").write_text(json.dumps(spec, indent=2))
     source = (HERE / "capture_in_editor.py").read_text()
-    (output / "run_in_editor.py").write_text("from pathlib import Path\n" + f"JOB = Path({str(output)!r})\n" + source)
+    (output / "run_in_editor.py").write_text(
+        "from pathlib import Path\nJOB = Path(__file__).resolve().parent\n" + source
+    )
 
 
 def main():

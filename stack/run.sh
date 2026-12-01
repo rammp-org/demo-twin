@@ -3,8 +3,9 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd -- "$here/../.." && pwd)
-stage=${WS13_STACK_STAGE:-/tmp/ws13-sim1/stack}
-model=${WS13_KITCHEN:-/tmp/ws13-sim1/build/kitchen.xml}
+work=${WS13_WORK:-$HOME/ws13-sim-data}
+stage=${WS13_STACK_STAGE:-$work/stack}
+model=${WS13_KITCHEN:-$work/build/kitchen.xml}
 python=${WS13_PYTHON:-$repo/ws13-sim/env/python.sh}
 mode=${1:-cpu-smoke}
 goal=${2:-}
@@ -79,6 +80,22 @@ fi
 export ROS_DOMAIN_ID=46 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_NUM_THREADS=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 export MUJOCO_GL=egl EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 PYTHONDONTWRITEBYTECODE=1
+if [[ -n ${WS13_CHAIR_KIT:-} ]]; then
+    mkdir -p "$run/chair-profile/profiles"
+    cp "$manifest" "$run/chair-profile/sheppy-manifest.yaml"
+    cp "$stage/deployment/profiles/gen_1_5_full.yaml" "$run/chair-profile/profiles/"
+    flags=(--chair-hook --report-checks --base-motion off --grasp-front --stage-viz --terminal-steps)
+    [[ -z ${WS13_PLAN1:-} ]] || flags+=(--plan1 "$WS13_PLAN1")
+    "$python" "$WS13_CHAIR_KIT" "$run/chair-profile" \
+        --fragment "$capability/capabilities/fridge/rammp-alternative.yaml" "${flags[@]}"
+    manifest=$run/chair-profile/sheppy-monday-chair-hook-base-off-dry.yaml
+    profile=$run/chair-profile/profiles/gen_1_5_monday_chair_hook_base_off_dry.yaml
+    if [[ -f $capability/.git || -d $capability/.git ]]; then
+        git -C "$capability" rev-parse HEAD >"$run/capability-commit"
+    elif [[ -r $capability/.ws13-commit ]]; then
+        cp "$capability/.ws13-commit" "$run/capability-commit"
+    fi
+fi
 "$python" "$here/configure.py" "$manifest" "$profile" "$run" --mode "$mode"
 "$python" - "$run/kitchen.json" "$run/episode.json" "$run/fridge.yaml" "${WS13_START_STATE:-}" <<'PY'
 import json
