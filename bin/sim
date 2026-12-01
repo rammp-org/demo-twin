@@ -195,7 +195,7 @@ case ${1:-help} in
             : "${WS13_DDS_BIND_IP:?Configure the muk simulation IP in hosts/sam3.conf}"
             : "${WS13_GPU_PEER_IP:?Configure the SAM 3 simulation IP in hosts/sam3.conf}"
         fi
-        [[ $case_id =~ ^open-(00[1-4]|10[12])$ ]] || die "Unknown replay case $case_id. See sim list."
+        [[ $case_id =~ ^open-(00[1-4]|10[124])$ ]] || die "Unknown replay case $case_id. See sim list."
         case_file=$work/replay1/cases/$case_id.json
         if [[ -f $case_file ]]; then
             export WS13_REPLAY_CASE=$case_file
@@ -203,7 +203,10 @@ case ${1:-help} in
             die "REPLAY1 case is missing: $case_file"
         fi
         look=
-        if [[ $case_id == open-10[12] ]]; then
+        if [[ $case_id == open-104 ]]; then
+            export WS13_BUILD_DIR=${WS13_BUILD_DIR:-$work/sim5/r4/nominal}
+            build=$WS13_BUILD_DIR
+        elif [[ $case_id == open-10[12] ]]; then
             look=today
             [[ -n ${WS13_BUILD_DIR:-} ]] || build=$work/build-today
         fi

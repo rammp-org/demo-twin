@@ -135,7 +135,8 @@ ordering_seed = json.loads(seed_file.read_text()) if seed_file.is_file() else ca
 if ordering_seed:
     # Replan and validate every leg normally with this ordering input.
     seed = Path(sys.argv[2]).parent / "data" / "proven_opens.json"
-    seed.write_text(json.dumps([ordering_seed]) + "\n")
+    records = ordering_seed if isinstance(ordering_seed, list) else [ordering_seed]
+    seed.write_text(json.dumps(records) + "\n")
 episode = dict(
     start_state=state or None,
     geometry={"hinge_along_door_m": params["hinge_along_door_m"]},
