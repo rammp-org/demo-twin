@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 
 import mujoco as mj
 import numpy as np
+import trimesh
 from scipy.spatial.transform import Rotation
 import yaml
 
@@ -43,6 +44,32 @@ def read(path):
     return yaml.safe_load(Path(path).read_text())
 
 
+def printed_handle(station, path):
+    """Use the chair's printed CAD, dimensioned to the taped depth and plate thickness."""
+    original = trimesh.load_mesh(path)
+    vertices = original.vertices[:, [2, 1, 0]].copy() / 1000.0
+    lo, hi = vertices.min(axis=0), vertices.max(axis=0)
+    taped = station.config["taped"]
+    face = taped["hinge_pin_behind_front_face_m"]
+    plate = taped["handle_plate_thickness_m"]
+    front = taped["door_face_to_bar_front_m"]
+    vertices[:, 0] = np.interp(vertices[:, 0], [lo[0], hi[0] - .00635, hi[0]],
+                               [face + front, face + plate, face])
+    vertices[:, 1] += taped["hinge_pin_to_bar_centre_m"] - (lo[1] + hi[1]) / 2
+    vertices[:, 2] += taped["floor_to_bar_middle_m"] - (lo[2] + hi[2]) / 2
+    # The axis permutation reflects the STL, as does reversing the depth axis.
+    # The two reflections preserve face winding. Recompute normals after scaling.
+    shaped = trimesh.Trimesh(vertices=vertices, faces=original.faces, process=False)
+    positions = shaped.triangles.reshape(-1, 3)
+    normals = np.repeat(shaped.face_normals, 3, axis=0)
+    faces = np.arange(len(positions)).reshape(-1, 3)
+    part = next(part for part in station.parts if part["name"] == "handle_bar")
+    part["mesh"] = mesh(positions, normals, positions[:, 1:], faces)
+    # Keep the independently dimensioned plate box for contact. The CAD already
+    # contains the visible plate, so the proxy must be invisible.
+    next(part for part in station.parts if part["name"] == "handle_plate")["render"] = False
+
+
 def poses(config, fridge):
     height = fridge["taped"]["floor_to_bar_middle_m"]
     bar_front = [fridge["taped"]["hinge_pin_behind_front_face_m"] + fridge["taped"]["door_face_to_bar_front_m"],
@@ -51,6 +78,7 @@ def poses(config, fridge):
     # +X in arm_mount points toward the fridge, with the same vertical as world.
     rotation = rpy([0, 0, 180 + park["door_normal_arm_mount_yaw_deg"]])
     xyz = bar_front - rotation @ park["bar_front_in_arm_mount_m"]
+    xyz[2] = park.get("arm_mount_height_m", xyz[2])
     park_matrix = transform(xyz, rotation)
     mounts = read(REPO / config["cameras"]["mounts"])["mounts"]["ros__parameters"]
     camera_matrices = {}
@@ -290,7 +318,12 @@ def build(config_path, output, arm_asset_root):
             for view in spec["views"].values():
                 view["eye"][2] += dz
                 view["target"][2] += dz
+        handle = config["stations"]["fridge"].get("printed_handle") if name == "fridge" else None
+        if handle:
+            spec["estimated"].update(handle["contact_dimensions_m"])
         station = BUILDERS[builder](spec)
+        if handle:
+            printed_handle(station, REPO / handle["stl"])
         station.parts = [part for part in station.parts if part["name"] != "floor" and not part["name"].startswith("room_")]
         if name == "microwave":
             for part in station.parts:
@@ -338,6 +371,7 @@ def build(config_path, output, arm_asset_root):
 
     manifests = {}
     for name, station in {**stations, "room": room, "chair": proxy, "arm": arm_visuals(model)}.items():
+        station.parts = [part for part in station.parts if part.get("render", True)]
         station.export(output / "ramms" / name, "/Game/WS13Kitchen/" + name)
         manifests[name] = str(output / "ramms" / name / "manifest.json")
     profile = dict(world_frame="fridge_hinge_floor", world_T_arm_mount=park.tolist(),

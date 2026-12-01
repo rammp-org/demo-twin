@@ -19,7 +19,8 @@ def compare(build, capability, paths):
     K = np.asarray(spec["K"])
     arm_T_world = np.linalg.inv(profile["world_T_arm_mount"])
     arm_mount_to_optical = np.diag([1, -1, -1])
-    handle_ids = [model.geom(name + "_visual").id for name in ("handle_bar", "handle_plate", "handle_bolts")]
+    handle_ids = [i for i in range(model.ngeom)
+                  if model.geom(i).name.startswith("handle_") and model.geom(i).name.endswith("_visual")]
     rows = []
 
     def measure(depth, intrinsics, T, mask):
@@ -34,7 +35,8 @@ def compare(build, capability, paths):
         for path in paths:
             with np.load(path, allow_pickle=False) as packet:
                 apply(model, data, {"arm_joints_rad": np.asarray(packet["joints"]).reshape(-1)[:7]})
-                real = measure(packet["depth_mm"], packet["K"], packet["base_T_cam"], packet["handle_mask"])
+                archived_mask = packet["handle_mask"]
+                real = measure(packet["depth_mm"], packet["K"], packet["base_T_cam"], archived_mask)
             pose = data.camera("wrist_camera")
             world_T_cam = np.eye(4)
             world_T_cam[:3, :3] = pose.xmat.reshape(3, 3) @ arm_mount_to_optical
@@ -48,7 +50,9 @@ def compare(build, capability, paths):
                 renderer.disable_segmentation_rendering()
             mask = np.isin(segment[:, :, 0], handle_ids) & (segment[:, :, 1] == mj.mjtObj.mjOBJ_GEOM)
             simulated = measure(depth, K, arm_T_world @ world_T_cam, mask)
-            row = dict(packet=path.name, recorded_sam_mask=real, simulated_geometry_mask=simulated)
+            with_archived_mask = measure(depth, K, arm_T_world @ world_T_cam, archived_mask)
+            row = dict(packet=path.name, recorded_sam_mask=real, simulated_geometry_mask=simulated,
+                       simulated_archived_mask=with_archived_mask)
             if "position_m" in real and "position_m" in simulated:
                 row["delta_arm_mm"] = (1000 * (np.asarray(simulated["position_m"]) - real["position_m"])).tolist()
                 row["delta_yaw_deg"] = simulated["yaw_deg"] - real["yaw_deg"]

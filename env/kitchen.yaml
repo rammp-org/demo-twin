@@ -2,7 +2,17 @@
 # +x out of the closed door, +y from hinge to handle, +z up.
 # Imported YAML sections preserve upstream field-by-field provenance.
 stations:
-  fridge: {spec: ws11-fridge/scene/fridge_cabinet.yaml, source: "11-30 tape and photo estimates, annotated in the referenced spec"}
+  fridge:
+    spec: ws11-fridge/scene/fridge_cabinet.yaml
+    source: "11-30 tape and photo estimates, annotated in the referenced spec."
+    printed_handle:
+      stl: ws13-sim/env/assets/RAMMP.Fridge.Handle5.STL
+      source: "Printed Handle5 from the deployed ws11/tue fridge detector. CAD width and height, 11-30 taped front standoff and plate depth."
+      contact_dimensions_m:
+        bar_width_m: 0.0254
+        handle_corner_radius_m: 0.008
+        handle_plate_width_m: 0.0635
+        handle_plate_height_m: 0.24765
   microwave: {spec: ws11-fridge/scene/microwave_counter.yaml, source: "11-30 tape and photo placeholders, annotated in the referenced spec"}
   fridge_dynamics:
     # REPLAY1 can set MJCF hinge damping/frictionloss here and identify its fit.
@@ -40,6 +50,9 @@ chair:
   timestep_s: 0.004166666666666667       # bench physics at 240 Hz
   park:
     source: "11-30 look-pose-20261130.yaml. The recorded detector position is interpreted at the front surface of the bar."
+    # 870 mm taped bar midpoint minus 297.6 mm mean arm-frame height in the two open-004 archived depth fits.
+    # This floor registration is inferred from the fits, with ±6.4 mm tape range and additional perception bias.
+    arm_mount_height_m: 0.5724
     bar_front_in_arm_mount_m: [0.6822, 0.0381, 0.3059]
     door_normal_arm_mount_yaw_deg: 0.30 # outward normal starts at robot -X and turns toward robot +Y
     look_joints_rad: [1.15122, -0.86254, -2.14326, -2.27853, 2.30541, 1.82422, 0.07330]
