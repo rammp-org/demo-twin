@@ -46,3 +46,11 @@ A physics-only 8 mm gripper setback made the recorded chair grasp and the twin g
 On the chair the four Hook Opens that started with the 20 mm depth completed at about 93–94° and returned to home. Closure increased by about 0.009–0.013 across the light pull. The twin's depth sensitivity and late drift point to pad or bar geometry, jaw dynamics and contact friction as likely contributors. The grasp model does not reproduce the chair's grip reliably enough to qualify a round trip.
 
 Round-trip run directories on muk are `run.7dlGfpt7`, `run.9Zakt1st`, `run.6yVK7X6n` and `run.84sF2yNJ`, beneath `~/ws13-sim-data-close`.
+
+## Tests and transfer
+
+On `db50559`, `rammp-arm-test:dev` ran `python3 -m pytest -q -p no:cacheprovider -k fridge tests/arm` on muk. The result was **382 passed, 14 skipped, 68 deselected**. The added checks cover a cabinet-aware checked return, refusal for a changed park or missing bay, missing depth, 5° and the 49°/51° failure cases, and correction of a biased scene depth using the pre-open reference.
+
+The thin bundle `ws11-close1-db50559.bundle` verifies against prerequisite `6e1567b`. It is staged with the operator script and exact goals in `/mnt/data/ws11-fridge-monday/chair-transfer-20261201/`. [Operator card](close1/CARD.md)
+
+The experiments used separate muk roots `~/ws13-sim-close` and `~/ws13-sim-data-close`, a localhost-only ROS domain 46, and one desktop planner per powered case. The host retains model paths, the node's action and planning logs, goal status, and physics-rate arm and door traces. The test slices and graph were pinned to separate CPU sets. During an early pilot interruption, an incorrect pause check briefly allowed a second CLOSE1 planner to start. It was stopped, and the runner now locks the desktop planner and checks for leftover containers before launch, confirms the forwarded socket, and serializes the muk graph.
