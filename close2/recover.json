@@ -1,0 +1,14 @@
+{
+  "engine_id": "fridge",
+  "action_id": "close",
+  "params_json": {
+    "execute": true,
+    "parked_face_push": true,
+    "close_to_deg": 0,
+    "chair_back": 0,
+    "drive_base": false,
+    "relocalize": false,
+    "speed": 0.3,
+    "close_recover": true
+  }
+}

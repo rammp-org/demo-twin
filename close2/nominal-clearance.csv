@@ -1,0 +1,331 @@
+setback_cm,phase,link_geom,slab_min_mm,bar_min_mm,phase_peak_hand_force_n
+0,outside the open door,base_link,435.786,517.909,0.000
+0,outside the open door,shoulder_link,381.980,447.771,0.000
+0,outside the open door,half_arm_1_link,260.220,338.054,0.000
+0,outside the open door,half_arm_2_link,206.058,304.939,0.000
+0,outside the open door,forearm_link,178.507,300.049,0.000
+0,outside the open door,spherical_wrist_1_link,219.021,323.168,0.000
+0,outside the open door,spherical_wrist_2_link,198.005,267.940,0.000
+0,outside the open door,bracelet_link,167.642,199.861,0.000
+0,outside the open door,2f85_base_mount,157.732,208.176,0.000
+0,outside the open door,2f85_base,132.357,152.062,0.000
+0,outside the open door,2f85_right_driver,193.026,201.483,0.000
+0,outside the open door,2f85_right_coupler,163.724,203.281,0.000
+0,outside the open door,2f85_right_spring_link,160.801,182.318,0.000
+0,outside the open door,2f85_right_follower,131.580,169.380,0.000
+0,outside the open door,2f85_right_pad1,124.634,159.997,0.000
+0,outside the open door,2f85_right_pad2,142.158,170.658,0.000
+0,outside the open door,2f85_left_driver,105.913,149.581,0.000
+0,outside the open door,2f85_left_coupler,86.736,112.516,0.000
+0,outside the open door,2f85_left_spring_link,100.788,114.873,0.000
+0,outside the open door,2f85_left_follower,87.085,88.216,0.000
+0,outside the open door,2f85_left_pad1,89.464,85.137,0.000
+0,outside the open door,2f85_left_pad2,96.553,99.341,0.000
+0,enter the outer face,base_link,435.786,517.909,0.000
+0,enter the outer face,shoulder_link,383.069,448.812,0.000
+0,enter the outer face,half_arm_1_link,260.251,338.078,0.000
+0,enter the outer face,half_arm_2_link,206.157,304.981,0.000
+0,enter the outer face,forearm_link,178.629,300.098,0.000
+0,enter the outer face,spherical_wrist_1_link,202.600,310.095,0.000
+0,enter the outer face,spherical_wrist_2_link,126.105,239.214,0.000
+0,enter the outer face,bracelet_link,90.942,174.185,0.000
+0,enter the outer face,2f85_base_mount,80.717,182.330,0.000
+0,enter the outer face,2f85_base,55.388,164.977,0.000
+0,enter the outer face,2f85_right_driver,116.084,189.153,0.000
+0,enter the outer face,2f85_right_coupler,135.204,185.045,0.000
+0,enter the outer face,2f85_right_spring_link,97.895,169.965,0.000
+0,enter the outer face,2f85_right_follower,107.294,180.294,0.000
+0,enter the outer face,2f85_right_pad1,98.367,175.044,0.000
+0,enter the outer face,2f85_right_pad2,105.427,175.063,0.000
+0,enter the outer face,2f85_left_driver,28.934,166.486,0.000
+0,enter the outer face,2f85_left_coupler,9.793,152.496,0.000
+0,enter the outer face,2f85_left_spring_link,23.857,152.035,0.000
+0,enter the outer face,2f85_left_follower,10.137,151.064,0.000
+0,enter the outer face,2f85_left_pad1,12.570,147.032,0.000
+0,enter the outer face,2f85_left_pad2,19.643,148.966,0.000
+0,press the outer face to shut,base_link,360.297,430.842,9.193
+0,press the outer face to shut,shoulder_link,290.932,341.131,9.193
+0,press the outer face to shut,half_arm_1_link,305.910,372.621,9.193
+0,press the outer face to shut,half_arm_2_link,296.113,374.597,9.193
+0,press the outer face to shut,forearm_link,210.528,330.155,9.193
+0,press the outer face to shut,spherical_wrist_1_link,194.315,308.661,9.193
+0,press the outer face to shut,spherical_wrist_2_link,113.080,230.301,9.193
+0,press the outer face to shut,bracelet_link,75.642,165.092,9.193
+0,press the outer face to shut,2f85_base_mount,65.352,175.617,9.193
+0,press the outer face to shut,2f85_base,41.595,159.686,9.193
+0,press the outer face to shut,2f85_right_driver,69.457,182.470,9.193
+0,press the outer face to shut,2f85_right_coupler,36.568,176.242,9.193
+0,press the outer face to shut,2f85_right_spring_link,35.805,163.211,9.193
+0,press the outer face to shut,2f85_right_follower,5.979,163.274,9.193
+0,press the outer face to shut,2f85_right_pad1,-0.015,155.723,9.193
+0,press the outer face to shut,2f85_right_pad2,17.341,159.781,9.193
+0,press the outer face to shut,2f85_left_driver,16.480,164.255,9.193
+0,press the outer face to shut,2f85_left_coupler,-0.348,149.528,9.193
+0,press the outer face to shut,2f85_left_spring_link,13.212,149.468,9.193
+0,press the outer face to shut,2f85_left_follower,-0.025,146.885,9.193
+0,press the outer face to shut,2f85_left_pad1,-0.019,142.304,9.193
+0,press the outer face to shut,2f85_left_pad2,7.737,145.981,9.193
+0,straight off the closed face,base_link,697.666,633.937,6.941
+0,straight off the closed face,shoulder_link,623.940,543.524,6.941
+0,straight off the closed face,half_arm_1_link,546.795,500.947,6.941
+0,straight off the closed face,half_arm_2_link,446.722,495.993,6.941
+0,straight off the closed face,forearm_link,346.586,378.375,6.941
+0,straight off the closed face,spherical_wrist_1_link,277.783,316.099,6.941
+0,straight off the closed face,spherical_wrist_2_link,195.470,235.378,6.941
+0,straight off the closed face,bracelet_link,144.467,170.274,6.941
+0,straight off the closed face,2f85_base_mount,120.273,179.416,6.941
+0,straight off the closed face,2f85_base,42.431,160.638,6.941
+0,straight off the closed face,2f85_right_driver,69.931,184.922,6.941
+0,straight off the closed face,2f85_right_coupler,36.825,180.378,6.941
+0,straight off the closed face,2f85_right_spring_link,35.912,166.103,6.941
+0,straight off the closed face,2f85_right_follower,6.018,163.253,6.941
+0,straight off the closed face,2f85_right_pad1,-0.006,155.702,6.941
+0,straight off the closed face,2f85_right_pad2,17.385,162.243,6.941
+0,straight off the closed face,2f85_left_driver,62.617,170.212,6.941
+0,straight off the closed face,2f85_left_coupler,27.184,155.947,6.941
+0,straight off the closed face,2f85_left_spring_link,31.221,155.043,6.941
+0,straight off the closed face,2f85_left_follower,4.466,150.069,6.941
+0,straight off the closed face,2f85_left_pad1,-0.003,145.215,6.941
+0,straight off the closed face,2f85_left_pad2,15.365,149.511,6.941
+0,back to the starting joints,base_link,718.692,654.442,0.000
+0,back to the starting joints,shoulder_link,644.308,563.962,0.000
+0,back to the starting joints,half_arm_1_link,586.679,552.839,0.000
+0,back to the starting joints,half_arm_2_link,506.009,553.727,0.000
+0,back to the starting joints,forearm_link,429.438,455.093,0.000
+0,back to the starting joints,spherical_wrist_1_link,356.693,370.704,0.000
+0,back to the starting joints,spherical_wrist_2_link,283.625,285.711,0.000
+0,back to the starting joints,bracelet_link,235.116,225.079,0.000
+0,back to the starting joints,2f85_base_mount,211.962,216.890,0.000
+0,back to the starting joints,2f85_base,137.255,162.270,0.000
+0,back to the starting joints,2f85_right_driver,161.459,204.867,0.000
+0,back to the starting joints,2f85_right_coupler,124.628,197.625,0.000
+0,back to the starting joints,2f85_right_spring_link,118.215,181.684,0.000
+0,back to the starting joints,2f85_right_follower,87.725,173.663,0.000
+0,back to the starting joints,2f85_right_pad1,80.400,164.402,0.000
+0,back to the starting joints,2f85_right_pad2,98.624,171.672,0.000
+0,back to the starting joints,2f85_left_driver,155.546,158.973,0.000
+0,back to the starting joints,2f85_left_coupler,117.815,126.404,0.000
+0,back to the starting joints,2f85_left_spring_link,114.248,130.288,0.000
+0,back to the starting joints,2f85_left_follower,84.671,114.867,0.000
+0,back to the starting joints,2f85_left_pad1,77.613,110.751,0.000
+0,back to the starting joints,2f85_left_pad2,95.383,119.858,0.000
+2,outside the open door,base_link,435.786,517.909,0.000
+2,outside the open door,shoulder_link,381.980,447.771,0.000
+2,outside the open door,half_arm_1_link,260.222,338.056,0.000
+2,outside the open door,half_arm_2_link,206.061,304.944,0.000
+2,outside the open door,forearm_link,178.510,300.055,0.000
+2,outside the open door,spherical_wrist_1_link,219.022,323.175,0.000
+2,outside the open door,spherical_wrist_2_link,198.004,267.948,0.000
+2,outside the open door,bracelet_link,167.640,199.868,0.000
+2,outside the open door,2f85_base_mount,157.730,207.671,0.000
+2,outside the open door,2f85_base,132.355,150.244,0.000
+2,outside the open door,2f85_right_driver,193.023,199.887,0.000
+2,outside the open door,2f85_right_coupler,163.417,202.381,0.000
+2,outside the open door,2f85_right_spring_link,160.218,180.929,0.000
+2,outside the open door,2f85_right_follower,130.930,168.643,0.000
+2,outside the open door,2f85_right_pad1,123.938,159.277,0.000
+2,outside the open door,2f85_right_pad2,141.508,170.052,0.000
+2,outside the open door,2f85_left_driver,105.910,147.287,0.000
+2,outside the open door,2f85_left_coupler,86.734,110.256,0.000
+2,outside the open door,2f85_left_spring_link,100.786,112.834,0.000
+2,outside the open door,2f85_left_follower,87.082,86.527,0.000
+2,outside the open door,2f85_left_pad1,89.462,83.650,0.000
+2,outside the open door,2f85_left_pad2,96.550,97.537,0.000
+2,enter the outer face,base_link,435.786,517.909,0.000
+2,enter the outer face,shoulder_link,383.069,448.812,0.000
+2,enter the outer face,half_arm_1_link,260.251,338.078,0.000
+2,enter the outer face,half_arm_2_link,206.157,304.981,0.000
+2,enter the outer face,forearm_link,178.629,300.099,0.000
+2,enter the outer face,spherical_wrist_1_link,202.599,310.095,0.000
+2,enter the outer face,spherical_wrist_2_link,126.104,239.213,0.000
+2,enter the outer face,bracelet_link,90.941,174.184,0.000
+2,enter the outer face,2f85_base_mount,80.717,182.329,0.000
+2,enter the outer face,2f85_base,55.387,164.976,0.000
+2,enter the outer face,2f85_right_driver,116.083,189.153,0.000
+2,enter the outer face,2f85_right_coupler,135.204,185.046,0.000
+2,enter the outer face,2f85_right_spring_link,97.895,169.966,0.000
+2,enter the outer face,2f85_right_follower,107.293,180.295,0.000
+2,enter the outer face,2f85_right_pad1,98.366,175.045,0.000
+2,enter the outer face,2f85_right_pad2,105.427,175.064,0.000
+2,enter the outer face,2f85_left_driver,28.934,166.485,0.000
+2,enter the outer face,2f85_left_coupler,9.792,152.495,0.000
+2,enter the outer face,2f85_left_spring_link,23.857,152.034,0.000
+2,enter the outer face,2f85_left_follower,10.137,151.063,0.000
+2,enter the outer face,2f85_left_pad1,12.569,147.030,0.000
+2,enter the outer face,2f85_left_pad2,19.643,148.965,0.000
+2,press the outer face to shut,base_link,360.297,430.842,9.361
+2,press the outer face to shut,shoulder_link,290.932,341.131,9.361
+2,press the outer face to shut,half_arm_1_link,305.910,372.607,9.361
+2,press the outer face to shut,half_arm_2_link,296.113,374.597,9.361
+2,press the outer face to shut,forearm_link,210.529,330.155,9.361
+2,press the outer face to shut,spherical_wrist_1_link,194.308,308.655,9.361
+2,press the outer face to shut,spherical_wrist_2_link,113.074,230.298,9.361
+2,press the outer face to shut,bracelet_link,75.639,165.088,9.361
+2,press the outer face to shut,2f85_base_mount,65.351,175.613,9.361
+2,press the outer face to shut,2f85_base,41.595,159.691,9.361
+2,press the outer face to shut,2f85_right_driver,69.456,182.474,9.361
+2,press the outer face to shut,2f85_right_coupler,36.566,176.241,9.361
+2,press the outer face to shut,2f85_right_spring_link,35.805,163.210,9.361
+2,press the outer face to shut,2f85_right_follower,5.978,163.271,9.361
+2,press the outer face to shut,2f85_right_pad1,-0.018,155.721,9.361
+2,press the outer face to shut,2f85_right_pad2,17.341,159.780,9.361
+2,press the outer face to shut,2f85_left_driver,16.479,164.252,9.361
+2,press the outer face to shut,2f85_left_coupler,-0.348,149.523,9.361
+2,press the outer face to shut,2f85_left_spring_link,13.209,149.464,9.361
+2,press the outer face to shut,2f85_left_follower,-0.025,146.882,9.361
+2,press the outer face to shut,2f85_left_pad1,-0.014,142.301,9.361
+2,press the outer face to shut,2f85_left_pad2,7.736,145.974,9.361
+2,straight off the closed face,base_link,697.548,633.826,7.247
+2,straight off the closed face,shoulder_link,623.822,543.410,7.247
+2,straight off the closed face,half_arm_1_link,546.724,500.842,7.247
+2,straight off the closed face,half_arm_2_link,446.702,495.892,7.247
+2,straight off the closed face,forearm_link,346.507,378.285,7.247
+2,straight off the closed face,spherical_wrist_1_link,277.671,316.018,7.247
+2,straight off the closed face,spherical_wrist_2_link,195.357,235.303,7.247
+2,straight off the closed face,bracelet_link,144.358,170.196,7.247
+2,straight off the closed face,2f85_base_mount,120.164,179.360,7.247
+2,straight off the closed face,2f85_base,42.324,160.597,7.247
+2,straight off the closed face,2f85_right_driver,69.854,184.891,7.247
+2,straight off the closed face,2f85_right_coupler,36.775,180.390,7.247
+2,straight off the closed face,2f85_right_spring_link,35.891,166.074,7.247
+2,straight off the closed face,2f85_right_follower,6.010,163.255,7.247
+2,straight off the closed face,2f85_right_pad1,-0.006,155.705,7.247
+2,straight off the closed face,2f85_right_pad2,17.377,162.258,7.247
+2,straight off the closed face,2f85_left_driver,62.492,170.168,7.247
+2,straight off the closed face,2f85_left_coupler,27.059,155.915,7.247
+2,straight off the closed face,2f85_left_spring_link,31.152,155.026,7.247
+2,straight off the closed face,2f85_left_follower,4.447,150.075,7.247
+2,straight off the closed face,2f85_left_pad1,-0.004,145.225,7.247
+2,straight off the closed face,2f85_left_pad2,15.335,149.513,7.247
+2,back to the starting joints,base_link,718.692,654.442,0.000
+2,back to the starting joints,shoulder_link,644.308,563.962,0.000
+2,back to the starting joints,half_arm_1_link,586.679,552.838,0.000
+2,back to the starting joints,half_arm_2_link,506.008,553.727,0.000
+2,back to the starting joints,forearm_link,429.511,455.153,0.000
+2,back to the starting joints,spherical_wrist_1_link,357.152,371.270,0.000
+2,back to the starting joints,spherical_wrist_2_link,283.850,286.246,0.000
+2,back to the starting joints,bracelet_link,235.285,225.484,0.000
+2,back to the starting joints,2f85_base_mount,212.095,217.413,0.000
+2,back to the starting joints,2f85_base,137.286,162.857,0.000
+2,back to the starting joints,2f85_right_driver,161.459,205.345,0.000
+2,back to the starting joints,2f85_right_coupler,124.628,197.994,0.000
+2,back to the starting joints,2f85_right_spring_link,118.215,182.126,0.000
+2,back to the starting joints,2f85_right_follower,87.725,174.105,0.000
+2,back to the starting joints,2f85_right_pad1,80.400,164.856,0.000
+2,back to the starting joints,2f85_right_pad2,98.625,172.121,0.000
+2,back to the starting joints,2f85_left_driver,155.665,159.636,0.000
+2,back to the starting joints,2f85_left_coupler,117.916,127.084,0.000
+2,back to the starting joints,2f85_left_spring_link,114.313,130.978,0.000
+2,back to the starting joints,2f85_left_follower,84.714,115.615,0.000
+2,back to the starting joints,2f85_left_pad1,77.654,111.482,0.000
+2,back to the starting joints,2f85_left_pad2,95.433,120.581,0.000
+4,outside the open door,base_link,435.786,517.909,0.000
+4,outside the open door,shoulder_link,381.980,447.771,0.000
+4,outside the open door,half_arm_1_link,260.219,338.055,0.000
+4,outside the open door,half_arm_2_link,206.051,304.942,0.000
+4,outside the open door,forearm_link,178.498,300.054,0.000
+4,outside the open door,spherical_wrist_1_link,219.007,323.174,0.000
+4,outside the open door,spherical_wrist_2_link,197.992,267.951,0.000
+4,outside the open door,bracelet_link,167.630,199.870,0.000
+4,outside the open door,2f85_base_mount,157.721,207.056,0.000
+4,outside the open door,2f85_base,132.345,150.698,0.000
+4,outside the open door,2f85_right_driver,193.013,200.331,0.000
+4,outside the open door,2f85_right_coupler,163.379,203.567,0.000
+4,outside the open door,2f85_right_spring_link,160.354,181.187,0.000
+4,outside the open door,2f85_right_follower,131.060,170.488,0.000
+4,outside the open door,2f85_right_pad1,124.094,161.329,0.000
+4,outside the open door,2f85_right_pad2,141.659,171.741,0.000
+4,outside the open door,2f85_left_driver,105.901,146.984,0.000
+4,outside the open door,2f85_left_coupler,86.723,110.147,0.000
+4,outside the open door,2f85_left_spring_link,100.775,113.084,0.000
+4,outside the open door,2f85_left_follower,87.072,87.450,0.000
+4,outside the open door,2f85_left_pad1,89.450,84.699,0.000
+4,outside the open door,2f85_left_pad2,96.539,98.215,0.000
+4,enter the outer face,base_link,435.786,517.909,0.000
+4,enter the outer face,shoulder_link,383.069,448.812,0.000
+4,enter the outer face,half_arm_1_link,260.251,338.078,0.000
+4,enter the outer face,half_arm_2_link,206.156,304.981,0.000
+4,enter the outer face,forearm_link,178.628,300.099,0.000
+4,enter the outer face,spherical_wrist_1_link,202.600,310.095,0.000
+4,enter the outer face,spherical_wrist_2_link,126.105,239.214,0.000
+4,enter the outer face,bracelet_link,90.942,174.185,0.000
+4,enter the outer face,2f85_base_mount,80.717,182.330,0.000
+4,enter the outer face,2f85_base,55.388,164.977,0.000
+4,enter the outer face,2f85_right_driver,116.084,189.153,0.000
+4,enter the outer face,2f85_right_coupler,135.204,185.045,0.000
+4,enter the outer face,2f85_right_spring_link,97.895,169.965,0.000
+4,enter the outer face,2f85_right_follower,107.294,180.294,0.000
+4,enter the outer face,2f85_right_pad1,98.367,175.044,0.000
+4,enter the outer face,2f85_right_pad2,105.427,175.063,0.000
+4,enter the outer face,2f85_left_driver,28.934,166.486,0.000
+4,enter the outer face,2f85_left_coupler,9.793,152.496,0.000
+4,enter the outer face,2f85_left_spring_link,23.857,152.035,0.000
+4,enter the outer face,2f85_left_follower,10.137,151.064,0.000
+4,enter the outer face,2f85_left_pad1,12.570,147.032,0.000
+4,enter the outer face,2f85_left_pad2,19.643,148.966,0.000
+4,press the outer face to shut,base_link,360.297,430.842,9.343
+4,press the outer face to shut,shoulder_link,290.932,341.131,9.343
+4,press the outer face to shut,half_arm_1_link,305.910,372.612,9.343
+4,press the outer face to shut,half_arm_2_link,296.113,374.597,9.343
+4,press the outer face to shut,forearm_link,210.528,330.155,9.343
+4,press the outer face to shut,spherical_wrist_1_link,194.303,308.652,9.343
+4,press the outer face to shut,spherical_wrist_2_link,113.068,230.302,9.343
+4,press the outer face to shut,bracelet_link,75.631,165.094,9.343
+4,press the outer face to shut,2f85_base_mount,65.344,175.617,9.343
+4,press the outer face to shut,2f85_base,41.595,159.689,9.343
+4,press the outer face to shut,2f85_right_driver,69.457,182.473,9.343
+4,press the outer face to shut,2f85_right_coupler,36.568,176.241,9.343
+4,press the outer face to shut,2f85_right_spring_link,35.805,163.210,9.343
+4,press the outer face to shut,2f85_right_follower,5.979,163.272,9.343
+4,press the outer face to shut,2f85_right_pad1,-0.018,155.721,9.343
+4,press the outer face to shut,2f85_right_pad2,17.341,159.781,9.343
+4,press the outer face to shut,2f85_left_driver,16.476,164.248,9.343
+4,press the outer face to shut,2f85_left_coupler,-0.348,149.517,9.343
+4,press the outer face to shut,2f85_left_spring_link,13.208,149.458,9.343
+4,press the outer face to shut,2f85_left_follower,-0.024,146.875,9.343
+4,press the outer face to shut,2f85_left_pad1,-0.014,142.294,9.343
+4,press the outer face to shut,2f85_left_pad2,7.737,145.968,9.343
+4,straight off the closed face,base_link,697.573,633.849,7.237
+4,straight off the closed face,shoulder_link,623.847,543.434,7.237
+4,straight off the closed face,half_arm_1_link,546.739,500.864,7.237
+4,straight off the closed face,half_arm_2_link,446.706,495.913,7.237
+4,straight off the closed face,forearm_link,346.524,378.304,7.237
+4,straight off the closed face,spherical_wrist_1_link,277.695,316.035,7.237
+4,straight off the closed face,spherical_wrist_2_link,195.381,235.319,7.237
+4,straight off the closed face,bracelet_link,144.381,170.213,7.237
+4,straight off the closed face,2f85_base_mount,120.187,179.372,7.237
+4,straight off the closed face,2f85_base,42.346,160.606,7.237
+4,straight off the closed face,2f85_right_driver,69.870,184.898,7.237
+4,straight off the closed face,2f85_right_coupler,36.785,180.386,7.237
+4,straight off the closed face,2f85_right_spring_link,35.896,166.080,7.237
+4,straight off the closed face,2f85_right_follower,6.011,163.255,7.237
+4,straight off the closed face,2f85_right_pad1,-0.006,155.704,7.237
+4,straight off the closed face,2f85_right_pad2,17.378,162.253,7.237
+4,straight off the closed face,2f85_left_driver,62.519,170.177,7.237
+4,straight off the closed face,2f85_left_coupler,27.086,155.922,7.237
+4,straight off the closed face,2f85_left_spring_link,31.166,155.030,7.237
+4,straight off the closed face,2f85_left_follower,4.451,150.073,7.237
+4,straight off the closed face,2f85_left_pad1,-0.006,145.222,7.237
+4,straight off the closed face,2f85_left_pad2,15.341,149.512,7.237
+4,back to the starting joints,base_link,718.692,654.442,0.000
+4,back to the starting joints,shoulder_link,644.308,563.962,0.000
+4,back to the starting joints,half_arm_1_link,586.680,552.840,0.000
+4,back to the starting joints,half_arm_2_link,506.011,553.729,0.000
+4,back to the starting joints,forearm_link,429.476,455.200,0.000
+4,back to the starting joints,spherical_wrist_1_link,356.501,371.881,0.000
+4,back to the starting joints,spherical_wrist_2_link,283.344,286.836,0.000
+4,back to the starting joints,bracelet_link,234.869,225.623,0.000
+4,back to the starting joints,2f85_base_mount,211.746,217.995,0.000
+4,back to the starting joints,2f85_base,137.136,163.694,0.000
+4,back to the starting joints,2f85_right_driver,161.462,205.827,0.000
+4,back to the starting joints,2f85_right_coupler,124.632,198.268,0.000
+4,back to the starting joints,2f85_right_spring_link,118.218,182.523,0.000
+4,back to the starting joints,2f85_right_follower,87.728,174.511,0.000
+4,back to the starting joints,2f85_right_pad1,80.403,165.286,0.000
+4,back to the starting joints,2f85_right_pad2,98.628,172.535,0.000
+4,back to the starting joints,2f85_left_driver,155.089,161.064,0.000
+4,back to the starting joints,2f85_left_coupler,117.383,128.623,0.000
+4,back to the starting joints,2f85_left_spring_link,113.949,132.279,0.000
+4,back to the starting joints,2f85_left_follower,84.407,117.115,0.000
+4,back to the starting joints,2f85_left_pad1,77.371,112.905,0.000
+4,back to the starting joints,2f85_left_pad2,95.117,121.934,0.000

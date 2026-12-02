@@ -26,8 +26,8 @@ def wait(node, future, timeout):
     return future.result()
 
 
-def submit(node, client, params):
-    payload = ExecuteAction.Goal(engine_id="fridge", action_id="close", params_json=json.dumps(params))
+def submit(node, client, params, *, action="close"):
+    payload = ExecuteAction.Goal(engine_id="fridge", action_id=action, params_json=json.dumps(params))
     handle = wait(node, client.send_goal_async(payload), 10.)
     if not handle.accepted:
         raise RuntimeError("goal refused")
@@ -72,12 +72,13 @@ def run(directory, phase, delay):
         }
         if first.status == GoalStatus.STATUS_CANCELED:
             time.sleep(.7)
-            for action, goal in (
-                ("plain_close", {**params, "parked_face_push": False}),
-                ("recovery", {**params, "close_recover": True}),
+            for label, action, goal in (
+                ("plain_close", "close", {**params, "parked_face_push": False}),
+                ("plain_open", "open", dict(execute=True, drive_base=False, base_moves=False, profile="hook")),
+                ("recovery", "close", {**params, "close_recover": True}),
             ):
-                _, response = submit(node, client, goal)
-                info[action] = record(wait(node, response, 120.))
+                _, response = submit(node, client, goal, action=action)
+                info[label] = record(wait(node, response, 120.))
         (directory / "cancel-result.json").write_text(json.dumps(info, indent=2) + "\n")
         return first.status == GoalStatus.STATUS_CANCELED
     finally:

@@ -59,14 +59,14 @@ def main(root):
         plant.write(target / "kitchen.xml", encoding="unicode")
 
 
-    for name in ("rebound", "occluder", "seal-0.5", "seal-1.5", "capture-2", "friction-1.5"):
+    for name in ("rebound", "occluder", "occluder-home", "seal-0.5", "seal-1.5", "capture-2", "friction-1.5"):
         target = stage(root, f"close2-{name}", nominal, nominal)
         plant = ET.parse(target / "kitchen.xml")
         custom = plant.find("custom")
         if custom is None:
             custom = ET.SubElement(plant.getroot(), "custom")
         ET.SubElement(custom, "text", name="close2_fault", data=name)
-        if name == "occluder":
+        if name in ("occluder", "occluder-home"):
             # The visual scene starts clear. This free body has no physical
             # contacts and is moved in front of the door after withdrawal.
             world = plant.find("worldbody")

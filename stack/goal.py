@@ -21,7 +21,7 @@ def run(args):
     if not isinstance(params, str):
         params = json.dumps(params)
     parsed = json.loads(params)
-    if parsed.get("drive_base") or parsed.get("base_moves", True):
+    if parsed.get("drive_base") or (goal["action_id"] == "open" and parsed.get("base_moves", True)):
         raise ValueError('The simulated base is parked. Set "drive_base" and "base_moves" to false.')
     payload = ExecuteAction.Goal(engine_id=goal["engine_id"], action_id=goal["action_id"], params_json=params)
     if "token" in goal:

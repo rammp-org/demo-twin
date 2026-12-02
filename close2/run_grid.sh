@@ -14,8 +14,8 @@ done <"$w/matrix.txt"' | while IFS= read -r key; do
     [[ $key =~ ^d[0-9]{2}-x[-+][0-9]+-y[-+][0-9]+-yaw[-+][0-9]+-a[0-9]{2,3}$ ]] || exit 2
     printf '%s %s\n' "$(date -Iseconds)" "$key"
     status=0
-    remote='w=$HOME/ws13-sim-data-close; t=$HOME/ws13-sim-close/ws13-sim/close1;'
-    "$peer" "$config" "$remote bash \"\$t/run-case.sh\" 'close2-grid-$key' \"\$t/close.json\" \"\$w/builds/close2\"" || status=$?
+    remote='w=$HOME/ws13-sim-data-close; t=$HOME/ws13-sim-close/ws13-sim;'
+    "$peer" "$config" "$remote bash \"\$t/close1/run-case.sh\" 'close2-grid-$key' \"\$t/close2/close.json\" \"\$w/builds/close2\"" || status=$?
     if ! ssh -o BatchMode=yes muk "test -s \$HOME/ws13-sim-data-close/cases/close2-grid-$key/metrics.json"; then
         printf 'Case %s failed to produce plant metrics (exit %s)\n' "$key" "$status" >&2
         exit 1

@@ -69,7 +69,7 @@ class Device(CyclicDevice):
                   f"pad/handle μ={episode['pad_mu']:.2f}", flush=True)
 
     def inject_close2_fault(self):
-        if self.close2_fault_applied or self.frame % 10 or self.close2_fault not in ("rebound", "occluder"):
+        if self.close2_fault_applied or self.frame % 10 or self.close2_fault not in ("rebound", "occluder", "occluder-home"):
             return
         state = self.controls / "data" / "door-close-interrupted.json"
         try:
@@ -78,10 +78,17 @@ class Device(CyclicDevice):
             return
         if phase != 4:
             return
+        if self.close2_fault == "occluder-home":
+            try:
+                log = (self.controls / "fridge.log").read_text()
+            except OSError:
+                return
+            if "back to the starting joints: done" not in log:
+                return
         if self.close2_fault == "rebound":
             self.data.qpos[self.hinge_qpos] = math.radians(5.)
             self.data.qvel[self.hinge_dof] = 0.
-        elif self.close2_fault == "occluder":
+        elif self.close2_fault in ("occluder", "occluder-home"):
             free = self.model.joint("close2_occluder_free")
             qadr, vadr = free.qposadr[0], free.dofadr[0]
             slab = self.model.geom("door_slab")

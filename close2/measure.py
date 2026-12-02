@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import struct
 
 import mujoco as mj
 import numpy as np
@@ -19,21 +20,24 @@ PHASES = (
     "return home after stopped close",
 )
 TIMESTAMP = re.compile(r"\[INFO\] \[(\d+\.\d+)\] \[fridge\]: (.+): 1 leg\(s\), (\d+\.\d+) s, one trajectory")
+TERMINAL = re.compile(r"\[INFO\] \[(\d+\.\d+)\] \[fridge\]: (.+): (?:done, tool|STOPPED)")
 
 
 def phase_windows(run, trace):
     # The render wire uses host wall time and simulation time in the same
     # packet. The trace's wall-time column follows the host monotonic clock.
-    import struct
     render = (run / "render-scene.bin").read_bytes()
     _, wall_ns, sim_t = struct.unpack_from("<QQd", render)
     idx = int(np.argmin(abs(trace[:, 0] - sim_t)))
     epoch = wall_ns / 1e9 - float(trace[idx, 1])
+    log = (run / "fridge.log").read_text()
+    completed = [(label, float(stamp) - epoch) for stamp, label in TERMINAL.findall(log)]
     windows = []
-    for stamp, label, duration in TIMESTAMP.findall((run / "fridge.log").read_text()):
+    for stamp, label, duration in TIMESTAMP.findall(log):
         if label in PHASES:
-            t = float(stamp) - epoch
-            windows.append((label, t, t + float(duration)))
+            start = float(stamp) - epoch
+            end = next((t for phase, t in completed if phase == label and t > start), start + float(duration))
+            windows.append((label, start, end))
     return windows
 
 
