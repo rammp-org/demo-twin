@@ -53,11 +53,21 @@ def printed_handle(station, path, hull_directory):
     face = taped["hinge_pin_behind_front_face_m"]
     plate = taped["handle_plate_thickness_m"]
     front = taped["door_face_to_bar_front_m"]
+    # At mid-height the bar and mounting plate are disjoint. Keep the printed
+    # bar's front at the registered surface and use the taped front-to-back
+    # thickness before rescaling the air gap and the mounting plate.
+    section = trimesh.intersections.mesh_plane(
+        original, plane_origin=[(lo[2] + hi[2]) * 500, 0, 0], plane_normal=[1, 0, 0]
+    )
+    depths = np.sort(section[:, :, 2].ravel() / 1000.0)
+    bar_back = depths[np.argmax(np.diff(depths))]
+    bar_thickness = taped["bar_thickness_m"]
+    source_depth = [lo[0], bar_back, hi[0] - .00635, hi[0]]
+    station_depth = [face + front, face + front - bar_thickness, face + plate, face]
 
     def in_station(source):
         vertices = source[:, [2, 1, 0]].copy() / 1000.0
-        vertices[:, 0] = np.interp(vertices[:, 0], [lo[0], hi[0] - .00635, hi[0]],
-                                   [face + front, face + plate, face])
+        vertices[:, 0] = np.interp(vertices[:, 0], source_depth, station_depth)
         vertices[:, 1] += taped["hinge_pin_to_bar_centre_m"] - (lo[1] + hi[1]) / 2
         vertices[:, 2] += taped["floor_to_bar_middle_m"] - (lo[2] + hi[2]) / 2
         return vertices
