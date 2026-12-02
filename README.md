@@ -8,6 +8,8 @@ The recordings, exports and staged runtime live in `~/ws13-sim-data`. Set `WS13_
 
 [December 1 collision reproduction, camera checks, and RAMMS comparisons](REPORT_SIM4.md)
 
+[Hook grip calibration, seven chair comparisons, and the open–close replay](REPORT_GRIP1.md)
+
 The default kitchen starts with the Gen1.5 chair parked at the November 30 fridge look pose. The December 1 cases use their recorded start joints and a 623 mm arm-mount height from the December 1 look. The scene frame origin is the floor below the fridge pin. Positive X points out of the closed door, positive Y points from the hinge to the handle, and positive Z points up. MuJoCo owns robot and door state. RAMMS receives the same objects and poses for rendering.
 
 ## Generate and inspect on a CPU host
@@ -40,6 +42,23 @@ ws13-sim/env/python.sh ws13-sim/env/snapshot.py --build "$BUILD" --state "$WS13_
 ```
 
 The state JSON supplies seven Kinova angles in ROS joint order and named door angles in degrees. The default hinge state is closed, matching these recordings. Use `--offset-s` and `--fridge-door-deg` to select a sample and set a known nonzero angle. The gripper starts open for these look states. The JSON preserves the recorded finger reading when the source is `arm.npz`. The stack launcher accepts this JSON in `WS13_START_STATE`.
+
+## Replay a recorded Hook Open
+
+New kitchen builds put the Robotiq chassis 14 mm beyond the arm flange and carry the printed fridge bar's taped depth into the CAD registration. The GRIP1 contact trial also uses rounded pad collision geometry, tighter rigid-link constraints, and an effective pad coefficient of 0.30. It completed the three tested 20 mm opens and the run-127 open–close sequence. The parked close left a gap at the run-126 look. It also held the bar on two 12 mm pulls that slipped on the chair. Use it to exercise the recorded open–close sequence. Grip-dependent changes still need matching hardware evidence. [Run results and limits](REPORT_GRIP1.md)
+
+Generate fixtures into a private work directory using the read-only chair archive. The selected lag, grasp depth and regrip settings are in the per-run overlay.
+
+```sh
+ws13-sim/env/python.sh ws13-sim/grip1/prepare_cases.py "$CHAIR_RUNS" "$WS13_WORK/grip1-cases"
+CASE="$WS13_WORK/grip1-cases/127"
+BUILD="$WS13_WORK/grip1-model"
+ws13-sim/env/python.sh ws13-sim/env/generate.py --arm-assets "$RAMMS_SOURCE/mujoco" \
+  --look "$CASE/look.json" --out "$BUILD"
+ws13-sim/env/python.sh ws13-sim/grip1/contact_trial.py "$BUILD" "$BUILD-contact" --pad-cad
+```
+
+The test uses the existing planner-RPC stack with the generated contact model, `start.json` for the initial joints, `dynamics.json` for the archived speed and `hook.yaml` for the node settings. In a private copy of the stack, stage [recorded_node.py](grip1/recorded_node.py) next to `viz_node.py` and run it as the VIZ node entry point. Set `WS13_RECORDED_OBSERVATION=1` so the launcher gives it the model's archived look. This supplies the archived perception result to the unchanged Open planner. The round trip sends the existing parked-close goal to the same graph after the generated Open goal succeeds. Close uses the live simulated scene depth. [Parked-close goal](close1/close.json) and [stack setup](stack/README.md)
 
 ## Run the staged CPU stack on muk
 
