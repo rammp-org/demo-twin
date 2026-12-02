@@ -27,7 +27,7 @@ cleanup() {
     fi
     docker ps --format '{{.Names}} {{.Mounts}}' | awk '/ws13-planner/ && /\/mw1\/runtime/'
     pgrep -af '[s]sh.*ws13-sim-data-mw/peer.sock' || true
-    ssh -T muk 'docker ps --format "{{.Names}} {{.Mounts}}" | awk "/ws13-sim-data-mw/"; pgrep -af "[p]ython.*ws13-sim-data-mw/(cases|run\\.)" || true'
+    ssh -nT muk 'docker ps --format "{{.Names}} {{.Mounts}}" | awk "/ws13-sim-data-mw/"; pgrep -af "[p]ython.*ws13-sim-data-mw/(cases|run\\.)" || true'
 }
 trap cleanup EXIT
 trap 'exit 143' TERM INT HUP
@@ -37,7 +37,7 @@ for attempt in {1..60}; do
     kill -0 "$peer" || { cat "$scratch/planner.log"; exit 1; }
     if [[ -r $scratch/planner.log ]] && grep -q 'Planner ready at' "$scratch/planner.log"; then
         container=$(sed -n 's/.*(\(ws13-planner-[^)]*\)).*/\1/p' "$scratch/planner.log")
-        if ssh -T muk 'test -S ~/ws13-sim-data-mw/peer.sock'; then break; fi
+        if ssh -nT muk 'test -S ~/ws13-sim-data-mw/peer.sock'; then break; fi
     fi
     sleep 1
 done
@@ -56,4 +56,4 @@ if [[ ${container:-} ]]; then
     ) > "$scratch/gpu-mib.log" &
     watcher=$!
 fi
-ssh -T muk "$remote $label $3 $4 $5 $6 $7 $8 $9" | tee "$scratch/action.log"
+ssh -nT muk "$remote $label $3 $4 $5 $6 $7 $8 $9" | tee "$scratch/action.log"

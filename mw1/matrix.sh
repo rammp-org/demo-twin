@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # A fresh planner and plant for every row. Refused goals remain in the results.
 set -euo pipefail
-[[ $# == 1 ]] || { echo "usage: $0 GPU_HOST_CONFIG" >&2; exit 2; }
+[[ $# == 1 || $# == 2 ]] || { echo "usage: $0 GPU_HOST_CONFIG [PARK]" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 while read -r park x y; do
+    [[ $# == 1 || $2 == "$park" ]] || continue
     for depth in 0 .008; do
         for height in 0 .035; do
             label="hook-${park}-d${depth//./}-h${height//./}"

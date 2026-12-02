@@ -41,7 +41,7 @@ def collider_groups(model):
     return groups
 
 
-def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step):
+def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step, include_path=False):
     model = mj.MjModel.from_xml_path(str(path))
     data = mj.MjData(model)
     mj.mj_resetDataKeyframe(model, data, model.key("look").id)
@@ -120,6 +120,8 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step)
         for seed in seeds:
             result = dict(angle=None, clear_angle=None, clear=None, margin=None, limit=None, q0=None)
             q = seed
+            if include_path:
+                result["poses"] = []
             for angle in [*range(0, target, 2), target]:
                 door_rot = Rotation.from_euler("z", -angle, degrees=True)
                 behind = lag * max(0., angle - 8) / (target - 8)
@@ -130,6 +132,8 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step)
                 if q is None:
                     result["limit"] = reason
                     break
+                if include_path:
+                    result["poses"].append([angle, *q.tolist()])
                 this_clear = clearances()
                 if result["clear"] is None:
                     result["q0"] = q.tolist()
@@ -170,6 +174,7 @@ if __name__ == "__main__":
     parser.add_argument("--ymin", type=float, default=-.2)
     parser.add_argument("--ymax", type=float, default=.2)
     parser.add_argument("--step", type=float, default=.05)
+    parser.add_argument("--include-path", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.model, args.depth, args.height, args.lag, args.target, args.guard,
-                         args.xmin, args.xmax, args.ymin, args.ymax, args.step), indent=2))
+                         args.xmin, args.xmax, args.ymin, args.ymax, args.step, args.include_path), indent=2))

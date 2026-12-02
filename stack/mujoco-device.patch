@@ -5,23 +5,22 @@
  import struct
  import time
 -import xml.etree.ElementTree as ET
-
+ 
  import mujoco as mj
  import numpy as np
 -from scipy.spatial.transform import Rotation
--
+ 
 -from cameras import BODY_R_OPTICAL, HEIGHT, INTRINSICS, MOUNTS, WIDTH
-+
  from gripper import Gripper
 -from world import CONTINUOUS, quat, scene_xml, vector
 +from state import apply
 +
 +CONTINUOUS = [0, 2, 4, 6]
-
+ 
  COMMAND = struct.Struct("<37d")
  FEEDBACK = struct.Struct("<34d")
 @@ -35,25 +34,8 @@
-
+ 
  class Device:
      def __init__(self, arm, episode, controls):
 -        root = ET.fromstring(scene_xml(arm, episode))
@@ -48,7 +47,8 @@
          self.data = mj.MjData(self.model)
          self.qpos = np.array([self.model.joint(f"joint_{i}").qposadr[0] for i in range(1, 8)])
          self.dofs = np.array([self.model.joint(f"joint_{i}").dofadr[0] for i in range(1, 8)])
-@@ -64,15 +46,14 @@
+@@ -62,7 +44,8 @@
+         if rotor_inertia.shape != (7,) or not np.all(np.isfinite(rotor_inertia) & (rotor_inertia >= 0)):
              raise ValueError("expected seven nonnegative drivetrain inertias in kg m²")
          self.model.dof_armature[self.dofs] += rotor_inertia
 -        hinge = self.model.joint("fridge_hinge")
@@ -57,7 +57,7 @@
          self.hinge_qpos, self.hinge_dof = hinge.qposadr[0], hinge.dofadr[0]
          self.seal = episode.get("seal_n", 0) * abs(episode["geometry"]["hinge_along_door_m"])
          self.spring = episode.get("closing_spring", 0)
-         self.gripper = Gripper(
+@@ -70,9 +53,7 @@
              self.model, self.data,
              friction=episode.get("pad_mu", .65) * episode.get("surface_scale", 1),
          )
@@ -90,8 +90,8 @@
 +            struct.pack_into("<Q", self.snapshot, 0, 2 * (self.frame + 1))
          if self.started is None:
              self.started = time.monotonic()
-
-@@ -204,9 +184,9 @@
+ 
+@@ -204,9 +185,9 @@
          mj.mj_kinematics(self.model, self.data)
          # Measure actual terminal clearance from collision geometry, independently
          # of the capability's reported trajectory and door angle.
@@ -103,7 +103,7 @@
          )
          return dict(
              hand_to_door_m=clearance,
-@@ -234,7 +214,9 @@
+@@ -234,7 +215,9 @@
          with (args.socket.parent / "state.bin").open("w+b") as state:
              state.truncate(size)
              device.snapshot = mmap.mmap(state.fileno(), size)
