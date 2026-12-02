@@ -1,0 +1,1970 @@
+{
+  "mw3-power-stock-nominal-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.31399999999999995
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.DpuBOsM3",
+    "result": {
+      "action_wall_s": 52.727,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 7.998874458950013,
+      "goal_to_preflight_end_s": 7.998382692923769,
+      "first_joint_motion_s": 8.280231475830078,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.0 s planning, 20 world pushes (1.8 s), 8.0 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.822 firm -> 0.796 light in 1.0 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.796 at grasp, 0.796 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 72.12755584716797,
+      "peak_door_deg": 72.12755584716797,
+      "cyclic_wall_s": 53.98991394042969,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8248386979103088,
+        "final": 0.0033523577731102705
+      },
+      "closed_gripper_range": [
+        0.20048728585243225,
+        0.8248386979103088
+      ],
+      "closure_by_angle": {
+        "1": 0.8215363621711731,
+        "5": 0.8215445280075073,
+        "8": 0.7964897155761719,
+        "20": 0.7964707612991333,
+        "40": 0.7965489029884338,
+        "60": 0.5826228260993958
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 10382,
+          "first_s": 17.552968978881836,
+          "door_deg": 0.0,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.20459042599614274
+        },
+        "internal_shell": {
+          "count": 680,
+          "first_s": 26.21233558654785,
+          "door_deg": 39.134010314941406,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583464998809573
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99953494803395,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 126.99,
+        "countercase": 61.25,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.83,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.47561709004196,
+      "stages": {
+        "approach": {
+          "samples": 385,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 27.26,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.26
+          },
+          "joint_margin_deg": 15.216883349597142,
+          "end_door_deg": 0.0,
+          "duration_s": 7.7
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 13.83,
+            "shell": 40.83,
+            "chair": 55.8,
+            "arm_face": 13.83
+          },
+          "joint_margin_deg": 39.47027204215206,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 73.03,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.9,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 36.73980949965897,
+          "end_door_deg": 8.000373764100278,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 36.73980949965897,
+          "end_door_deg": 8.000373764100278,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 442,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 34.44330677698483,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 8.84
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 34.44330677698483,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 256,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 28.840672375566154,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 5.12
+        },
+        "home": {
+          "samples": 790,
+          "clearance_mm": {
+            "counter": 229.38,
+            "countercase": 277.97,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.47561709004196,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 15.8
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": 59.9,
+    "hinge_near_release_deg": 59.852821350097656,
+    "powered": {
+      "samples": 10781,
+      "clearance_mm": {
+        "counter": 126.76,
+        "countercase": 60.99,
+        "fridgecase": 300.0,
+        "face": 10.41,
+        "shell": 40.96,
+        "chair": 38.76,
+        "arm_face": 10.41
+      },
+      "peak_door_deg": 72.12755584716797,
+      "final_door_deg": 72.12755584716797,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475566535048175,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475566535048175,
+      "J4": 16.695294760356553,
+      "J6": 15.216621369581592
+    }
+  },
+  "mw3-power-stock-nominal-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.31399999999999995
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.EvGLCPUY",
+    "result": {
+      "action_wall_s": 56.687,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 8.488351734820753,
+      "goal_to_preflight_end_s": 8.487826057942584,
+      "first_joint_motion_s": 8.764387130737305,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.3 s planning, 20 world pushes (2.1 s), 8.5 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.822 firm -> 0.796 light in 1.0 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.796 at grasp, 0.796 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 74.10823822021484,
+      "peak_door_deg": 74.10823822021484,
+      "cyclic_wall_s": 58.02241897583008,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8249292969703674,
+        "final": 0.003352357540279627
+      },
+      "closed_gripper_range": [
+        0.2004871368408203,
+        0.8249292969703674
+      ],
+      "closure_by_angle": {
+        "1": 0.8215351104736328,
+        "5": 0.8215433955192566,
+        "8": 0.7964891195297241,
+        "20": 0.7964744567871094,
+        "40": 0.796531081199646,
+        "60": 0.5887288451194763
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 11128,
+          "first_s": 17.96621322631836,
+          "door_deg": -0.002272743498906493,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.2072717568121112
+        },
+        "internal_shell": {
+          "count": 834,
+          "first_s": 26.992708206176758,
+          "door_deg": 39.113285064697266,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583504526190941
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.992875290156384,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.0,
+        "countercase": 61.22,
+        "fridgecase": 300.0,
+        "face": 10.12,
+        "shell": 40.82,
+        "chair": 38.76,
+        "arm_face": 10.12
+      },
+      "joint_margin_deg": 13.475369393627213,
+      "stages": {
+        "approach": {
+          "samples": 376,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 27.26,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.26
+          },
+          "joint_margin_deg": 15.215145753464533,
+          "end_door_deg": 0.0,
+          "duration_s": 7.52
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 13.82,
+            "shell": 40.82,
+            "chair": 55.8,
+            "arm_face": 13.82
+          },
+          "joint_margin_deg": 43.40398861793727,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 118,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 73.0,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.9,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 41.990881989678094,
+          "end_door_deg": 8.00042842055603,
+          "duration_s": 2.36
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 42.0367108729574,
+          "end_door_deg": 8.00042842055603,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 484,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 22.013214387050315,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 9.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.12,
+            "shell": 284.54,
+            "chair": 55.8,
+            "arm_face": 10.12
+          },
+          "joint_margin_deg": 22.013214387050315,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 300,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.96,
+            "shell": 284.54,
+            "chair": 55.8,
+            "arm_face": 18.96
+          },
+          "joint_margin_deg": 14.53725673573273,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 6.0
+        },
+        "home": {
+          "samples": 868,
+          "clearance_mm": {
+            "counter": 229.35,
+            "countercase": 277.95,
+            "fridgecase": 300.0,
+            "face": 69.82,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.82
+          },
+          "joint_margin_deg": 13.475369393627213,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 17.36
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.2,
+    "release_tool_angle_deg": 59.9,
+    "hinge_near_release_deg": 59.850040435791016,
+    "powered": {
+      "samples": 11596,
+      "clearance_mm": {
+        "counter": 126.76,
+        "countercase": 61.04,
+        "fridgecase": 300.0,
+        "face": 10.45,
+        "shell": 40.95,
+        "chair": 38.76,
+        "arm_face": 10.45
+      },
+      "peak_door_deg": 74.10823822021484,
+      "final_door_deg": 74.10823822021484,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475334308616395,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475334308616395,
+      "J4": 16.695281099978214,
+      "J6": 14.485073958527376
+    }
+  },
+  "mw3-power-stock-today-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.QmUOEEM7",
+    "result": {
+      "action_wall_s": 53.748,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 8.05070756492205,
+      "goal_to_preflight_end_s": 8.049942981917411,
+      "first_joint_motion_s": 8.333233833312988,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.0 s planning, 20 world pushes (1.7 s), 8.0 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.822 firm -> 0.796 light in 1.0 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.796 at grasp, 0.796 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 72.768310546875,
+      "peak_door_deg": 72.768310546875,
+      "cyclic_wall_s": 57.97365951538086,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8248391151428223,
+        "final": 0.003352357540279627
+      },
+      "closed_gripper_range": [
+        0.20048730075359344,
+        0.8248391151428223
+      ],
+      "closure_by_angle": {
+        "1": 0.8215364217758179,
+        "5": 0.8215442895889282,
+        "8": 0.7964896559715271,
+        "20": 0.796468198299408,
+        "40": 0.7965562343597412,
+        "60": 0.5723995566368103
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 9804,
+          "first_s": 20.82485008239746,
+          "door_deg": 0.0,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.20412354094136376
+        },
+        "internal_shell": {
+          "count": 546,
+          "first_s": 29.12687873840332,
+          "door_deg": 39.120521545410156,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.055834825879147454
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.999726632168546,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.0,
+        "countercase": 61.24,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.83,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475511565735909,
+      "stages": {
+        "approach": {
+          "samples": 398,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.24,
+            "fridgecase": 300.0,
+            "face": 27.26,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.26
+          },
+          "joint_margin_deg": 15.217139674669633,
+          "end_door_deg": 0.0,
+          "duration_s": 7.96
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 13.83,
+            "shell": 40.83,
+            "chair": 55.8,
+            "arm_face": 13.83
+          },
+          "joint_margin_deg": 37.10224108935514,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 73.02,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.9,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 406,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 33.71619576765982,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 8.12
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 36.13988285333827,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 256,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 30.627997270195813,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 5.12
+        },
+        "home": {
+          "samples": 846,
+          "clearance_mm": {
+            "counter": 229.36,
+            "countercase": 277.95,
+            "fridgecase": 300.0,
+            "face": 69.78,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.78
+          },
+          "joint_margin_deg": 13.475511565735909,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 16.92
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": 59.9,
+    "hinge_near_release_deg": 59.84824752807617,
+    "powered": {
+      "samples": 11582,
+      "clearance_mm": {
+        "counter": 126.77,
+        "countercase": 60.96,
+        "fridgecase": 300.0,
+        "face": 10.33,
+        "shell": 40.96,
+        "chair": 38.76,
+        "arm_face": 10.33
+      },
+      "peak_door_deg": 72.768310546875,
+      "final_door_deg": 72.768310546875,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475457252021455,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475457252021455,
+      "J4": 16.69498057165473,
+      "J6": 15.216621369581592
+    }
+  },
+  "mw3-power-stock-today-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.VmNdeRix",
+    "result": {
+      "action_wall_s": 56.259,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 9.33797210897319,
+      "goal_to_preflight_end_s": 9.337479482172057,
+      "first_joint_motion_s": 9.590971946716309,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 5.1 s planning, 20 world pushes (1.9 s), 9.3 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.822 firm -> 0.796 light in 1.0 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.796 at grasp, 0.796 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 75.30874633789062,
+      "peak_door_deg": 75.30874633789062,
+      "cyclic_wall_s": 57.63822937011719,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.824963390827179,
+        "final": 0.0033523577731102705
+      },
+      "closed_gripper_range": [
+        0.20048722624778748,
+        0.824963390827179
+      ],
+      "closure_by_angle": {
+        "1": 0.8215371966362,
+        "5": 0.8215449452400208,
+        "8": 0.7963785529136658,
+        "20": 0.7964655160903931,
+        "40": 0.7965482473373413,
+        "60": 0.5978443622589111
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 10271,
+          "first_s": 18.911653518676758,
+          "door_deg": 0.0,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.22053171333692556
+        },
+        "internal_shell": {
+          "count": 716,
+          "first_s": 27.329343795776367,
+          "door_deg": 39.13621139526367,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583470760026077
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99534409675237,
+      "first_replay_motion_s": 0.2,
+      "clearance_mm": {
+        "counter": 127.02,
+        "countercase": 61.22,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.82,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475401464597855,
+      "stages": {
+        "approach": {
+          "samples": 380,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 27.25,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.25
+          },
+          "joint_margin_deg": 15.2149324469165,
+          "end_door_deg": 0.0,
+          "duration_s": 7.6
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 13.82,
+            "shell": 40.82,
+            "chair": 55.8,
+            "arm_face": 13.82
+          },
+          "joint_margin_deg": 41.113187458130284,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 118,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 72.99,
+            "fridgecase": 300.0,
+            "face": 13.79,
+            "shell": 40.89,
+            "chair": 55.8,
+            "arm_face": 13.79
+          },
+          "joint_margin_deg": 39.63516300798478,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 2.36
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.32,
+            "fridgecase": 300.0,
+            "face": 13.72,
+            "shell": 85.27,
+            "chair": 55.8,
+            "arm_face": 13.72
+          },
+          "joint_margin_deg": 39.676480071155716,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 434,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.42,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.68,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 8.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.53,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 288,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.96,
+            "shell": 284.53,
+            "chair": 55.8,
+            "arm_face": 18.96
+          },
+          "joint_margin_deg": 17.360929657515303,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 5.76
+        },
+        "home": {
+          "samples": 868,
+          "clearance_mm": {
+            "counter": 229.34,
+            "countercase": 277.94,
+            "fridgecase": 300.0,
+            "face": 69.8,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.8
+          },
+          "joint_margin_deg": 13.475401464597855,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 17.36
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.2,
+    "release_tool_angle_deg": 59.9,
+    "hinge_near_release_deg": 59.841373443603516,
+    "powered": {
+      "samples": 11431,
+      "clearance_mm": {
+        "counter": 126.8,
+        "countercase": 61.01,
+        "fridgecase": 300.0,
+        "face": 10.26,
+        "shell": 40.95,
+        "chair": 38.76,
+        "arm_face": 10.26
+      },
+      "peak_door_deg": 75.30874633789062,
+      "final_door_deg": 75.30874633789062,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475361629373076,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475361629373076,
+      "J4": 16.695636269815054,
+      "J6": 15.21509823739668
+    }
+  },
+  "mw3-power-trial-nominal-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.31399999999999995
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.H66EKKnQ",
+    "result": {
+      "action_wall_s": 53.469,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 8.54595308797434,
+      "goal_to_preflight_end_s": 8.545232918811962,
+      "first_joint_motion_s": 8.821192741394043,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 3.9 s planning, 20 world pushes (2.2 s), 8.5 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.802 firm -> 0.789 light in 1.1 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.789 at grasp, 0.789 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 64.40397644042969,
+      "peak_door_deg": 64.40397644042969,
+      "cyclic_wall_s": 54.771663665771484,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8028393387794495,
+        "final": 0.0033529289066791534
+      },
+      "closed_gripper_range": [
+        0.2004801481962204,
+        0.8028393387794495
+      ],
+      "closure_by_angle": {
+        "1": 0.801984429359436,
+        "5": 0.8019850254058838,
+        "8": 0.7881909608840942,
+        "20": 0.7889823913574219,
+        "40": 0.7893619537353516,
+        "60": 0.789277195930481
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 10294,
+          "first_s": 18.14680290222168,
+          "door_deg": -0.001300919335335493,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.19769435778921082
+        },
+        "internal_shell": {
+          "count": 666,
+          "first_s": 26.841976165771484,
+          "door_deg": 39.118736267089844,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583498112762819
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99953494803395,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 126.99,
+        "countercase": 61.25,
+        "fridgecase": 300.0,
+        "face": 10.84,
+        "shell": 41.28,
+        "chair": 38.76,
+        "arm_face": 10.84
+      },
+      "joint_margin_deg": 13.475543027669412,
+      "stages": {
+        "approach": {
+          "samples": 385,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 27.68,
+            "shell": 54.67,
+            "chair": 55.8,
+            "arm_face": 27.68
+          },
+          "joint_margin_deg": 15.216883349597142,
+          "end_door_deg": 0.0,
+          "duration_s": 7.7
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 14.28,
+            "shell": 41.28,
+            "chair": 55.8,
+            "arm_face": 14.28
+          },
+          "joint_margin_deg": 39.47027204215206,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 126.99,
+            "countercase": 73.03,
+            "fridgecase": 300.0,
+            "face": 14.24,
+            "shell": 41.36,
+            "chair": 55.8,
+            "arm_face": 14.24
+          },
+          "joint_margin_deg": 36.73980949965897,
+          "end_door_deg": 8.000373764100278,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 14.17,
+            "shell": 85.8,
+            "chair": 55.8,
+            "arm_face": 14.17
+          },
+          "joint_margin_deg": 36.73980949965897,
+          "end_door_deg": 8.000373764100278,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 442,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.91,
+            "shell": 86.2,
+            "chair": 55.8,
+            "arm_face": 12.91
+          },
+          "joint_margin_deg": 34.44330677698483,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 8.84
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 243.99,
+            "fridgecase": 300.0,
+            "face": 10.84,
+            "shell": 285.84,
+            "chair": 55.8,
+            "arm_face": 10.84
+          },
+          "joint_margin_deg": 34.44330677698483,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 256,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 243.99,
+            "fridgecase": 300.0,
+            "face": 19.36,
+            "shell": 285.84,
+            "chair": 55.8,
+            "arm_face": 19.36
+          },
+          "joint_margin_deg": 28.840672375566154,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 5.12
+        },
+        "home": {
+          "samples": 790,
+          "clearance_mm": {
+            "counter": 231.82,
+            "countercase": 280.42,
+            "fridgecase": 300.0,
+            "face": 70.6,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 70.6
+          },
+          "joint_margin_deg": 13.475543027669412,
+          "end_door_deg": 59.99953494803395,
+          "duration_s": 15.8
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": 60.0,
+    "hinge_near_release_deg": 60.09228515625,
+    "powered": {
+      "samples": 10894,
+      "clearance_mm": {
+        "counter": 126.71,
+        "countercase": 60.99,
+        "fridgecase": 300.0,
+        "face": 10.34,
+        "shell": 41.4,
+        "chair": 38.76,
+        "arm_face": 10.34
+      },
+      "peak_door_deg": 64.40397644042969,
+      "final_door_deg": 64.40397644042969,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475607516183196,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475607516183196,
+      "J4": 16.695294760356553,
+      "J6": 15.216628199770762
+    }
+  },
+  "mw3-power-trial-nominal-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.31399999999999995
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.MSwHaZlO",
+    "result": {
+      "action_wall_s": 56.313,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 8.016937534091994,
+      "goal_to_preflight_end_s": 8.01636891416274,
+      "first_joint_motion_s": 8.27279281616211,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.2 s planning, 20 world pushes (1.8 s), 8.0 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.802 firm -> 0.789 light in 1.1 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.789 at grasp, 0.789 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 63.57692337036133,
+      "peak_door_deg": 63.57692337036133,
+      "cyclic_wall_s": 57.637882232666016,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8028402328491211,
+        "final": 0.0033529289066791534
+      },
+      "closed_gripper_range": [
+        0.20048002898693085,
+        0.8028402328491211
+      ],
+      "closure_by_angle": {
+        "1": 0.8019846677780151,
+        "5": 0.8019853234291077,
+        "8": 0.7884654998779297,
+        "20": 0.789071798324585,
+        "40": 0.7893663048744202,
+        "60": 0.7893822193145752
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 11020,
+          "first_s": 17.4549617767334,
+          "door_deg": 0.0,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.19681558844948038
+        },
+        "internal_shell": {
+          "count": 824,
+          "first_s": 26.51795768737793,
+          "door_deg": 39.10480880737305,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.055835044004137746
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.992875290156384,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.0,
+        "countercase": 61.22,
+        "fridgecase": 300.0,
+        "face": 10.84,
+        "shell": 41.28,
+        "chair": 38.76,
+        "arm_face": 10.84
+      },
+      "joint_margin_deg": 13.475334383644382,
+      "stages": {
+        "approach": {
+          "samples": 376,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 27.67,
+            "shell": 54.67,
+            "chair": 55.8,
+            "arm_face": 27.67
+          },
+          "joint_margin_deg": 15.215145753464533,
+          "end_door_deg": 0.0,
+          "duration_s": 7.52
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 14.28,
+            "shell": 41.28,
+            "chair": 55.8,
+            "arm_face": 14.28
+          },
+          "joint_margin_deg": 43.40398861793727,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 118,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 73.0,
+            "fridgecase": 300.0,
+            "face": 14.24,
+            "shell": 41.36,
+            "chair": 55.8,
+            "arm_face": 14.24
+          },
+          "joint_margin_deg": 41.990881989678094,
+          "end_door_deg": 8.00042842055603,
+          "duration_s": 2.36
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 14.17,
+            "shell": 85.8,
+            "chair": 55.8,
+            "arm_face": 14.17
+          },
+          "joint_margin_deg": 42.0367108729574,
+          "end_door_deg": 8.00042842055603,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 484,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.91,
+            "shell": 86.21,
+            "chair": 55.8,
+            "arm_face": 12.91
+          },
+          "joint_margin_deg": 22.013214387050315,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 9.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 244.0,
+            "fridgecase": 300.0,
+            "face": 10.84,
+            "shell": 285.86,
+            "chair": 55.8,
+            "arm_face": 10.84
+          },
+          "joint_margin_deg": 22.013214387050315,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 300,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 244.0,
+            "fridgecase": 300.0,
+            "face": 19.38,
+            "shell": 285.86,
+            "chair": 55.8,
+            "arm_face": 19.38
+          },
+          "joint_margin_deg": 14.53725673573273,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 6.0
+        },
+        "home": {
+          "samples": 868,
+          "clearance_mm": {
+            "counter": 231.79,
+            "countercase": 280.4,
+            "fridgecase": 300.0,
+            "face": 70.61,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 70.61
+          },
+          "joint_margin_deg": 13.475334383644382,
+          "end_door_deg": 59.992875290156384,
+          "duration_s": 17.36
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.2,
+    "release_tool_angle_deg": 60.1,
+    "hinge_near_release_deg": 60.155426025390625,
+    "powered": {
+      "samples": 11479,
+      "clearance_mm": {
+        "counter": 126.71,
+        "countercase": 61.04,
+        "fridgecase": 300.0,
+        "face": 10.14,
+        "shell": 41.4,
+        "chair": 38.76,
+        "arm_face": 10.14
+      },
+      "peak_door_deg": 63.57692337036133,
+      "final_door_deg": 63.57692337036133,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475184044454656,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475184044454656,
+      "J4": 16.695281099978214,
+      "J6": 14.485401807607536
+    }
+  },
+  "mw3-power-trial-today-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.bLR6u3Nt",
+    "result": {
+      "action_wall_s": 53.418,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 7.71184095996432,
+      "goal_to_preflight_end_s": 7.709849538980052,
+      "first_joint_motion_s": 8.01077651977539,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.0 s planning, 20 world pushes (1.7 s), 7.7 s in all",
+        "  the door has let go (-0.1 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.802 firm -> 0.789 light in 1.1 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.789 at grasp, 0.789 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 64.74222564697266,
+      "peak_door_deg": 64.74222564697266,
+      "cyclic_wall_s": 54.716773986816406,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8028396368026733,
+        "final": 0.0033529289066791534
+      },
+      "closed_gripper_range": [
+        0.2004801481962204,
+        0.8028396368026733
+      ],
+      "closure_by_angle": {
+        "1": 0.8019848465919495,
+        "5": 0.8019844889640808,
+        "8": 0.7881965637207031,
+        "20": 0.7889438271522522,
+        "40": 0.7893704175949097,
+        "60": 0.7892748713493347
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 9724,
+          "first_s": 17.560564041137695,
+          "door_deg": -0.0005564475432038307,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.19645731345104941
+        },
+        "internal_shell": {
+          "count": 536,
+          "first_s": 25.9045467376709,
+          "door_deg": 39.11956024169922,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583491890134851
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.999726632168546,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.0,
+        "countercase": 61.24,
+        "fridgecase": 300.0,
+        "face": 10.84,
+        "shell": 41.28,
+        "chair": 38.76,
+        "arm_face": 10.84
+      },
+      "joint_margin_deg": 13.475484135273271,
+      "stages": {
+        "approach": {
+          "samples": 398,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.24,
+            "fridgecase": 300.0,
+            "face": 27.67,
+            "shell": 54.67,
+            "chair": 55.8,
+            "arm_face": 27.67
+          },
+          "joint_margin_deg": 15.217139674669633,
+          "end_door_deg": 0.0,
+          "duration_s": 7.96
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 14.28,
+            "shell": 41.28,
+            "chair": 55.8,
+            "arm_face": 14.28
+          },
+          "joint_margin_deg": 37.10224108935514,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 73.02,
+            "fridgecase": 300.0,
+            "face": 14.24,
+            "shell": 41.36,
+            "chair": 55.8,
+            "arm_face": 14.24
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 14.17,
+            "shell": 85.8,
+            "chair": 55.8,
+            "arm_face": 14.17
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 406,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.91,
+            "shell": 86.2,
+            "chair": 55.8,
+            "arm_face": 12.91
+          },
+          "joint_margin_deg": 33.71619576765982,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 8.12
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 243.99,
+            "fridgecase": 300.0,
+            "face": 10.84,
+            "shell": 285.84,
+            "chair": 55.8,
+            "arm_face": 10.84
+          },
+          "joint_margin_deg": 36.13988285333827,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 256,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 243.99,
+            "fridgecase": 300.0,
+            "face": 19.36,
+            "shell": 285.84,
+            "chair": 55.8,
+            "arm_face": 19.36
+          },
+          "joint_margin_deg": 30.627997270195813,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 5.12
+        },
+        "home": {
+          "samples": 857,
+          "clearance_mm": {
+            "counter": 231.8,
+            "countercase": 280.41,
+            "fridgecase": 300.0,
+            "face": 70.56,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 70.56
+          },
+          "joint_margin_deg": 13.475484135273271,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 17.14
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": 60.0,
+    "hinge_near_release_deg": 60.072418212890625,
+    "powered": {
+      "samples": 10920,
+      "clearance_mm": {
+        "counter": 126.72,
+        "countercase": 60.96,
+        "fridgecase": 300.0,
+        "face": 10.34,
+        "shell": 41.41,
+        "chair": 38.76,
+        "arm_face": 10.34
+      },
+      "peak_door_deg": 64.74222564697266,
+      "final_door_deg": 64.74222564697266,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475470912399796,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475470912399796,
+      "J4": 16.694966911276392,
+      "J6": 15.216628199770762
+    }
+  },
+  "mw3-power-trial-today-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.OBL9ZDLb",
+    "result": {
+      "action_wall_s": 55.264,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "first_motion_command_s": 8.304146739188582,
+      "goal_to_preflight_end_s": 8.303559930995107,
+      "first_joint_motion_s": 8.552790641784668,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.4 s planning, 20 world pushes (1.8 s), 8.3 s in all",
+        "  the door has let go (-0.0 N of opening force at the hold): jaws to the light squeeze (0.02)",
+        "  jaws 0.802 firm -> 0.789 light in 1.1 s; the hand's door angle 8.0 -> 8.0 deg",
+        "  hook finger closure: 0.789 at grasp, 0.789 after pull",
+        "BACK OFF AFTER HOOK PULL DONE",
+        "OPEN OK"
+      ],
+      "requests": {
+        "joints": 3,
+        "pose": 1,
+        "blend": 43
+      },
+      "final_door_deg": 66.66943359375,
+      "peak_door_deg": 66.66943359375,
+      "cyclic_wall_s": 59.052730560302734,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.8028406500816345,
+        "final": 0.0033529289066791534
+      },
+      "closed_gripper_range": [
+        0.20048001408576965,
+        0.8028406500816345
+      ],
+      "closure_by_angle": {
+        "1": 0.8019852042198181,
+        "5": 0.8019853234291077,
+        "8": 0.8019865155220032,
+        "20": 0.7890216708183289,
+        "40": 0.789376974105835,
+        "60": 0.7890081405639648
+      },
+      "contacts_every_5_cycles": {
+        "handle": {
+          "count": 10244,
+          "first_s": 20.291889190673828,
+          "door_deg": -0.0030434681102633476,
+          "geoms": [
+            "2f85_right_pad1",
+            "microwave_handle_chrome"
+          ],
+          "deepest_mm": -0.19658257247539465
+        },
+        "internal_shell": {
+          "count": 716,
+          "first_s": 28.745773315429688,
+          "door_deg": 39.131168365478516,
+          "geoms": [
+            "microwave_door_frame",
+            "microwave_shell"
+          ],
+          "deepest_mm": -0.05583485963955859
+        }
+      }
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99534409675237,
+      "first_replay_motion_s": 0.2,
+      "clearance_mm": {
+        "counter": 127.02,
+        "countercase": 61.22,
+        "fridgecase": 300.0,
+        "face": 10.84,
+        "shell": 41.28,
+        "chair": 38.76,
+        "arm_face": 10.84
+      },
+      "joint_margin_deg": 13.475401464597855,
+      "stages": {
+        "approach": {
+          "samples": 380,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 27.67,
+            "shell": 54.67,
+            "chair": 55.8,
+            "arm_face": 27.67
+          },
+          "joint_margin_deg": 15.2149324469165,
+          "end_door_deg": 0.0,
+          "duration_s": 7.6
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 14.28,
+            "shell": 41.28,
+            "chair": 55.8,
+            "arm_face": 14.28
+          },
+          "joint_margin_deg": 41.113187458130284,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 118,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 72.99,
+            "fridgecase": 300.0,
+            "face": 14.25,
+            "shell": 41.35,
+            "chair": 55.8,
+            "arm_face": 14.25
+          },
+          "joint_margin_deg": 39.63516300798478,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 2.36
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.32,
+            "fridgecase": 300.0,
+            "face": 14.18,
+            "shell": 85.92,
+            "chair": 55.8,
+            "arm_face": 14.18
+          },
+          "joint_margin_deg": 39.676480071155716,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 434,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.42,
+            "fridgecase": 300.0,
+            "face": 12.91,
+            "shell": 86.32,
+            "chair": 55.8,
+            "arm_face": 12.91
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 8.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 244.0,
+            "fridgecase": 300.0,
+            "face": 10.84,
+            "shell": 285.85,
+            "chair": 55.8,
+            "arm_face": 10.84
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 288,
+          "clearance_mm": {
+            "counter": 193.78,
+            "countercase": 244.0,
+            "fridgecase": 300.0,
+            "face": 19.37,
+            "shell": 285.85,
+            "chair": 55.8,
+            "arm_face": 19.37
+          },
+          "joint_margin_deg": 17.360929657515303,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 5.76
+        },
+        "home": {
+          "samples": 868,
+          "clearance_mm": {
+            "counter": 231.78,
+            "countercase": 280.39,
+            "fridgecase": 300.0,
+            "face": 70.59,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 70.59
+          },
+          "joint_margin_deg": 13.475401464597855,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 17.36
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.2,
+    "release_tool_angle_deg": 60.0,
+    "hinge_near_release_deg": 60.068084716796875,
+    "powered": {
+      "samples": 11745,
+      "clearance_mm": {
+        "counter": 126.75,
+        "countercase": 61.01,
+        "fridgecase": 300.0,
+        "face": 10.28,
+        "shell": 41.4,
+        "chair": 38.76,
+        "arm_face": 10.28
+      },
+      "peak_door_deg": 66.66943359375,
+      "final_door_deg": 66.66943359375,
+      "home_max_error_deg": 2.2629173953631694e-05,
+      "joint_margin_deg": 13.475429931264776,
+      "penetration": false
+    },
+    "powered_joint_margins_deg": {
+      "J2": 13.475429931264776,
+      "J4": 16.695199137708173,
+      "J6": 15.214804539262367
+    }
+  }
+}
