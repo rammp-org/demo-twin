@@ -17,12 +17,15 @@ ALLOWED_CONTACTS = {
 }
 
 
-def measurements(case_dir):
+def measurements(case_dir, commit=None):
     metrics = case_dir / "metrics.json"
-    if not metrics.is_file():
+    pointer = case_dir / "run.path"
+    if not metrics.is_file() or not pointer.is_file() or metrics.stat().st_mtime_ns < pointer.stat().st_mtime_ns:
         return {"after": "not-run", "reason": "no completed plant run"}
     result = json.loads(metrics.read_text())
-    run = Path((case_dir / "run.path").read_text().strip())
+    run = Path(pointer.read_text().strip())
+    if commit is not None and (run / "capability-commit").read_text().strip() != commit:
+        return {"after": "not-run", "reason": "the available plant run used a different build"}
     logs = (run / "fridge.log").read_text()
     result_code = result["action"].get("error_code")
     if result["action"]["ros_status"] == 4:
@@ -34,8 +37,11 @@ def measurements(case_dir):
     angles = result["last_two_seconds_deg"]
     failures = re.findall(r"close failed: (.*)|STOPPED \(([^)]*)\)", logs)
     failure = "" if status == "verified" or not failures else next(x for x in failures[-1] if x)
-    with np.load(run / "hand.npz") as trace:
-        peak = float(np.linalg.norm(trace["contact_n"], axis=1).max())
+    with np.load(run / "hand.npz") as hand, np.load(run / "trace.npz") as plant:
+        force = np.linalg.norm(hand["contact_n"], axis=1)
+        near_stop = np.abs(plant["trace"][:, 32]) <= .25
+        peak = float(force.max())
+        stop_peak = float(force[near_stop].max()) if near_stop.any() else None
     contacts = result["arm_contacts"]
     return {
         "after": status,
@@ -45,12 +51,13 @@ def measurements(case_dir):
         "unexpected_contact": bool(set(contacts) - ALLOWED_CONTACTS),
         "final_angle_deg": float(result["final_angle_deg"]),
         "peak_force_n": peak,
+        "peak_within_quarter_deg_n": stop_peak,
         "contacts": ", ".join(contacts),
         "run": run.name,
     }
 
 
-def compare(cases, baseline, output):
+def compare(cases, baseline, output, commit=None):
     with baseline.open(newline="") as source:
         previous = list(csv.DictReader(source))
     if len({row["case"] for row in previous}) != 243 or len(previous) != 243:
@@ -60,10 +67,10 @@ def compare(cases, baseline, output):
         rows.append({
             **{field: row[field] for field in CASE_COLUMNS},
             "close2": row["fixed"],
-            **measurements(cases / f"close3-grid-{row['case']}"),
+            **measurements(cases / f"close3-grid-{row['case']}", commit),
         })
     fields = (*CASE_COLUMNS, "close2", "after", "reason", "seated", "home", "unexpected_contact",
-              "final_angle_deg", "peak_force_n", "contacts", "run")
+              "final_angle_deg", "peak_force_n", "peak_within_quarter_deg_n", "contacts", "run")
     with output.open("w", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=fields)
         writer.writeheader()
@@ -75,5 +82,6 @@ if __name__ == "__main__":
     parser.add_argument("cases", type=Path)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--commit")
     args = parser.parse_args()
-    compare(args.cases, args.baseline, args.output)
+    compare(args.cases, args.baseline, args.output, args.commit)

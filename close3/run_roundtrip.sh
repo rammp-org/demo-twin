@@ -8,7 +8,7 @@ export WS13_WORK="${WS13_WORK:-$HOME/ws13-sim-data-close}" UV_OFFLINE=1
 export ROS_DOMAIN_ID=46 ROS_LOCALHOST_ONLY=1
 exec 8>"$WS13_WORK/experiment.lock"
 flock -n 8
-case_dir=$WS13_WORK/cases/close3-roundtrip
+case_dir=$WS13_WORK/cases/${WS13_CLOSE3_ROUNDTRIP_CASE:-close3-roundtrip}
 export WS13_KITCHEN=$case_dir/contact/kitchen.xml WS13_START_STATE=$case_dir/start.json
 export WS13_REPLAY_CASE=$case_dir/dynamics.json WS13_FRIDGE_PARAMS_FILE=$case_dir/hook.yaml
 export WS13_CABINET_BAY_FILE=$case_dir/cabinet-bay.yaml WS13_CABINET_INFLATION_M=.040

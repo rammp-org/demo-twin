@@ -1,6 +1,6 @@
 # Parked fridge close on ws11/close3
 
-Use this card in the isolated twin and for independent review. Keep powered chair trials on hold. Confirm the capability revision in the launch log and the GRIP1 corrected gripper and bar geometry in the twin.
+Use this card in the isolated twin and for independent review. Keep powered chair trials on hold. Confirm capability revision `301c255` in the launch log and the GRIP1 corrected gripper and bar geometry in the twin.
 
 Start at the unchanged park of the completed Hook Open. The deployed Gen1.5 home joints are `[0.4711, -2.0048, 3.1208, -2.1846, 0.0614, -1.1793, 1.2785]`. Confirm a steady door at 80–100°, fully open empty jaws, the surveyed cabinet bay and armrest layers, and fresh scene RGB-D, arm feedback and cuRobo. Keep the bay and arm sweep clear.
 
