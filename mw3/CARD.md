@@ -34,9 +34,11 @@ The stock pad pivot is 23.4 mm ahead of the tool. `open_grasp_deeper_m: -0.005` 
 }
 ```
 
-Use the same request with `execute: true` only after the measurements and holds are satisfied and the actual-park dry goal passes. Keep the first trial attended.
+After the measurements and holds are satisfied and the actual-park dry goal passes, enable execution on the separate MW3 process and use the same request with `execute: true` for the first attended trial.
 
 ## Watch and recover
+
+The latch should release in the firm 8° stroke. Expect a pause for the light regrip, then a pull to about 60°, release, withdrawal and home.
 
 Stop for contact at the face, case or counter, case movement, unexpected resistance, grip creep, an arm stall or unexpected door motion after release. The node also stops if residual opening force at regrasp exceeds 13 N. A dry refusal leaves the arm in place. After a stop with the bar held, stabilize the situation and use a dry `release_only` request at a known door angle to check the exterior withdrawal. Keep the arm stopped for supervised release if that request refuses.
 
