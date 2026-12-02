@@ -12,7 +12,7 @@ import yaml
 from geometry import collider_groups
 
 
-def prepare(source, output, x, y, depth, target, lag):
+def prepare(source, output, x, y, depth, target, lag, tilt):
     model = mj.MjModel.from_xml_path(str(source))
     data = mj.MjData(model)
     mj.mj_resetDataKeyframe(model, data, model.key("look").id)
@@ -39,7 +39,8 @@ def prepare(source, output, x, y, depth, target, lag):
     output.mkdir(parents=True, exist_ok=True)
     (output / "bay.yaml").write_text(yaml.safe_dump(json.loads(json.dumps(bay))))
     profile = yaml.safe_load(Path(__file__).with_name("hook.yaml").read_text())["/fridge"]["ros__parameters"]
-    profile.update(open_grasp_deeper_m=depth, open_hook_target_deg=target, open_hook_lags_deg=[lag])
+    profile.update(open_grasp_deeper_m=depth, open_hook_target_deg=target,
+                   open_hook_lags_deg=[lag], open_hook_tilt_deg=tilt)
     (output / "params.yaml").write_text(yaml.safe_dump(profile))
     (output / "observation.json").write_text(json.dumps(dict(handle_arm_mount=local.tolist(), inward_yaw_deg=0.)))
 
@@ -66,5 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("--depth", type=float, required=True)
     parser.add_argument("--target", type=float, default=75.)
     parser.add_argument("--lag", type=float, default=46.)
+    parser.add_argument("--tilt", type=int, default=5)
     args = parser.parse_args()
-    prepare(args.model.resolve(), args.output, args.x, args.y, args.depth, args.target, args.lag)
+    prepare(args.model.resolve(), args.output, args.x, args.y, args.depth, args.target, args.lag, args.tilt)

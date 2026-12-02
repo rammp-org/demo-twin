@@ -41,6 +41,22 @@ def collider_groups(model):
     return groups
 
 
+def clearances(model, data, dst):
+    mj.mj_fwdPosition(model, data)
+    values = {}
+    for group in ("counter", "countercase", "fridgecase", "face", "shell", "chair"):
+        a = np.repeat(dst["fingers" if group == "face" else "arm"], len(dst[group]))
+        b = np.tile(dst[group], len(a) // len(dst[group]))
+        lower = np.linalg.norm(data.geom_xpos[a] - data.geom_xpos[b], axis=1)
+        lower -= model.geom_rbound[a] + model.geom_rbound[b]
+        best = .3
+        for k in np.argsort(lower):
+            if lower[k] > max(best, 0.):
+                break
+            best = min(best, mj.mj_geomDistance(model, data, int(a[k]), int(b[k]), .3, None))
+        values[group] = round(best * 1000, 2)
+    return values
+
 def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step, include_path=False):
     model = mj.MjModel.from_xml_path(str(path))
     data = mj.MjData(model)
@@ -91,22 +107,6 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step,
         reason = f"J{j+1}" if limits[j] - abs(fit.x[j]) <= np.radians(.3) else "pose residual"
         return None, reason
 
-    def clearances():
-        mj.mj_fwdPosition(model, data)
-        values = {}
-        for group in ("counter", "countercase", "fridgecase", "face", "shell", "chair"):
-            a = np.repeat(dst["fingers" if group == "face" else "arm"], len(dst[group]))
-            b = np.tile(dst[group], len(a) // len(dst[group]))
-            lower = np.linalg.norm(data.geom_xpos[a] - data.geom_xpos[b], axis=1)
-            lower -= model.geom_rbound[a] + model.geom_rbound[b]
-            best = .3
-            for k in np.argsort(lower):
-                if lower[k] > max(best, 0.):
-                    break
-                best = min(best, mj.mj_geomDistance(model, data, int(a[k]), int(b[k]), .3, None))
-            values[group] = round(best * 1000, 2)
-        return values
-
     rows = []
     rng = np.random.default_rng(20261201)
     seeds = [initial, np.zeros(7), *rng.uniform(-2.8, 2.8, (15, 7))]
@@ -134,7 +134,7 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step,
                     break
                 if include_path:
                     result["poses"].append([angle, *q.tolist()])
-                this_clear = clearances()
+                this_clear = clearances(model, data, dst)
                 if result["clear"] is None:
                     result["q0"] = q.tolist()
                     result["clear"] = this_clear
@@ -161,7 +161,7 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step,
             for shift in (.08, .12, .16):
                 q_lineup, why = solve(tool_at + [shift, 0., 0.], initial_rot, best["q0"])
                 if q_lineup is not None:
-                    best.setdefault("lineups", {})[shift] = dict(joints=q_lineup.tolist(), clear=clearances())
+                    best.setdefault("lineups", {})[shift] = dict(joints=q_lineup.tolist(), clear=clearances(model, data, dst))
         rows.append(dict(park=[round(float(v), 4) for v in (x, y, front[2] - park_z)],
                          depth=depth, height=height, **best))
     return rows

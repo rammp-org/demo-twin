@@ -22,6 +22,7 @@ TRACE = """        feasible = self._feasible(p)
                         "state": int(index), "states": len(p),
                         "joint": int(np.argmin(margin)) + 1,
                         "margin_deg": round(float(min(margin)), 3),
+                        "joint_rad": q.tolist(),
                         "boxes": [(str(name), str(layer), round(float(depth) * 1000, 3))
                                   for name, layer, depth in self._colliding_boxes(q)],
                     })
