@@ -76,3 +76,5 @@ On `db50559`, `rammp-arm-test:dev` ran `python3 -m pytest -q -p no:cacheprovider
 The thin bundle `ws11-close1-db50559.bundle` verifies against prerequisite `6e1567b`. It is staged with the operator script and exact goals in `/mnt/data/ws11-fridge-monday/chair-transfer-20261201/`. [Operator card](close1/CARD.md)
 
 The experiments used separate muk roots `~/ws13-sim-close` and `~/ws13-sim-data-close`, a localhost-only ROS domain 46, and one desktop planner per powered case. The host retains model paths, the node's action and planning logs, goal status, and physics-rate arm and door traces. The test slices and graph were pinned to separate CPU sets. During an early pilot interruption, an incorrect pause check briefly allowed a second CLOSE1 planner to start. It was stopped, and the runner now locks the desktop planner and checks for leftover containers before launch, confirms the forwarded socket, and serializes the muk graph.
+
+The final cleanup check found no CLOSE1 runner, tunnel or container on either host. Desktop CLOSE1 artifacts used 1.2 GB. No chair or Jetson commands were issued.
