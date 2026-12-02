@@ -27,8 +27,10 @@ class Device(CyclicDevice):
         self.pads = {self.model.geom(f"2f85_{side}_pad{i}").id
                      for side in ("left", "right") for i in (1, 2)}
         self.wrench = np.zeros(6)
-        origin = self.data.xanchor[self.model.joint("fridge_hinge").id]
-        radial = self.data.site("handle_site").xpos - origin
+        station = episode.get("station", "fridge")
+        site = "handle_site" if station == "fridge" else "microwave_handle_site"
+        origin = self.data.xanchor[self.model.joint(f"{station}_hinge").id]
+        radial = self.data.site(site).xpos - origin
         self.closed_radial_yaw = math.atan2(radial[1], radial[0]) + self.data.qpos[self.hinge_qpos]
 
         calibration = episode.get("replay1")

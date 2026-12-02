@@ -1,0 +1,41 @@
+/fridge:
+  ros__parameters:
+    mount_tilt_deg: 30
+    grasp: front
+    handle_source: depth
+    door_normal: plane
+    hinge_side: left
+    handle_centre_to_face_m: 0.0381
+    pin_behind_face_m: 0.0127
+    hinge_along_door_m: 0.3329
+    door_width_m: 0.3694
+    door_depth_m: 0.027
+    door_above_handle_m: 0.146
+    door_below_handle_m: 0.108
+    handle_length_m: 0.152
+    body_depth_m: 0.281
+    body_width_m: 0.4636
+    body_height_m: 0.254
+    support_height_m: 0.0
+    side_counter_width_m: 0.0
+    cabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml
+    cabinet_inflation_m: 0.0
+    open_hook_round_bar_diameter_m: 0.018
+    open_grasp_deeper_m: 0.0
+    open_hook_tilt_deg: 5
+    open_hook_lineup_m: 0.08
+    open_hook_firm_deg: 8.0
+    open_hook_lags_deg: [65.0]
+    open_hook_force: 0.02
+    open_hook_relax_force_n: 13.0
+    open_hook_preflight_s: 45.0
+    open_pull_zeta: 1.5
+    open_pull_kq: [400.0, 400.0, 400.0, 400.0, 60.0, 60.0, 60.0]
+    open_hook_home_preset: home
+    open_wrist_relook_enabled: false
+    open_scene_fallback_enabled: false
+    open_step_through: false
+    open_timing_enabled: true
+    record_bag: false
+    base_max_distance: 0.0
+    docking_enabled: false

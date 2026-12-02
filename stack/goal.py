@@ -2,6 +2,7 @@
 """Submit a chair ExecuteAction JSON request in the isolated sim graph."""
 import argparse
 import json
+import time
 from pathlib import Path
 
 import rclpy
@@ -32,6 +33,7 @@ def run(args):
         client = ActionClient(node, ExecuteAction, args.endpoint)
         if not client.wait_for_server(timeout_sec=30):
             raise RuntimeError(f"{args.endpoint} is unavailable")
+        started = time.monotonic()
         pending = client.send_goal_async(payload)
         rclpy.spin_until_future_complete(node, pending, timeout_sec=15)
         if not pending.done() or not pending.result().accepted:
@@ -45,7 +47,7 @@ def run(args):
             raise TimeoutError("goal timed out")
         outcome = result.result()
         detail = outcome.result.result
-        record = dict(ros_status=outcome.status, result_status=detail.status, error_code=detail.error_code,
+        record = dict(action_wall_s=round(time.monotonic() - started, 3), ros_status=outcome.status, result_status=detail.status, error_code=detail.error_code,
                       recoverable=detail.recoverable, suggestions=list(detail.suggestions), payload_json=detail.payload_json)
         args.goal.with_name("goal-result.json").write_text(json.dumps(record, indent=2) + "\n")
         print({name: value for name, value in record.items() if name != "payload_json"})

@@ -66,6 +66,11 @@ kit="$repo/ws11-fridge/monday-next"
 cp "$kit/physics_device.py" "$run/physics_device.py"
 patch --batch --fuzz=0 -d "$run" -p0 <"$here/mujoco-device.patch"
 cp "${model%.xml}.json" "$run/kitchen.json"
+if [[ ${WS13_MICROWAVE_CASE:-} ]]; then
+    cp "$WS13_MICROWAVE_CASE/observation.json" "$run/microwave-observation.json"
+    cp "$WS13_MICROWAVE_CASE/params.yaml" "$run/microwave-params.yaml"
+    cp "$WS13_MICROWAVE_CASE/bay.yaml" "$run/cabinet-bay.yaml"
+fi
 if [[ ${WS13_CABINET_WORLD:-0} == 1 ]]; then
     cp "$(dirname "$model")/cabinet-world.json" "$run/cabinet-world.json"
 fi
@@ -96,7 +101,7 @@ fi
 if [[ -n ${WS13_RECORDED_LOOK:-} ]]; then
     cp "$WS13_RECORDED_LOOK" "$run/recorded-look.npz"
 fi
-export ROS_DOMAIN_ID=46 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_NUM_THREADS=1
+export ROS_DOMAIN_ID="${WS13_ROS_DOMAIN_ID:-46}" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_NUM_THREADS=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 export MUJOCO_GL=egl EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 PYTHONDONTWRITEBYTECODE=1
 if [[ -n ${WS13_CHAIR_KIT:-} ]]; then
@@ -138,6 +143,7 @@ if ordering_seed:
     records = ordering_seed if isinstance(ordering_seed, list) else [ordering_seed]
     seed.write_text(json.dumps(records) + "\n")
 episode = dict(
+    station="microwave" if Path(sys.argv[2]).with_name("microwave-observation.json").exists() else "fridge",
     start_state=state or None,
     geometry={"hinge_along_door_m": params["hinge_along_door_m"]},
     sim_rotor_inertia_kg_m2=[.025, .025, .025, .025, .005, .005, .005],
@@ -202,13 +208,14 @@ done
 [[ -S $run/device.sock ]] || { cat "$run/device.log"; exit 1; }
 nice -n 10 docker run --rm --name "$name" "${transport[@]}" --ipc shareable --pull never --cpuset-cpus "$cpu_set" --cpus 3 --memory 12g \
     --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
-    -e ROS_DOMAIN_ID=46 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+    -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
     -e HOME=/run-ws13 -e ROS_LOG_DIR=/run-ws13/ros -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
     -e KINOVA_SIM_PHYSICS_SOCKET=/run-ws13/device.sock -e PYTHONDONTWRITEBYTECODE=1 \
     -e "WS13_CONTACT_DETECTION=${WS13_CONTACT_DETECTION:-observe}" -e "WS13_STAGE_VIZ=${WS13_STAGE_VIZ:-0}" -e "WS13_PERSIST=${WS13_PERSIST:-0}" -e "WS13_DETECTIONS=$detections" -e "WS13_MODE=$mode" -e "WS13_RT_CPU=$rt_cpu" -e "WS13_ACTION_ENDPOINT=${WS13_ACTION_ENDPOINT:-/rammp_orchestrator/execute_action}" \
     -v "$run:/run-ws13" -v "$stage/runtime:/runtime:ro" -v "$capability:/repo:ro" \
     -v "$stage/deployment/config/robots/gen_1_5:/config/robot:ro" \
-    -v "$here:/stack:ro" -v "$repo/ws11-fridge/cam:/cam:ro" \
+    -e "WS13_MICROWAVE_CONTROL=${WS13_MICROWAVE_CONTROL:-0}" \
+    -v "$repo/ws13-sim/mw1:/mw1:ro" -v "$here:/stack:ro" -v "$repo/ws11-fridge/cam:/cam:ro" \
     --entrypoint /bin/bash "$image" /stack/container.sh >"$run/action.log" 2>&1 &
 graph=$!
 if [[ $mode == full || $mode == remote-gpu ]]; then

@@ -48,7 +48,16 @@
          self.data = mj.MjData(self.model)
          self.qpos = np.array([self.model.joint(f"joint_{i}").qposadr[0] for i in range(1, 8)])
          self.dofs = np.array([self.model.joint(f"joint_{i}").dofadr[0] for i in range(1, 8)])
-@@ -70,9 +52,7 @@
+@@ -64,15 +46,14 @@
+             raise ValueError("expected seven nonnegative drivetrain inertias in kg m²")
+         self.model.dof_armature[self.dofs] += rotor_inertia
+-        hinge = self.model.joint("fridge_hinge")
++        station = episode.get("station", "fridge")
++        hinge = self.model.joint(f"{station}_hinge")
+         self.hinge_qpos, self.hinge_dof = hinge.qposadr[0], hinge.dofadr[0]
+         self.seal = episode.get("seal_n", 0) * abs(episode["geometry"]["hinge_along_door_m"])
+         self.spring = episode.get("closing_spring", 0)
+         self.gripper = Gripper(
              self.model, self.data,
              friction=episode.get("pad_mu", .65) * episode.get("surface_scale", 1),
          )
@@ -59,7 +68,16 @@
          self.force_range = self.model.actuator_forcerange[self.motors]
          def descendants(root):
              ids = {self.model.body(root).id}
-@@ -162,11 +142,11 @@
+@@ -82,7 +63,7 @@
+             return [i for i, owner in enumerate(self.model.geom_bodyid)
+                     if owner in ids and self.model.geom_contype[i]]
+         self.hand_geoms = descendants("bracelet_link")
+-        self.door_geoms = descendants("fridge_door")
++        self.door_geoms = descendants(f"{station}_door")
+         self.low_level = False
+         self.fault = False
+         self.frame = 0
+@@ -162,11 +143,11 @@
              # Single writer. The renderer discards anything spanning an odd or
              # changing sequence. No open, write or rename in the cyclic thread.
              STATE_HEADER.pack_into(

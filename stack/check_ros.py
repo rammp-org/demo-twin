@@ -26,12 +26,12 @@ def main():
             topics[f"/{view}_camera/{suffix}"] = msg
     for topic, msg in topics.items():
         node.create_subscription(msg, topic, lambda sample, name=topic: samples.update({name: sample}), qos_profile_sensor_data)
-    endpoints = [ActionClient(node, ExecuteAction, "/fridge/execute_action")]
+    endpoint = sys.argv[2] if len(sys.argv) > 2 else "/fridge/execute_action"
+    endpoints = [ActionClient(node, ExecuteAction, endpoint)]
     if len(sys.argv) > 2:
-        endpoints.extend([
-            ActionClient(node, ExecuteAction, sys.argv[2]),
-            ActionClient(node, PlanToPose, "/rammp_curobo/plan_to_pose"),
-        ])
+        if endpoint not in ("/fridge/execute_action", "/microwave/execute_action"):
+            endpoints.append(ActionClient(node, ExecuteAction, "/fridge/execute_action"))
+        endpoints.append(ActionClient(node, PlanToPose, "/rammp_curobo/plan_to_pose"))
     detector = node.create_client(Detect, "/perception/sam3/detect")
     deadline = time.monotonic() + float(sys.argv[1])
     try:
@@ -50,7 +50,7 @@ def main():
                 except TransformException:
                     break
             else:
-                print(json_summary(samples))
+                print(json_summary(samples, endpoint))
                 return 0
         print(f"CPU smoke incomplete: got topics {sorted(samples)}, action readiness {[c.server_is_ready() for c in endpoints]}, Detect ready={detector.service_is_ready()}", file=sys.stderr)
         return 1
@@ -60,9 +60,9 @@ def main():
         rclpy.shutdown()
 
 
-def json_summary(samples):
+def json_summary(samples, endpoint):
     return {
-        "fridge_action": "ready",
+        "action_ready": endpoint,
         "joints": list(samples["/joint_states"].name),
         **{
             view: {"size": [info.width, info.height], "k": list(info.k), "stamp_tf": True}

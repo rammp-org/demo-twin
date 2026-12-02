@@ -37,7 +37,12 @@ spawn peers python3 /stack/ros_peers.py /run-ws13 /run-ws13/kitchen.json /config
 if [[ $WS13_MODE == planner-rpc ]]; then
     spawn planner python3 /run-ws13/planner_rpc_ros.py
 fi
-if [[ $WS13_STAGE_VIZ == 1 ]]; then
+if [[ -f /run-ws13/microwave-observation.json ]]; then
+    export PYTHONPATH="/repo/capabilities/microwave:$PYTHONPATH"
+    capability=fridge
+    if [[ $WS13_MICROWAVE_CONTROL == 1 ]]; then capability=microwave; fi
+    spawn "$capability" python3 /mw1/observed_node.py --ros-args --params-file "/run-ws13/$capability.yaml"
+elif [[ $WS13_STAGE_VIZ == 1 ]]; then
     spawn fridge python3 /stack/viz_node.py --ros-args --params-file /run-ws13/fridge.yaml
 else
     spawn fridge python3 -m fridge.node --ros-args --params-file /run-ws13/fridge.yaml

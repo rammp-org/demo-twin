@@ -69,6 +69,15 @@ def main():
         fridge["open_release_replan"] = "same"
     if os.environ.get("WS13_STAGE_VIZ") == "1":
         fridge["stage_viz_enabled"] = True
+    microwave_params = args.output / "microwave-params.yaml"
+    if microwave_params.is_file():
+        fridge.update(yaml.safe_load(microwave_params.read_text()))
+        fridge.update(cabinet_bay_file="/run-ws13/cabinet-bay.yaml", record_bag=False)
+        if os.environ.get("WS13_MICROWAVE_CONTROL") == "1":
+            write_params(args.output, "microwave", dict(
+                allow_execute=True, use_orchestrator=False,
+                record_bag=False, data_dir="/run-ws13/data",
+            ))
     write_params(args.output, "fridge", fridge)
     orchestrator = params("orchestrator")
     orchestrator["push_token_to_streaming_node"] = False  # No display/stream bridge in this parked graph.

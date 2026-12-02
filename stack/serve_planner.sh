@@ -69,7 +69,7 @@ sys.argv[0] = "/bench/gpu_planner.py"
 runpy.run_path(sys.argv[0], run_name="__main__")
 PY
 nice -n 15 docker run --rm --name "$name" --network none --pull never --cpus 1 --memory 10g --gpus all \
-    --user "$(id -u):$(id -g)" -e HOME=/work/tmp -e TMPDIR=/work/tmp -e ROS_DOMAIN_ID=46 \
+    --user "$(id -u):$(id -g)" -e HOME=/work/tmp -e TMPDIR=/work/tmp -e "ROS_DOMAIN_ID=${WS13_ROS_DOMAIN_ID:-46}" \
     -e XDG_CACHE_HOME=/work/cache -e CUDA_CACHE_PATH=/work/cache/nv -e PYTHONPATH=/core \
     -e "WS13_CUDA_ALLOCATOR_MIB=${WS13_CUDA_ALLOCATOR_MIB:-0}" -e PYTHONDONTWRITEBYTECODE=1 \
     -v "$WS13_PLANNER_CORE:/core:ro" -v "$WS13_PLANNER_BENCH:/bench:ro" \
@@ -110,8 +110,11 @@ if [[ -n ${WS13_PLANNER_FORWARD_HOST:-} ]]; then
     [[ $WS13_PLANNER_FORWARD_SOCKET =~ ^/[a-zA-Z0-9_./-]+$ ]] ||
         { echo "Use an absolute forward socket path without shell metacharacters." >&2; exit 2; }
     remove_stale_tunnel
-    ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o UpdateHostKeys=no \
-        -R "$WS13_PLANNER_FORWARD_SOCKET:$work/$name.sock" "$WS13_PLANNER_FORWARD_HOST" &
+    (
+        cd "$work"
+        exec ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o UpdateHostKeys=no \
+            -R "$WS13_PLANNER_FORWARD_SOCKET:/proc/self/cwd/$name.sock" "$WS13_PLANNER_FORWARD_HOST"
+    ) &
     tunnel=$!
 fi
 jobs=("$launcher")
