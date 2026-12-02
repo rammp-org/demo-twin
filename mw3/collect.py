@@ -11,6 +11,7 @@ import yaml
 
 
 SWING_CLEARANCE = re.compile(r"verified swing face clearance ≥ ([\d.]+) mm")
+AFTER_PULL_CLOSURE = re.compile(r"hook finger closure: [\d.]+ at grasp, ([\d.]+) after pull")
 TOOL_ANGLE = re.compile(r"hook angle from the tool and bar geometry: ([\d.]+)°")
 
 
@@ -33,9 +34,16 @@ def collect(root, pattern):
         checked = read_json(case / "checked.json")
         powered_mesh = read_json(case / "mesh.json")
         margins = {}
+        hinge_near_release = None
         if powered_mesh:
             model = mujoco.MjModel.from_xml_path((run / "model.path").read_text().strip())
             with np.load(run / "trace.npz") as data:
+                closure_match = AFTER_PULL_CLOSURE.findall(log)
+                if angles and closure_match and result["ros_status"] == 4:
+                    trace = data["trace"]
+                    held = np.flatnonzero(trace[:, 33] >= float(closure_match[-1]) - .002)
+                    if held.size:
+                        hinge_near_release = float(trace[held[-1], 32])
                 for joint in (2, 4, 6):
                     dof = model.joint(f"joint_{joint}")
                     q = data["qpos"][:, dof.qposadr[0]]
@@ -53,6 +61,7 @@ def collect(root, pattern):
             checked=checked,
             swing_gate_mm=min(gate) if gate else None,
             release_tool_angle_deg=float(angles[-1]) if angles else None,
+            hinge_near_release_deg=hinge_near_release,
             powered=powered_mesh,
             powered_joint_margins_deg=margins,
         )
