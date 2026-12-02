@@ -29,15 +29,18 @@ for profile in stock trial; do
         done
     done
 done
-for target in 60 75; do
+registered_grid() {
+    local target=$1
     for x in 60 65 70 75 80 85; do
         for y in 10 15 20 25 30 35; do
             case_run "mw3-grid-$target-$x-$y" ".$x" ".$y" "$depth" "$target" dry today stock
         done
     done
-done
+}
+registered_grid 60
 for x in 84 85 86; do
     for y in 14 15 16; do
         case_run "mw3-local-$x-$y" ".$x" ".$y" "$depth" 60 dry today stock
     done
 done
+registered_grid 75
