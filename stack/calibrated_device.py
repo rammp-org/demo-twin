@@ -1,4 +1,5 @@
 """SIM2 contact plant under the existing MON5 cyclic-device protocol."""
+import json
 import math
 
 import mujoco as mj
@@ -31,6 +32,13 @@ class Device(CyclicDevice):
         radial = self.data.site("handle_site").xpos - origin
         self.closed_radial_yaw = math.atan2(radial[1], radial[0]) + self.data.qpos[self.hinge_qpos]
 
+        annotation = mj.mj_name2id(self.model, mj.mjtObj.mjOBJ_TEXT, "close2_fault")
+        self.close2_fault = None
+        if annotation >= 0:
+            address = self.model.text_adr[annotation]
+            self.close2_fault = self.model.text_data[address:].split(b"\0", 1)[0].decode()
+        self.close2_fault_applied = False
+
         calibration = episode.get("replay1")
         if calibration:
             self.seal = self.spring = 0.
@@ -53,8 +61,34 @@ class Device(CyclicDevice):
                   f"zero at {zero:.2f}°, Coulomb {calibration['coulomb_nm']:.2f} N m, "
                   f"pad/handle μ={episode['pad_mu']:.2f}", flush=True)
 
+    def inject_close2_fault(self):
+        if self.close2_fault_applied or self.frame % 10 or not self.close2_fault:
+            return
+        state = self.controls / "data" / "door-close-interrupted.json"
+        try:
+            phase = json.loads(state.read_text()).get("phase")
+        except (OSError, ValueError):
+            return
+        if phase != 4:
+            return
+        if self.close2_fault == "rebound":
+            self.data.qpos[self.hinge_qpos] = math.radians(5.)
+            self.data.qvel[self.hinge_dof] = 0.
+        elif self.close2_fault == "occluder":
+            free = self.model.joint("close2_occluder_free")
+            qadr, vadr = free.qposadr[0], free.dofadr[0]
+            slab = self.model.geom("door_slab")
+            normal = self.data.geom_xmat[slab.id].reshape(3, 3)[:, 0]
+            centre = self.data.geom_xpos[slab.id] + normal * (slab.size[0] + .038)
+            self.data.qpos[qadr:qadr+3] = centre
+            self.data.qpos[qadr+3:qadr+7] = self.data.xquat[slab.bodyid[0]]
+            self.data.qvel[vadr:vadr+6] = 0.
+        self.close2_fault_applied = True
+        print(f"CLOSE2 injected {self.close2_fault} at plant time {self.data.time:.3f} s", flush=True)
+
     def step(self, modes, position, velocity, drive, grip):
         index = self.frame
+        self.inject_close2_fault()
         super().step(modes, position, velocity, drive, grip)
         if index >= len(self.contact_n):
             return
