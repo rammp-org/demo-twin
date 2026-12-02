@@ -1,0 +1,836 @@
+{
+  "p2short": {
+    "action_wall_s": 7.346,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/23 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.832945823669434,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.YhBRb8Ow",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "p3short": {
+    "action_wall_s": 9.137,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 10.442670822143555,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.7nEKWBU5",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "p1lag75": {
+    "action_wall_s": 7.416,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 75° declined: swing to 94 deg: against the door at 52 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/19 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 31
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.743701934814453,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.fWOrSK3v",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 75.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 94.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "p2fine": {
+    "action_wall_s": 6.67,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.156305313110352,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.aM6O1UrY",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.008\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today60-center": {
+    "action_wall_s": 6.739,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.281235694885254,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.c27UwES0",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "p1short": {
+    "action_wall_s": 7.609,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 3/25 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.678335189819336,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.1s4CeUDK",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "p1diagnose": {
+    "action_wall_s": 8.279,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/22 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.673091888427734,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.9X9kLyRn",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "today75-center": {
+    "action_wall_s": 1.762,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal — move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 5.792856216430664,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.XGOxAeOd",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today75-depth": {
+    "action_wall_s": 6.987,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/23 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.485725402832031,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.chnytGfK",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.008\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "today60-center2": {
+    "action_wall_s": 6.963,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 10.732773780822754,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.9fKEtdKu",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today60-lag24": {
+    "action_wall_s": 8.14,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 24° declined: back off after hook pull: back off after hook pull: cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 9/66 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 35
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.618911743164062,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.WabFLNR4",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 24.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today60-lag30": {
+    "action_wall_s": 7.747,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 30° declined: back off after hook pull: back off after hook pull: cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 14/67 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 35
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.240878105163574,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.yvBD7sNj",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 30.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "start-P2": {
+    "action_wall_s": 6.132,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/20 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [ -34.9   86.5 -166.1  135.9   40.4 -112.5  108.8]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 7.561590671539307,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0032903861720114946,
+      "final": 0.0032903861720114946
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.nEicuUMc",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.008\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "view-P2-hook": {
+    "action_wall_s": 7.336,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.946983337402344,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003363490104675293,
+      "final": 0.003363490104675293
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.jC8funpQ",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "today60-tilt0": {
+    "action_wall_s": 7.18,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 36° declined: swing to 60 deg: against the door at 58 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 34
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.74428653717041,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.5h9bN7ca",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 36.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 0\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  },
+  "today60-lag24-tilt0": {
+    "action_wall_s": 8.388,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 24° declined: back off after hook pull: back off after hook pull: cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 8/66 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 35
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.792165756225586,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.BzTupizR",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 24.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: 0\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today60-lag24-tiltminus5": {
+    "action_wall_s": 7.826,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 24° declined: back off after hook pull: back off after hook pull: cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/62 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 35
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.325088500976562,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.1jwOVWNv",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 24.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 60.0\nopen_hook_tilt_deg: -5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "today75-tilt0": {
+    "action_wall_s": 1.778,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal — move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 3.3155734539031982,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.dqiWwb4E",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 0\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.035
+      }
+    }
+  },
+  "p1proxy2": {
+    "action_wall_s": 8.601,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: back off after hook pull: back off after hook pull: cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 3/65 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 43
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 10.078045845031738,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.P5JC8Ae1",
+    "node_params": "allow_execute: false\nbase_max_distance: 0.0\nbody_depth_m: 0.281\nbody_height_m: 0.254\nbody_width_m: 0.4636\ncabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml\ncabinet_inflation_m: 0.0\ndocking_enabled: false\ndoor_above_handle_m: 0.146\ndoor_below_handle_m: 0.108\ndoor_depth_m: 0.027\ndoor_normal: plane\ndoor_width_m: 0.3694\ngrasp: front\nhandle_centre_to_face_m: 0.0381\nhandle_length_m: 0.152\nhandle_source: depth\nhinge_along_door_m: 0.3329\nhinge_side: left\nmount_tilt_deg: 30\nopen_grasp_deeper_m: 0.0\nopen_hook_firm_deg: 8.0\nopen_hook_force: 0.02\nopen_hook_home_preset: home\nopen_hook_lags_deg:\n- 46.0\nopen_hook_lineup_m: 0.08\nopen_hook_preflight_s: 45.0\nopen_hook_relax_force_n: 13.0\nopen_hook_round_bar_diameter_m: 0.018\nopen_hook_target_deg: 75.0\nopen_hook_tilt_deg: 5\nopen_pull_kq:\n- 400.0\n- 400.0\n- 400.0\n- 400.0\n- 60.0\n- 60.0\n- 60.0\nopen_pull_zeta: 1.5\nopen_scene_fallback_enabled: false\nopen_step_through: false\nopen_timing_enabled: true\nopen_wrist_relook_enabled: false\npin_behind_face_m: 0.0127\nrecord_bag: false\nside_counter_width_m: 0.0\nsupport_height_m: 0.0\n",
+    "goal": {
+      "engine_id": "fridge",
+      "action_id": "open",
+      "params_json": {
+        "execute": true,
+        "speed": 0.3,
+        "push_open": true,
+        "base_moves": false,
+        "profile": "hook",
+        "hook_fallback": false,
+        "grasp_offset_m": 0.0
+      }
+    }
+  }
+}

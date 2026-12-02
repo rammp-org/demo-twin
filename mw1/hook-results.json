@@ -1,0 +1,336 @@
+{
+  "hook-P1-d0-h0": {
+    "action_wall_s": 7.198,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/22 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.566605567932129,
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.dYze6u8J"
+  },
+  "hook-P1-d0-h035": {
+    "action_wall_s": 8.013,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/23 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.486913681030273,
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.26VHeYTN"
+  },
+  "hook-P1-d008-h0": {
+    "action_wall_s": 6.475,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/19 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 7.823814392089844,
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.blcEiMxC"
+  },
+  "hook-P1-d008-h035": {
+    "action_wall_s": 6.151,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/24 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 7.806555271148682,
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.H7Dw2vOR"
+  },
+  "hook-P2-d0-h0": {
+    "action_wall_s": 7.614,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/24 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.969274520874023,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.G3GZMi7o"
+  },
+  "hook-P2-d0-h035": {
+    "action_wall_s": 8.021,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 8/26 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 9.923760414123535,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.j8tXEXlC"
+  },
+  "hook-P2-d008-h0": {
+    "action_wall_s": 6.381,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/21 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 7.806077480316162,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.PBhRF9l0"
+  },
+  "hook-P2-d008-h035": {
+    "action_wall_s": 8.334,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/20 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 12.039607048034668,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.WzPSCkpF"
+  },
+  "hook-P3-d0-h0": {
+    "action_wall_s": 3.184,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.DT_EXCEPTION: planning failed (MotionGenStatus.DT_EXCEPTION) [world: 49 boxes: scene 27 | config layers: seat 18, person 4 | scene layers: none])",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 4.651093482971191,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.ALXi39bI"
+  },
+  "hook-P3-d0-h035": {
+    "action_wall_s": 9.771,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 63 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 7/23 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 37
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 11.15733814239502,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.AdQ0dikA"
+  },
+  "hook-P3-d008-h0": {
+    "action_wall_s": 2.388,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook approach declined: straight in to the handle: point 1/8: J4 at -142 deg, within 6 deg of its limit",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 3.785841464996338,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.F0kc3UW3"
+  },
+  "hook-P3-d008-h035": {
+    "action_wall_s": 6.59,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "stages": [
+      "  hook lag 46° declined: swing to 75 deg: against the door at 45 deg (the hand's window: its face recessed, no handle), cuRobo rejects it (LIBRARY_VALIDATION_FAILED: plan rejected by post-validation: constraint re-check flagged 2/20 states infeasible)",
+      "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 1,
+      "pose": 1,
+      "blend": 28
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 8.036520957946777,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0034633660688996315,
+      "final": 0.0034633660688996315
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.By1Wr84E"
+  }
+}

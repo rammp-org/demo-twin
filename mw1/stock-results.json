@@ -1,0 +1,188 @@
+{
+  "pull-P1-view": {
+    "action_wall_s": 135.049,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 10 deg, swing 55 deg fits but the move to the line-up: J7 would turn 141 deg (max 60): the arm would change its shape; the direct joint path: J7 would turn 141 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 136.4233856201172,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003501845756545663,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.qkZjMYKT",
+    "max_joint_change_deg": 179.9996337890625
+  },
+  "control-P1-view": {
+    "action_wall_s": 171.779,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 25 deg, swing 50 deg fits but the move to the line-up: J3 would turn 130 deg (max 60): the arm would change its shape; the direct joint path: J3 would turn 130 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 173.1707305908203,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003502961713820696,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.85cuFzGU",
+    "max_joint_change_deg": 179.9979248046875
+  },
+  "pull-P2": {
+    "action_wall_s": 165.452,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 0 deg, swing 60 deg fits but the move to the line-up: J3 would turn 148 deg (max 60): the arm would change its shape; the direct joint path: J3 would turn 148 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 166.72801208496094,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003502019913867116,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.AuLMg6BR",
+    "max_joint_change_deg": 179.99755859375
+  },
+  "control-P2": {
+    "action_wall_s": 147.947,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 0 deg, swing 50 deg fits but the move to the line-up: J3 would turn 157 deg (max 60): the arm would change its shape; the direct joint path: J3 would turn 157 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 148.95628356933594,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0035025079268962145,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.cEPEWfHb",
+    "max_joint_change_deg": 179.99996948242188
+  },
+  "pull-P3": {
+    "action_wall_s": 123.739,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 25 deg, swing 50 deg fits but the move to the line-up: J3 would turn 130 deg (max 60): the arm would change its shape; the direct joint path: J3 would turn 130 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 125.11642456054688,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003502215724438429,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.ggTVXa8K",
+    "max_joint_change_deg": 179.99916076660156
+  },
+  "control-P3": {
+    "action_wall_s": 112.606,
+    "ros_status": 6,
+    "result_status": 1,
+    "error_code": "refused",
+    "recoverable": true,
+    "suggestions": [],
+    "payload_json": "",
+    "stages": [
+      "  (refused -- looking for a microwave placement that works ...)",
+      "open failed: tilt 25 deg, swing 50 deg fits but the move to the line-up: J3 would turn 130 deg (max 60): the arm would change its shape; the direct joint path: J3 would turn 130 deg (max 60): the arm would change its shape -- refusing before any motion. Start joints [  21.4  -43.8  -92.2 -110.6  -58.8  -93.8 -165.7]. -- the arm holds where it is"
+    ],
+    "requests": {
+      "joints": 2,
+      "pose": 120
+    },
+    "final_door_deg": 0.0,
+    "peak_door_deg": 0.0,
+    "cyclic_wall_s": 113.99050903320312,
+    "gripper_open_to_closed": {
+      "start": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.003501841565594077,
+      "final": 0.0033634903375059366
+    },
+    "closed_gripper_range": null,
+    "closure_by_angle": {},
+    "contacts_every_5_cycles": {},
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.WxayVJBK",
+    "max_joint_change_deg": 179.99981689453125
+  }
+}
