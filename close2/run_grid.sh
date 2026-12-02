@@ -4,14 +4,17 @@ set -euo pipefail
 [[ $# == 2 ]] || { echo "Usage: $0 CLOSE2_PEER_WRAPPER HOST_CONFIG" >&2; exit 2; }
 peer=$1 config=$2
 : "${WS13_CLOSE2_SCRATCH:?Set the per-run scratch directory}"
-ssh -o BatchMode=yes muk 'w=$HOME/ws13-sim-data-close/cases; while IFS= read -r key; do
+pending=$(ssh -o BatchMode=yes muk 'w=$HOME/ws13-sim-data-close/cases; while IFS= read -r key; do
     target=$w/close2-grid-$key
     mkdir -p "$target"
     for name in kitchen.xml kitchen.json start.json door.json look.json; do
         ln -sfn "$w/$key/$name" "$target/$name"
     done
     if [[ ! -s $target/metrics.json ]]; then echo "$key"; fi
-done <"$w/matrix.txt"' | while IFS= read -r key; do
+done <"$w/matrix.txt"')
+[[ -n $pending ]] || exit 0
+readarray -t cases <<<"$pending"
+for key in "${cases[@]}"; do
     while [[ -f $WS13_CLOSE2_SCRATCH/pause-grid ]]; do sleep 5; done
     [[ $key =~ ^d[0-9]{2}-x[-+][0-9]+-y[-+][0-9]+-yaw[-+][0-9]+-a[0-9]{2,3}$ ]] || exit 2
     printf '%s %s\n' "$(date -Iseconds)" "$key"
