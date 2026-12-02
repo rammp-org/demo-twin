@@ -1,6 +1,6 @@
 # WS13 CLOSE1 · Fridge close from the post-hook park
 
-The parked outer-face push shut the twin from 94° at tonight's nominal park. The door settled at 0° after withdrawal, the arm returned to the starting home joints, and physical contact was confined to the slab. The speed-0.3 trial took about 34 s including preflight. Real closing force, hinge friction, cabinet placement and seal engagement remain unvalidated.
+The parked outer-face push on `db50559` shut the twin from 94° at tonight's nominal park. The door settled at 0° after withdrawal, the arm returned to the starting home joints, and physical contact was confined to the slab. The speed-0.3 verified close took 39.1 s including planning and depth confirmation. Real closing force, hinge friction, cabinet placement and seal engagement remain unvalidated.
 
 The existing close returned success at both parks with the door still open. It left the arm at the push retreat pose.
 
@@ -27,9 +27,13 @@ At tonight's nominal park, speed 0.3, the selected push was 32 cm from the hinge
 
 The first prototype used the re-registered midday door model. With the geometry actually saved by the Hook Open, it selected a lower contact pose and left the door at 4.02°. The new depth verifier reported `close_unverified`, measuring +4.01° and a 32 mm free-edge offset in `run.j7h1sUBG`. Refining the approach joints and subdividing the entry to contact recovered the upper placement. The final motion also turns oblique fallback pushes toward the closed-face normal as they finish.
 
+The final build with the saved Hook geometry used two joint plans and three blend requests at the nominal park. The plan ran 31.7 s of motion. Both post-close bursts measured +0.97° and +6 mm relative to the model plane, with 12 of 12 patches supported. The ground truth hinge was 0.000° and home error was below 0.001°. The full cyclic trace contains only the four intended gripper-to-slab pairs. See `~/ws13-sim-data-close/run.w1CYywgj`.
+
 After withdrawal and return, the parked close checks the actual arm joints and uses two independent bursts of four fresh fixed-scene RGB-D frames. It fits the door face in a 4-by-3 patch grid that excludes edges and requires depth coverage near both ends. A patch contributes its median depth and must appear in at least two frames of each burst. Both fits require residuals at most 10 mm, angle within 2° and projected free-edge offset within 15 mm. A powered parked Hook Open can record the closed patch offsets before it moves, so the close can compare against the observed closed face rather than the nominal plane. Missing coverage or a mismatch after the motion returns `close_unverified`. Success records the closed state, and the old starting angle is cleared when powered close begins. This measures geometric closure after release. The physical seal and holding force need a separate observation.
 
 Three archived pre-open scene views from chair run 126 produced two usable views for a closed reference. Two disjoint bursts of four held-out views of the closed door passed against that reference. Their angles were −0.44° and −1.82°, with free-edge offsets −0.5 and −4.5 mm. Individual views were noisy and intermittently lacked coverage. Three archived views after the open and home had insufficient closed-face coverage and were rejected. This exercises closure verification on real camera data, with the closed observations taken before the open. The real arm has yet to execute this close.
+
+Static rendered twin depth also passed at 0° and was rejected at 2.5°, 4°, 49° and 51°. At 49° and 51° the expected closed face lacked depth coverage. At 4° the fit measured +4.00° and a 32 mm free-edge offset.
 
 The dry action checks the same path, including return, without moving. [Operator card](close1/CARD.md)
 
