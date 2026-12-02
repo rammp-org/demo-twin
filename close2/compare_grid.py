@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+import numpy as np
+
 
 def compare(cases, baseline, output):
     with baseline.open(newline="") as source:
@@ -19,6 +21,8 @@ def compare(cases, baseline, output):
         run = Path((metrics_path.parent / "run.path").read_text().strip())
         logs = (run / "fridge.log").read_text()
         failure = re.findall("close failed: (.*)", logs)
+        with np.load(run / "hand.npz") as hand:
+            peak_n = float(np.linalg.norm(hand["contact_n"], axis=1).max())
         did_move = bool(re.search(r"outside the open door: 1 leg\(s\)", logs))
         last_angle = measured["last_two_seconds_deg"]
         seated = max(abs(last_angle[0]), abs(last_angle[1])) <= .25
@@ -35,6 +39,7 @@ def compare(cases, baseline, output):
             "home": home,
             "angle_end_deg": measured["final_angle_deg"],
             "contacts": ", ".join(measured["arm_contacts"]),
+            "peak_hand_force_n": peak_n,
             "run": str(run),
         })
     with output.open("w", newline="") as target:

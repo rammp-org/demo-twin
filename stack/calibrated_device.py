@@ -51,6 +51,13 @@ class Device(CyclicDevice):
                 self.model.geom_friction[index, 0] = episode["pad_mu"]
 
             peak, at, zero = (calibration[key] for key in ("seal_peak_nm", "seal_peak_deg", "seal_zero_deg"))
+            if self.close2_fault in ("seal-0.5", "seal-1.5"):
+                peak *= float(self.close2_fault.split("-")[1])
+            elif self.close2_fault == "capture-2":
+                at, zero = at * 2. / zero, 2.
+            elif self.close2_fault == "friction-1.5":
+                self.model.dof_frictionloss[self.hinge_dof] *= 1.5
+
 
             def passive(_model, data):
                 angle = math.degrees(data.qpos[self.hinge_qpos])
@@ -58,11 +65,11 @@ class Device(CyclicDevice):
 
             mj.set_mjcb_passive(passive)
             print(f"REPLAY1 plant {episode['replay1_speed']:.1f}×: {peak:.2f} N m at {at:.2f}°, "
-                  f"zero at {zero:.2f}°, Coulomb {calibration['coulomb_nm']:.2f} N m, "
+                  f"zero at {zero:.2f}°, Coulomb {self.model.dof_frictionloss[self.hinge_dof]:.2f} N m, "
                   f"pad/handle μ={episode['pad_mu']:.2f}", flush=True)
 
     def inject_close2_fault(self):
-        if self.close2_fault_applied or self.frame % 10 or not self.close2_fault:
+        if self.close2_fault_applied or self.frame % 10 or self.close2_fault not in ("rebound", "occluder"):
             return
         state = self.controls / "data" / "door-close-interrupted.json"
         try:

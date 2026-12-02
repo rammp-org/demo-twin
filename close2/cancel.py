@@ -50,19 +50,26 @@ def run(directory, phase, delay):
         handle, result = submit(node, client, params)
         deadline = time.monotonic() + 160.
         marker = f"{PHASES[phase]}: 1 leg(s),"
+        sent_ns = None
         while not result.done() and time.monotonic() < deadline:
             rclpy.spin_once(node, timeout_sec=.025)
             if marker in (directory / "fridge.log").read_text():
                 end = time.monotonic() + delay
                 while not result.done() and time.monotonic() < end:
                     rclpy.spin_once(node, timeout_sec=.02)
+                sent_ns = time.time_ns()
                 wait(node, handle.cancel_goal_async(), 5.)
                 break
         if not result.done():
             first = wait(node, result, 8.)
         else:
             first = result.result()
-        info = {"cancellation": record(first)}
+        info = {
+            "phase": PHASES[phase],
+            "cancel_wall_ns": sent_ns,
+            "terminal_wall_ns": time.time_ns(),
+            "cancellation": record(first),
+        }
         if first.status == GoalStatus.STATUS_CANCELED:
             time.sleep(.7)
             for action, goal in (

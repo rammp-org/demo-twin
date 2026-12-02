@@ -18,6 +18,26 @@ def stage(root, name, physical, saved):
     return target
 
 
+def measured_bay_registration(target, original, physical):
+    """Reproduce a bay survey for a test of the same park at another setback.
+
+    Keep the door and handle registration. Only the physical cabinet box
+    centres move in case generation. The CAD world x axis points outward
+    while the saved profile's depth coordinate points toward the fridge.
+    """
+    base_xml = ET.parse(original / "kitchen.xml")
+    new_xml = ET.parse(physical / "kitchen.xml")
+    door = json.loads((target / "door.json").read_text())
+    for box in door["cabinet_bay"]:
+        path = f".//geom[@name='{box['name']}']"
+        before, after = base_xml.find(path), new_xml.find(path)
+        if before is None or after is None:
+            continue
+        dx = float(after.get("pos").split()[0]) - float(before.get("pos").split()[0])
+        box["position"][0] -= dx
+    (target / "door.json").write_text(json.dumps(door, indent=2) + "\n")
+
+
 def main(root):
     nominal = root / "d00-x+0-y+0-yaw+0-a94"
     shifted = root / "d00-x+3-y+0-yaw+0-a94"
@@ -39,7 +59,7 @@ def main(root):
         plant.write(target / "kitchen.xml", encoding="unicode")
 
 
-    for name in ("rebound", "occluder"):
+    for name in ("rebound", "occluder", "seal-0.5", "seal-1.5", "capture-2", "friction-1.5"):
         target = stage(root, f"close2-{name}", nominal, nominal)
         plant = ET.parse(target / "kitchen.xml")
         custom = plant.find("custom")
@@ -64,7 +84,8 @@ def main(root):
 
     for depth in (0, 2, 4):
         case = root / f"d{depth:02d}-x+0-y+0-yaw+0-a94"
-        stage(root, f"close2-nominal-{depth}", case, case)
+        target = stage(root, f"close2-nominal-{depth}", case, case)
+        measured_bay_registration(target, nominal, case)
 
 
 if __name__ == "__main__":
