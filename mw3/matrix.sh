@@ -16,7 +16,9 @@ case_run() {
         if (( code != 75 )) && ! complete "$1"; then
             (( ++failures < 3 )) || { echo "No action result for $1 after $failures attempts"; return 1; }
         fi
-        if ! complete "$1"; then sleep 5; fi
+        if ! complete "$1"; then
+            if [[ -e $WS13_PLANNER_WORK/$1.preempted ]]; then sleep 15; else sleep 5; fi
+        fi
     done
 }
 depth=-.005

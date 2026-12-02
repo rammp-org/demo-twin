@@ -21,7 +21,7 @@ available() {
     used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)
     (( used < 14336 )) && ! docker ps --format '{{.Names}}' | grep -Eq '^(ws13-planner-|mw3-planner$)'
 }
-for ((sample=0; sample<10; sample++)); do
+for ((sample=0; sample<4; sample++)); do
     available || exit 75
     sleep 1
 done
