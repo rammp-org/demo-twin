@@ -2,6 +2,9 @@
 # Start one isolated desktop planner for a single remote experiment.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
+if [[ $* == *run-case.sh* ]]; then
+    while [[ -e .sweep-paused ]]; do sleep 2; done
+fi
 exec 9>.close1-planner.lock
 flock -n 9 || { echo "A CLOSE1 planner is already starting, running or stopping"; exit 75; }
 config=$1

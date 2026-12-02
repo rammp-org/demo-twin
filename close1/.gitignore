@@ -2,3 +2,5 @@
 /desktop.*.log
 /sweep.local.log
 /.close1-planner.lock
+/.sweep-paused
+/.offline/

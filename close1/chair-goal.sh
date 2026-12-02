@@ -19,7 +19,9 @@ PY
 )
 docker exec sheppy-fridge bash -lc '
     source /opt/ros/humble/setup.bash
-    source /ws/install/setup.bash
+    for setup in /ros2_ws/install/setup.bash /module_ws/install/setup.bash /ws/install/setup.bash; do
+        if [[ -f $setup ]]; then source "$setup"; fi
+    done
     exec ros2 action send_goal --feedback /fridge/execute_action \
         rammp_orchestrator_interfaces/action/ExecuteAction "$1"
 ' _ "$payload"
