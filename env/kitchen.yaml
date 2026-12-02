@@ -50,7 +50,11 @@ chair:
   flange_from_bracelet_xyz_m: [0, 0, -0.061525]  # gen_1_5/curobo/arm_kinematics.json
   flange_from_bracelet_rpy_deg: [180, 0, 0]      # same
   tool_from_flange_xyz_m: [0, 0, 0.134]         # same
-  gripper_mount_in_bracelet_m: [0, 0, -0.082525] # bench v5/world.py, includes calibrated 14 mm sensor puck
+  # Chair /tf_static: the Robotiq chassis origin is 14 mm past the flange.
+  # The MuJoCo chassis (matching driver pivots at z=54.904 mm) is itself 3.8 mm
+  # past the model's base-mount body. Place that body at 61.525 + 14 - 3.8 mm
+  # along bracelet -Z, keeping the production tool and camera frames fixed.
+  gripper_mount_in_bracelet_m: [0, 0, -0.071725]
   puck_radius_m: 0.035            # bench proxy
   puck_length_m: 0.014            # deployed kinematics
   effort_nm: [39, 39, 39, 39, 9, 9, 9]  # bench v5/world.py, limits used by rehearsal
