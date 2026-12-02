@@ -12,7 +12,7 @@ def export(source, output):
               "ik_deg", "clear_deg", "joint_margin_deg", "limit", "band_deg",
               "face_closed_mm", "face_min_mm", "counter_min_mm", "case_min_mm",
               "fridge_case_min_mm", "shell_min_mm", "chair_min_mm"]
-    writer = csv.writer(output)
+    writer = csv.writer(output, lineterminator="\n")
     writer.writerow(fields)
     for row in json.loads(source.read_text()):
         clear = row.get("clear") or {}
