@@ -1,18 +1,57 @@
-# Microwave hook commissioning card
+# Microwave hook operator card
 
-**Hold powered testing.** The complete hook preflight refused in every tested case, including the 60° candidates. The closest checked candidate completed swing validation, then refused the 50 mm withdrawal. There is no vetted dry-and-powered goal pair for this station.
+## Park and set up
 
-## Setup to verify
+At the December 1 mount height of **623 mm**, aim for the front of the closed bar at **[0.850, 0.150, 0.2634] m** in `arm_mount`. Use **±10 mm in X and Y** around that target as the parking tolerance. The production dry plan passed at all nine 10 mm grid points covering that box. Square the chair to the door. In `arm_mount`, +X goes into the microwave, +Y is the chair's left, and +Z is up. Begin from the Gen1.5 fridge look posture with the jaws open.
 
-- The [hook profile](hook.yaml) starts with execution disabled. It belongs in a separate fridge-engine process with its own data volume and cabinet profile. The [twin bay file](mw1-bay.yaml) uses estimated microwave placement. Register the real counter and hinge before attempting a complete dry plan.
-- Start by measuring the **minimum rear gap behind the bar** at the intended height. Also measure bar depth, width and straight length, pivot depth and lateral position, and the lip and cabinet edges relative to the pivot. The modeled rear gap is 20.1 mm. The tested 8 mm bite left only **6.5 mm** to the face in some routes. Keep the centered bite for the next commissioning check.
-- At the December 1 inferred mount height, the best checked 60° stroke started with the bar front at **[0.850, 0.150, 0.2634] m** in arm_mount and the grasp **35 mm above** the bar middle. In that frame +X goes into the appliance, +Y points to the chair's left and +Z goes up. The test used speed 0.3, 5° tilt, 24° final lag, an 8° firm stroke, 0.02 light regrip and damping 1.5. Its withdrawal failed validation. The unapproved settings and exact simulation request are preserved with the [test results](follow-up-results.json).
-- With the cavity empty, check whether a person can unlatch it by pulling the bar alone. Measure breakaway force and the force at which the case first moves or lifts. Confirm the case remains stable before enabling an arm trial.
+Use the [shallow-bar hook profile](hook.yaml) in a separate fridge-engine process with the microwave's registered dimensions and cabinet bay. The profile uses a centred bite, 5° tilt, an 8° firm pull, 0.02 light squeeze, 1.5 pull damping and 12° end lag at a 60° target. The goal places the grasp **35 mm above the bar midpoint**. Its withdrawal and home are both checked before the first movement. The YAML starts with execution disabled.
 
-## Stop and recovery for a future cleared trial
+## Measure and check before a powered run
 
-Keep a hand on the stop. Watch the tips at the door face, the microwave feet, the counter lip and the elbow. After the firm stroke the door should have moved, the case should be still, and the jaws should loosen and re-close on the bar. Stop for case movement, uneven resistance, fingertip contact with the face, unexpected arm posture, loss of grip or a stalled arm.
+- With the door closed, tape the smallest gap **from the back of the bar to the door face** at the grasp height. The modeled gap is 20.1 mm. **Hold if the gap is under 15 mm** or the fingers would land on a bar mount. Use the measured bar thickness, face standoff and hinge registration to run the dry goal.
+- Confirm the microwave is bolted to the counter before applying any arm load. Hand-open the empty appliance by pulling the bar alone and measure the peak breakaway force with a spring scale in the arm's initial pull direction. **Hold for review if the latch needs 40 N or more**, binds, or needs a button. The 40 N commissioning ceiling comes from the high end of earlier fridge breakaway measurements. The microwave latch force is a separate measurement.
+- After completing the measurements, run the dry goal from the actual park. Require the stationary hook selection and `OPEN OK (dry run)` with the home preset configured. Monitor with a hand on the stop. Enable execution on the microwave process for the attended powered run.
 
-A preflight refusal leaves the arm where it is. A stop after the firm grasp can leave it holding the door. Stabilize the door and case before restoring control. The existing `release_only` recovery plans a checked exterior withdrawal from the stopped state. If it cannot plan from that state, keep the arm stopped for supervised release. Verify the hand is clear before requesting home.
+## Dry goal
 
-[Evaluation and bundle provenance](../REPORT_MW1.md)
+```json
+{
+  "engine_id": "fridge",
+  "action_id": "open",
+  "params_json": {
+    "execute": false,
+    "speed": 0.3,
+    "push_open": true,
+    "base_moves": false,
+    "profile": "hook",
+    "hook_fallback": false,
+    "grasp_offset_m": 0.035
+  }
+}
+```
+
+## Powered goal
+
+```json
+{
+  "engine_id": "fridge",
+  "action_id": "open",
+  "params_json": {
+    "execute": true,
+    "speed": 0.3,
+    "push_open": true,
+    "base_moves": false,
+    "profile": "hook",
+    "hook_fallback": false,
+    "grasp_offset_m": 0.035
+  }
+}
+```
+
+## Watch and recover
+
+The door should unlatch in the firm 8° stroke. The arm pauses while the jaws loosen and reclose, resumes to about 60°, releases and backs away before home. Watch the fingertips at the face, the counter lip, the case and the door's movement after release. Stop for fingertip contact, case movement, unexpected resistance or motion, loss of grip, or a stalled arm. The node also stops if residual opening force at the regrasp exceeds 13 N.
+
+A dry refusal leaves the arm in place. A stop after grasp can leave the hand holding the bar. Stabilize the situation before restoring control. Use the dry `release_only` request to check the exterior withdrawal from the stopped pose, then use its attended powered form if it plans and the door angle is known. If it refuses, keep the arm stopped for supervised release. Verify the hand and door are clear before requesting home.
+
+[Twin results and transfer bundle](../REPORT_MW2.md)

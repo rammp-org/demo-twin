@@ -25,6 +25,19 @@ def summarize(run):
             if span["name"] == "open_task/final_preflight":
                 result["goal_to_preflight_end_s"] = span["end_s"] - timing["start_s"]
                 break
+        logs = list(run.glob("data/runs/*/arm.npz"))
+        log_begin = next((span for span in timing.get("spans", [])
+                          if span["name"] == "debug_log_setup/debug_log_write"), None)
+        if len(logs) == 1 and log_begin is not None:
+            with np.load(logs[0]) as arm:
+                stamps, joints = arm["t"], arm["joints"]
+            if len(joints):
+                delta = (joints - joints[0] + np.pi) % (2 * np.pi) - np.pi
+                moved = np.flatnonzero(np.max(abs(delta), axis=1) >= np.radians(.1))
+                if moved.size:
+                    result["first_joint_motion_s"] = float(
+                        log_begin["start_s"] - timing["start_s"] + stamps[moved[0]]
+                    )
         for key in ("route", "final_angle_deg", "holding_handle"):
             if key in payload:
                 result[key] = payload[key]
