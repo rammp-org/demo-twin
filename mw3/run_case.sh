@@ -17,7 +17,7 @@ mkdir -p "$WS13_PLANNER_WORK"
 exec 9>"$WS13_PLANNER_WORK/campaign.lock"
 flock -n 9 || exit 75
 priority_planner() {
-    docker ps --format '{{.Names}}' | awk '$0 != "mw3-planner" && /(^|-)planner(-|$)/ {found=1} END {exit !found}'
+    docker ps --filter 'name=^/ws13-planner-' --format '{{.Names}}' | awk 'NF {found=1} END {exit !found}'
 }
 available() {
     local used
