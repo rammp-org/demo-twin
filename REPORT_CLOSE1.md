@@ -1,6 +1,6 @@
 # WS13 CLOSE1 · Fridge close from the post-hook park
 
-The parked outer-face push on `db50559` shut the twin from 94° at tonight's nominal park. The door settled at 0° after withdrawal, the arm returned to the starting home joints, and physical contact was confined to the slab. The speed-0.3 verified close took 39.1 s including planning and depth confirmation. Real closing force, hinge friction, cabinet placement and seal engagement remain unvalidated.
+The parked outer-face push on `db50559` shut the twin from 94° at tonight's nominal park at all three cabinet setbacks. Across the complete sweep, **222 of 243 cases seated at 0° and verified closure**. The remaining 21 refused before motion. Every case ended at home, with zero arm contacts outside the door slab. Nominal closes took 37.3–39.1 s including planning and depth confirmation, above the 30 s aim. Real closing force, hinge friction, cabinet placement and seal engagement remain unvalidated.
 
 The existing close returned success at both parks with the door still open. It left the arm at the push retreat pose.
 
@@ -35,7 +35,29 @@ Three archived pre-open scene views from chair run 126 produced two usable views
 
 Static rendered twin depth also passed at 0° and was rejected at 2.5°, 4°, 49° and 51°. At 49° and 51° the expected closed face lacked depth coverage. At 4° the fit measured +4.00° and a 32 mm free-edge offset.
 
-The dry action checks the same path, including return, without moving. [Operator card](close1/CARD.md)
+The exact dry goal checked the same path, with two joint plans and three blend requests in 3.73 s. It returned `executed:false`. The door stayed at 94° throughout the trace, and the arm stayed at home. See `run.HW0v4uJS`. [Operator card](close1/CARD.md)
+
+## Complete robustness sweep
+
+All 243 powered cases ran on `db50559`. The physical door started at 80°, 94° or 100° with the arm at home and empty jaws. Each angle and setback used the full 27-park grid across arm-mount handle x and y offsets of −3, 0 and +3 cm and inward yaw offsets of −3°, 0° and +3°. The planner started from the saved Hook geometry re-registered to each park and retained the 40 mm directed cab3 envelope throughout. The twin varied the physical door-face setback behind the cabinet strips by 0, 2 or 4 cm.
+
+Seated means the final two seconds of the measured MuJoCo trace stayed within 0.25° of closed. Home means every measured joint finished within 1° of the home preset. Passing also requires successful scene-depth verification and no measured arm contact except with the outer slab. Contact was checked over the cyclic trace. [All 243 case outcomes](close1/sweep.csv)
+
+| Setback (cm) | Start angle (deg) | Cases | Seated | Home | Unexpected arm contact | Passed | Refused before motion |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 80 | 27 | 27 | 27 | 0 | 27 | 0 |
+| 0 | 94 | 27 | 26 | 27 | 0 | 26 | 1 |
+| 0 | 100 | 27 | 21 | 27 | 0 | 21 | 6 |
+| 2 | 80 | 27 | 27 | 27 | 0 | 27 | 0 |
+| 2 | 94 | 27 | 26 | 27 | 0 | 26 | 1 |
+| 2 | 100 | 27 | 21 | 27 | 0 | 21 | 6 |
+| 4 | 80 | 27 | 27 | 27 | 0 | 27 | 0 |
+| 4 | 94 | 27 | 26 | 27 | 0 | 26 | 1 |
+| 4 | 100 | 27 | 21 | 27 | 0 | 21 | 6 |
+
+The same seven angle-and-park combinations refused at each setback. The 94° refusal combined +3 cm x, +3 cm y and −3° yaw. The six 100° refusals clustered at negative yaw and positive y. Across all 21 refusals, 15 exhausted approach plans and six failed cuRobo validation of the press. These are planner refusals. The plant confirmed home and zero unexpected arm contact in all 21. A separate static check at the 4 cm setback detected the door trim touching the left stile from 98.5° to 100°. That contact was between the appliance and bay.
+
+Verified runs took 30.24–52.00 s wall time, with a 36.40 s median. All 222 settled to less than 0.001° from closed and returned within 0.001° of home. At the unshifted 94° park, the 0, 2 and 4 cm cases finished in 39.07, 38.72 and 37.32 s.
 
 ## Hook Open round-trip boundary
 

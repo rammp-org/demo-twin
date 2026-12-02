@@ -2,7 +2,7 @@
 
 Use the CLOSE1 bundle on top of chair build `6e1567b`. The candidate pushes the door's outer face with an open, empty hand and returns to the measured starting joints. Begin at the **home preset after a completed Hook Open**, with the chair still on tonight's park and the door steady at 90–95°. The action uses the door and bay geometry saved by that open.
 
-On the twin at tonight's nominal park, powered close seated the model door at 0°, returned to home and independently verified closure with scene depth. Contact was confined to the outer slab. The real seal, friction and placement still need an attended check. [CLOSE1 report](../REPORT_CLOSE1.md)
+On the twin at tonight's nominal park, all three setback cases seated the model door at 0°, returned to home and verified closure with scene depth in 37–39 s. Contact was confined to the outer slab. The sweep also found planner refusals at some shifted parks, especially at 100° open. The real seal, friction and placement still need an attended check. [CLOSE1 report](../REPORT_CLOSE1.md)
 
 ## Preparation
 
