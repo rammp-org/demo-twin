@@ -16,6 +16,15 @@ def summarize(run):
     result = json.loads(result_file.read_text()) if result_file.exists() else {}
     if result.get("payload_json"):
         payload = json.loads(result.pop("payload_json"))
+        timing = payload.get("timing", {})
+        for span in timing.get("spans", []):
+            if span["name"].endswith("/arm_motion:approach"):
+                result["first_motion_command_s"] = span["start_s"] - timing["start_s"]
+                break
+        for span in timing.get("spans", []):
+            if span["name"] == "open_task/final_preflight":
+                result["goal_to_preflight_end_s"] = span["end_s"] - timing["start_s"]
+                break
         for key in ("route", "final_angle_deg", "holding_handle"):
             if key in payload:
                 result[key] = payload[key]

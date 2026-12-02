@@ -26,8 +26,8 @@
     open_hook_tilt_deg: 5
     open_hook_lineup_m: 0.08
     open_hook_firm_deg: 8.0
-    open_hook_target_deg: 75.0
-    open_hook_lags_deg: [46.0]
+    open_hook_target_deg: 60.0
+    open_hook_lags_deg: [12.0]
     open_hook_force: 0.02
     open_hook_relax_force_n: 13.0
     open_hook_preflight_s: 45.0
@@ -41,3 +41,5 @@
     record_bag: false
     base_max_distance: 0.0
     docking_enabled: false
+    open_hook_face_clearance_m: 0.005
+    open_hook_home_joints: [0.4711, -2.0048, 3.1208, -2.1846, 0.0614, -1.1793, 1.2785]

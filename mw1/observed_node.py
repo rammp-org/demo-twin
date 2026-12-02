@@ -40,6 +40,26 @@ if __name__ == "__main__":
         # advice probes hypothetical neighbouring parks without moving.
         shared._placement_advice = lambda *_: ""
     else:
-        from fridge import node
+        from fridge import node, open_door
+
+        preflight = open_door._hook_preflight
+
+        def capture(*args, **kwargs):
+            plan = preflight(*args, **kwargs)
+            if plan and plan["after"].home is not None:
+                stages = [("approach", plan["approach"]), ("firm", plan["swing"])]
+                if "light_swing" in plan:
+                    stages.append(("light", plan["light_swing"]))
+                stages.extend((("withdraw", plan["after"].motion), ("home", plan["after"].home)))
+                report = {
+                    "door": plan["door"],
+                    "target_deg": plan["swing_deg"],
+                    "stages": {name: dict(q=motion.joined.q, t=motion.joined.t) for name, motion in stages},
+                }
+                file = Path("/run-ws13/checked-hook.json")
+                file.write_text(json.dumps(report, default=lambda arr: np.asarray(arr).tolist()))
+            return plan
+
+        open_door._hook_preflight = capture
 
     node.main()

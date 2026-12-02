@@ -48,6 +48,17 @@ def prepare(source, output, x, y, depth, target, lag, tilt):
     node = root.find(".//body[@name='chair']")
     node.set("pos", " ".join(map(str, park)))
     node.set("quat", "0 0 0 1")
+    # Match the Dec 1 Gen1.5 survey used by the deployed planner. The old
+    # scan_05 box extended 72 mm too far towards the arm and intersected home.
+    scan = node.find("geom[@name='chair_seat_scan_05']")
+    if scan is not None:
+        scan.set("name", "chair_seat_measured_armrest")
+        scan.set("pos", "-0.327 -0.0075 0.333")
+        scan.set("size", "0.185 0.0525 0.015")
+        bracket = ET.SubElement(node, "geom", scan.attrib)
+        bracket.set("name", "chair_seat_armrest_bracket")
+        bracket.set("pos", "-0.377 -0.0075 0.274")
+        bracket.set("size", "0.135 0.0525 0.044")
     for asset in root.findall("asset/*"):
         if "file" in asset.attrib:
             asset.set("file", str((source.parent / asset.get("file")).resolve()))

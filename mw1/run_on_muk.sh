@@ -25,7 +25,7 @@ from pathlib import Path
 import sys
 
 file, station, height, route = sys.argv[1:]
-params = dict(execute=True, speed=.3, push_open=route != "control-pull", base_moves=False)
+params = dict(execute=route != "hook-dry", speed=.3, push_open=route != "control-pull", base_moves=False)
 if station == "fridge":
     params.update(profile="hook", hook_fallback=False, grasp_offset_m=float(height))
 Path(file).write_text(json.dumps(dict(engine_id=station, action_id="open", params_json=params)))

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Run one case from the desktop, with a separate GPU peer and a fresh graph.
 set -euo pipefail
-(( $# >= 9 && $# <= 11 )) || { echo "usage: $0 CONFIG CASE X Y DEPTH_M HEIGHT_M hook|control|control-pull TARGET_DEG LAG_DEG [nominal|today [TILT_DEG]]" >&2; exit 2; }
+(( $# >= 9 && $# <= 11 )) || { echo "usage: $0 CONFIG CASE X Y DEPTH_M HEIGHT_M hook|hook-dry|control|control-pull TARGET_DEG LAG_DEG [nominal|today [TILT_DEG]]" >&2; exit 2; }
 config=$(realpath "$1")
 label=$2
 [[ $label =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 # The next values go into the remote shell command.
 for value in "$3" "$4" "$5" "$6" "$8" "$9"; do [[ $value =~ ^-?[0-9]*\.?[0-9]+$ ]] || exit 2; done
-[[ $7 == hook || $7 == control || $7 == control-pull ]] || exit 2
+[[ $7 == hook || $7 == hook-dry || $7 == control || $7 == control-pull ]] || exit 2
 model_variant=${10:-nominal}
 [[ $model_variant == nominal || $model_variant == today ]] || exit 2
 tilt=${11:-5}
