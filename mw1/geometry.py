@@ -156,6 +156,12 @@ def run(path, depths, heights, lag, target, guard, xmin, xmax, ymin, ymax, step,
                     row["angle"] if row["angle"] is not None else -1, clearance)
 
         best = max(outcomes, key=score)
+        if include_path and best["q0"] is not None:
+            data.qpos[hinge_q] = 0.
+            for shift in (.08, .12, .16):
+                q_lineup, why = solve(tool_at + [shift, 0., 0.], initial_rot, best["q0"])
+                if q_lineup is not None:
+                    best.setdefault("lineups", {})[shift] = dict(joints=q_lineup.tolist(), clear=clearances())
         rows.append(dict(park=[round(float(v), 4) for v in (x, y, front[2] - park_z)],
                          depth=depth, height=height, **best))
     return rows

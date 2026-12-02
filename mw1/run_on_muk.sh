@@ -12,6 +12,9 @@ if [[ $6 == control* ]]; then
 fi
 export WS13_ACTION_ENDPOINT="/$station/execute_action"
 export WS13_KITCHEN="$WS13_MICROWAVE_CASE/kitchen.xml"
+if [[ -r $WS13_MICROWAVE_CASE/start.json ]]; then
+    export WS13_START_STATE="$WS13_MICROWAVE_CASE/start.json"
+fi
 taskset -c 32-47 nice -n 15 ws13-sim/env/python.sh ws13-sim/mw1/prepare.py \
     "$WS13_WORK/build/kitchen.xml" "$WS13_MICROWAVE_CASE" --x "$2" --y "$3" --depth "$4" --target "$7" --lag "$8"
 python3 - "$WS13_MICROWAVE_CASE/goal.json" "$station" "$5" "$6" <<'PY'

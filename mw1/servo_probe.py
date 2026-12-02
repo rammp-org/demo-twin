@@ -49,7 +49,7 @@ def trial(model, work, poses, light_target, light_force, variant):
                 1 for c in plant.data.contact
                 if c.dist <= 0 and set(c.geom) & bar and set(c.geom) & plant.pads
             )
-            rows.append([lab, angle, measured, closure, pad_contacts])
+            rows.append([lab, angle, measured, closure, pad_contacts, float(plant.data.time)])
             for contact in plant.data.contact:
                 pair = set(contact.geom)
                 if contact.dist > 0 or not pair & groups["arm"]:
@@ -79,7 +79,7 @@ def trial(model, work, poses, light_target, light_force, variant):
         if outcome[label] != "finished stage":
             break
     np.savez(work / f"servo-probe-{variant}-{light_target:.2f}-{light_force:.2f}.npz", values=np.asarray([row[1:] for row in rows], dtype=float),
-             phase=np.asarray([row[0] for row in rows]), columns=["target_deg", "hinge_deg", "closure", "pad_contacts"])
+             phase=np.asarray([row[0] for row in rows]), columns=["target_deg", "hinge_deg", "closure", "pad_contacts", "sim_time_s"])
     return dict(stages=outcome, unexpected_contacts=collisions,
                 stage_ends={name: next(row[1:] for row in rows[::-1] if row[0] == name) for name in outcome},
                 final=rows[-1],

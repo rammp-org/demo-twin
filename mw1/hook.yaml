@@ -22,7 +22,7 @@
     cabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml
     cabinet_inflation_m: 0.0
     open_hook_round_bar_diameter_m: 0.018
-    open_grasp_deeper_m: 0.008
+    open_grasp_deeper_m: 0.0
     open_hook_tilt_deg: 5
     open_hook_lineup_m: 0.08
     open_hook_firm_deg: 8.0

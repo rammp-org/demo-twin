@@ -5,22 +5,22 @@
  import struct
  import time
 -import xml.etree.ElementTree as ET
- 
+
  import mujoco as mj
  import numpy as np
 -from scipy.spatial.transform import Rotation
- 
+
 -from cameras import BODY_R_OPTICAL, HEIGHT, INTRINSICS, MOUNTS, WIDTH
  from gripper import Gripper
 -from world import CONTINUOUS, quat, scene_xml, vector
 +from state import apply
 +
 +CONTINUOUS = [0, 2, 4, 6]
- 
+
  COMMAND = struct.Struct("<37d")
  FEEDBACK = struct.Struct("<34d")
 @@ -35,25 +34,8 @@
- 
+
  class Device:
      def __init__(self, arm, episode, controls):
 -        root = ET.fromstring(scene_xml(arm, episode))
@@ -90,7 +90,7 @@
 +            struct.pack_into("<Q", self.snapshot, 0, 2 * (self.frame + 1))
          if self.started is None:
              self.started = time.monotonic()
- 
+
 @@ -204,9 +185,9 @@
          mj.mj_kinematics(self.model, self.data)
          # Measure actual terminal clearance from collision geometry, independently
