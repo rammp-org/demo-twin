@@ -39,9 +39,15 @@ def measurements(case_dir, commit=None):
     failure = "" if status == "verified" or not failures else next(x for x in failures[-1] if x)
     with np.load(run / "hand.npz") as hand, np.load(run / "trace.npz") as plant:
         force = np.linalg.norm(hand["contact_n"], axis=1)
-        near_stop = np.abs(plant["trace"][:, 32]) <= .25
+        samples = plant["trace"]
+        near_stop = np.abs(samples[:, 32]) <= .25
         peak = float(force.max())
         stop_peak = float(force[near_stop].max()) if near_stop.any() else None
+        stop_arrival_peak = None
+        if near_stop.any():
+            first = samples[np.argmax(near_stop), 0]
+            arriving = near_stop & (samples[:, 0] <= first + .5)
+            stop_arrival_peak = float(force[arriving].max())
     contacts = result["arm_contacts"]
     return {
         "after": status,
@@ -52,6 +58,7 @@ def measurements(case_dir, commit=None):
         "final_angle_deg": float(result["final_angle_deg"]),
         "peak_force_n": peak,
         "peak_within_quarter_deg_n": stop_peak,
+        "peak_at_first_stop_arrival_n": stop_arrival_peak,
         "contacts": ", ".join(contacts),
         "run": run.name,
     }
@@ -70,7 +77,8 @@ def compare(cases, baseline, output, commit=None):
             **measurements(cases / f"close3-grid-{row['case']}", commit),
         })
     fields = (*CASE_COLUMNS, "close2", "after", "reason", "seated", "home", "unexpected_contact",
-              "final_angle_deg", "peak_force_n", "peak_within_quarter_deg_n", "contacts", "run")
+              "final_angle_deg", "peak_force_n", "peak_within_quarter_deg_n",
+              "peak_at_first_stop_arrival_n", "contacts", "run")
     with output.open("w", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=fields)
         writer.writeheader()

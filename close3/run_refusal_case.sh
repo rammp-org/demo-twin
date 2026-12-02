@@ -33,9 +33,11 @@ status=0
 docker exec "ws13-stack-${run##*.}" bash /stack/container.sh goal || status=$?
 finish=$(date +%s.%N)
 python3 -c 'import sys; print(float(sys.argv[2]) - float(sys.argv[1]))' "$start" "$finish" >"$run/wall-s"
-sleep 3
 shutdown
 trap - EXIT
+# The common measurement reader counts planner requests. A CPU-only
+# refusal has none and the stack does not create this optional log.
+touch "$run/planner.log"
 nice -n 10 taskset -c 16-23 "$here/../env/python.sh" "$here/../close1/measure.py" "$run" >"$case_dir/metrics.tmp"
 mv "$case_dir/metrics.tmp" "$case_dir/metrics.json"
 exit "$status"
