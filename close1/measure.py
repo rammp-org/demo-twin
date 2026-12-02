@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 
 import mujoco as mj
@@ -44,7 +45,11 @@ def measure(run):
     home = np.degrees(np.abs((trace[-1, 4:11] - HOME + np.pi) % (2 * np.pi) - np.pi))
     result = run / "goal-result.json"
     last = trace[trace[:, 1] >= trace[-1, 1] - 2.0, 32]
+    wall_path = run / "wall-s"
+    planned = re.search(r"(\d+\.\d+) s planned motion", (run / "fridge.log").read_text())
     return dict(
+        wall_s=float(wall_path.read_text()) if wall_path.exists() else None,
+        planned_motion_s=float(planned.group(1)) if planned else None,
         action=json.loads(result.read_text()) if result.exists() else None,
         planner_calls=calls,
         trace_samples=len(trace),

@@ -68,7 +68,7 @@ if limit_mib:
 sys.argv[0] = "/bench/gpu_planner.py"
 runpy.run_path(sys.argv[0], run_name="__main__")
 PY
-nice -n 15 docker run --rm --name "$name" --network none --pull never --cpus 1 --memory 10g --gpus all \
+nice -n 15 docker run --rm --name "$name" --network none --pull never --cpus 1 --memory "${WS13_PLANNER_MEMORY:-10g}" --gpus all \
     --user "$(id -u):$(id -g)" -e HOME=/work/tmp -e TMPDIR=/work/tmp -e ROS_DOMAIN_ID=46 \
     -e XDG_CACHE_HOME=/work/cache -e CUDA_CACHE_PATH=/work/cache/nv -e PYTHONPATH=/core \
     -e "WS13_CUDA_ALLOCATOR_MIB=${WS13_CUDA_ALLOCATOR_MIB:-0}" -e PYTHONDONTWRITEBYTECODE=1 \

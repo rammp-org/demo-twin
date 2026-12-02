@@ -1,0 +1,14 @@
+{
+  "engine_id": "fridge",
+  "action_id": "open",
+  "params_json": {
+    "execute": true,
+    "profile": "hook",
+    "hook_fallback": false,
+    "push_open": true,
+    "grasp_offset_m": 0.02,
+    "speed": 0.7,
+    "drive_base": false,
+    "base_moves": false
+  }
+}

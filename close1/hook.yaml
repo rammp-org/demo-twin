@@ -1,0 +1,13 @@
+# Chair run 126. This overlay is used only in the isolated twin.
+open_hook_lags_deg: [65.0, 70.0, 60.0, 55.0, 45.0]
+open_hook_force: 0.02
+open_hook_firm_deg: 8.0
+open_hook_lineup_m: 0.08
+open_grasp_deeper_m: 0.02
+open_hook_home_preset: home
+open_hook_tilt_deg: 5
+open_pull_kq: [400.0, 400.0, 400.0, 400.0, 60.0, 60.0, 60.0]
+open_pull_zeta: 1.5
+start_joints_deg: [65.960047, -49.419902, -122.799752, -130.550152, 132.090263, 104.520107, 4.199781]
+pin_behind_face_m: 0.019
+hinge_along_door_m: 0.365

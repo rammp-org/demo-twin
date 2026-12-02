@@ -45,6 +45,8 @@ def main():
     fridge = params("fridge")
     measurements = yaml.safe_load((CHAIR / "measurements-20261130-tape-hinge.yaml").read_text())
     fridge.update(measurements["fridge"])
+    if settings := os.environ.get("WS13_FRIDGE_PARAMS_FILE"):
+        fridge.update(yaml.safe_load(Path(settings).read_text()))
     fridge.update(
         data_dir="/run-ws13/data", planner_world_dir="/run-ws13/worlds",
         use_orchestrator=args.mode in ("full", "remote-gpu"),
