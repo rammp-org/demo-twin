@@ -185,3 +185,108 @@ WS13_RECORDED_OBSERVATION=1 ws13-sim/bin/sim goal open-102 \
 WS13_RECORDED_OBSERVATION=1 WS13_CABINET_WORLD=1 ws13-sim/bin/sim goal open-102 \
   --build "$WS13_WORK/builds/tue4-sim4-cabinet" --planner desktop
 ```
+
+## Test a cabinet-aware build against both December 1 bays
+
+The cabinet-aware build accepts a handle-relative profile generated from
+the same [CAD bay](env/cad/bay.yaml) as the physical twin. Generate it once
+and supply the same file to every run. Use the
+[recorded observation patch](stack/recorded-look-sim.patch) on a scratch
+copy of the capability build to feed the measured handle and normal at
+the geometry boundary.
+
+```sh
+work="${WS13_WORK:-$HOME/ws13-sim-data}"
+mkdir -p "$work/sim5"
+ws13-sim/env/python.sh ws13-sim/env/cad/bay_geometry.py \
+  ws13-sim/env/cad/bay.yaml "$work/sim5/cabinet-bay.yaml" \
+  --inflation-faces 0 1 1 0 0 0 --push-settle-margin-deg 5
+export WS13_CABINET_BAY_FILE="$work/sim5/cabinet-bay.yaml"
+export WS13_CABINET_INFLATION_M=0.040
+export WS13_RECORDED_OBSERVATION=1
+```
+
+`WS13_CABINET_INFLATION_M` configures additional padding in the arm planner.
+The profile generator accepts `--inflation-faces` with six 0/1 entries
+for negative and positive depth, lateral and height. The December 1
+directed profile uses `0 1 1 0 0 0` and 0.040 m additional padding.
+It sets `--push-settle-margin-deg 5` to allow an initial 95° push when the
+door sweep and the arm path both pass. The file defaults to zero margin.
+A fresh grasp retry uses the standard target. See the
+[December 1 cabinet validation](REPORT_SIM5.md) for the measured
+bay comparisons, release offsets and scope of the observations.
+
+The [calibrated retry patch](stack/calibrated-retry-look-sim.patch)
+applies after the recorded observation patch. It injects the archived look
+on the first detection. Later detections can use a common correction in
+`WS13_LIVE_REFERENCE_BIAS_FILE`, a JSON vector subtracted from the fresh
+simulated fit. The correction is measured in the nominal twin before
+injection, and the same file is used across registrations. The capability
+holds the original cabinet pose during the retry.
+
+With the desktop peer running, pass `open-102` or `open-101` to `sim goal`
+with `--build` pointing to the staged cabinet-aware build. Select the
+physical bay with `WS13_BUILD_DIR`. The nominal December 1 build and the
+contact-aligned build both carry the nominal recorded observation.
+`WS13_PUSH_FIRST` accepts a JSON array for dry probes of a preferred
+placement. It also selects the existing same-placement release replan.
+
+[Physical clearance tool](accuracy/sim5/clearance.py) reads
+the powered plant's `trace.npz`, or a dry run's `stage_plan.npz` with
+`--planned`. Each input model supplies its own arm and cabinet transforms.
+Positive front-plane distance is toward the chair.
+
+[swing-offset-sim.patch](stack/swing-offset-sim.patch) is a scratch-build
+experiment for release replanning. Set `WS13_SWING_OFFSET_DEG=-2` or
+`WS13_SWING_OFFSET_DEG=2` to execute a freshly checked held pull at the
+offset angle. The preflight push remains checked from the original
+release angle, so the node's normal release check decides whether to
+replan.
+
+For the seeded comparison, set `WS13_GRASP_SEED_FILE` to a file containing
+the proven grasp candidate below. The node reads this as an early search
+candidate and still checks the entire route.
+
+```json
+{"grasp":"front","pitch":30,"lag":0,"standoff":0.12,"flip":false,"source":"plan","when":"2026-12-01"}
+```
+
+For a RAMMS replay bundle, pass the powered run's model directory and
+`trace.npz` to [ramms/prepare.py](ramms/prepare.py). The whole-scene
+capture uses the first trace sample for the still and resamples the arm,
+jaw and door state at the specified playback rate for the video.
+
+```sh
+ws13-sim/env/python.sh ws13-sim/ramms/prepare.py \
+  --build "$work/build-today" --trace "$run/trace.npz" \
+  --out "$work/sim5/render" --fps 15
+```
+
+
+## Replay the evening December 1 park
+
+`open-104` uses the source action, first joint state and mean reported
+look of archive `20261201_234423_open`. Stage the read-only recording as
+`$work/recordings/20261201_234423_open` before preparing the case.
+
+```sh
+run="$work/recordings/20261201_234423_open"
+r4="$work/sim5/r4"
+python3 ws13-sim/accuracy/sim5/prepare_r4.py "$run" "$r4"
+cp "$r4/open-104.json" "$work/replay1/cases/open-104.json"
+ws13-sim/env/python.sh ws13-sim/env/generate.py \
+  --arm-assets "$RAMMS_SOURCE/mujoco" --out "$r4/nominal" \
+  --look "$r4/observation.json"
+ws13-sim/env/python.sh ws13-sim/accuracy/sim5/fit_r4_pivot.py \
+  "$r4/nominal" "$run/console.log" "$r4/fitted-pivot"
+```
+
+Set `WS13_BUILD_DIR` to the fitted-pivot plant for the physical sensitivity
+test. With the cabinet-aware build and the directed cabinet profile at
+40 mm inflation and zero settling margin, run `sim goal open-104` with
+`WS13_RECORDED_OBSERVATION=1`. A live grasp retry, if needed, uses the same
+observation corrections as the earlier December tests.
+
+The finished December 1 captures show the accepted nominal R2 repeat.
+The video plays the physical trace at 15 fps. [Wide still](media/ramms-sim5-full.png) ·
+[Opening video](media/ramms-sim5-open.mp4) · [SIM5 report](REPORT_SIM5.md)
