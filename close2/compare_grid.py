@@ -27,6 +27,12 @@ def compare(cases, baseline, output):
         last_angle = measured["last_two_seconds_deg"]
         seated = max(abs(last_angle[0]), abs(last_angle[1])) <= .25
         home = measured["home_max_error_deg"] < 1.
+        joint_contact = {
+            f"2f85_{side}_{part} / door_slab"
+            for side in ("left", "right")
+            for part in ("coupler", "follower", "pad1", "pad2")
+        }
+        unexpected = any(pair not in joint_contact for pair in measured["arm_contacts"])
         action = measured.get("action") or {}
         ok = action.get("ros_status") == 4 and action.get("result_status") == 0
         seen.append({
@@ -37,6 +43,8 @@ def compare(cases, baseline, output):
             "reason": failure[-1] if failure else action.get("error_code") or "",
             "seated": seated,
             "home": home,
+            "unexpected_contact": unexpected,
+            "passed": ok and seated and home and not unexpected,
             "angle_end_deg": measured["final_angle_deg"],
             "contacts": ", ".join(measured["arm_contacts"]),
             "peak_hand_force_n": peak_n,
