@@ -1,0 +1,3431 @@
+{
+  "mw2-dry-grid-60-60-10": {
+    "park_arm_mount_m": [
+      0.6,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.f33sOCIp",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.783,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.5328852101229131,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.5588059425354,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-60-15": {
+    "park_arm_mount_m": [
+      0.6,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.zIMhWI1N",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.479,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.3420021529309452,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.206719398498535,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-60-20": {
+    "park_arm_mount_m": [
+      0.6,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.1dL2wfky",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.523,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.3813749309629202,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.996981143951416,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-60-25": {
+    "park_arm_mount_m": [
+      0.6,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.jYmXZtxL",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.12,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0140801589004695,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 49/52: J6 at 114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.510110378265381,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 49/52: J6 at 114 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-60-30": {
+    "park_arm_mount_m": [
+      0.6,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.oejgIIPM",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.431,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.26895078481175,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 45/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.224477767944336,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 45/52: J6 at 116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-60-35": {
+    "park_arm_mount_m": [
+      0.6,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.WRnJPgnZ",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.139,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9579358890186995,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 40/52: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.51585578918457,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 40/52: J6 at -115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-65-10": {
+    "park_arm_mount_m": [
+      0.65,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.RE8VF0Xp",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.453,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.3217834159731865,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.3659582138061523,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-65-15": {
+    "park_arm_mount_m": [
+      0.65,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.HzOrB2k0",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.493,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.3916056531015784,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.907144069671631,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-65-20": {
+    "park_arm_mount_m": [
+      0.65,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.OjU07j4o",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.619,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.5291385590098798,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.672736167907715,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-65-25": {
+    "park_arm_mount_m": [
+      0.65,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.OxCnnrkV",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.442,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.3554627660196275,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.4787774085998535,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: J6 at 116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-65-30": {
+    "park_arm_mount_m": [
+      0.65,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.557adSin",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.318,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.218794167973101,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.744826793670654,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: J6 at 115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-65-35": {
+    "park_arm_mount_m": [
+      0.65,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.oTM7whI1",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 4.806,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 4.545334758935496,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: J6 at -114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.299227237701416,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: J6 at -114 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-70-10": {
+    "park_arm_mount_m": [
+      0.7,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.aZtx0osD",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.299,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.1651377859525383,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.636622905731201,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-70-15": {
+    "park_arm_mount_m": [
+      0.7,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Vtr8Ll4C",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.413,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.3130439219530672,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.8714776039123535,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-70-20": {
+    "park_arm_mount_m": [
+      0.7,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.9x20KHtL",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.126,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.923974410165101,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.4 s planning, 20 world pushes (2.1 s), 8.9 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.630437850952148,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-70-25": {
+    "park_arm_mount_m": [
+      0.7,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.DxuUn9fE",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.51,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.3428762438707054,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at 117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.57379150390625,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at 117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-70-30": {
+    "park_arm_mount_m": [
+      0.7,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.BNALy6ZI",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.25,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0734776370227337,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: J6 at 117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.927961349487305,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: J6 at 117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-70-35": {
+    "park_arm_mount_m": [
+      0.7,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.RzWIlOQL",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.961,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.8397402549162507,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 42/52: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.375690460205078,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 42/52: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-75-10": {
+    "park_arm_mount_m": [
+      0.75,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.lc7w5FfA",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.348,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.251708006951958,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.440325975418091,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-60-75-15": {
+    "park_arm_mount_m": [
+      0.75,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.OXxWT7sM",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 10.123,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 10.003192950971425,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 5.2 s planning, 20 world pushes (2.1 s), 10.0 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 13.98581314086914,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-75-20": {
+    "park_arm_mount_m": [
+      0.75,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.c3Scgl1f",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.924,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 9.654821302974597,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.8 s planning, 20 world pushes (2.1 s), 9.6 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 11.225095748901367,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-75-25": {
+    "park_arm_mount_m": [
+      0.75,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.38alFJuR",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 5.081,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 4.823302050121129,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 8.867077827453613,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at -116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-75-30": {
+    "park_arm_mount_m": [
+      0.75,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.cW6jYoeK",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.979,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.855404095025733,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.76276969909668,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: J6 at 116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-75-35": {
+    "park_arm_mount_m": [
+      0.75,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.ncxXQq0J",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.138,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9034934279043227,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 42/52: local IK did not converge (0.7 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.4657511711120605,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 42/52: local IK did not converge (0.7 mm, 0.0 deg off)"
+  },
+  "mw2-dry-grid-60-80-10": {
+    "park_arm_mount_m": [
+      0.8,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.HZRMuFle",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 8.535,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.406635315157473,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.3 s planning, 20 world pushes (1.9 s), 8.4 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 12.87467098236084,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-80-15": {
+    "park_arm_mount_m": [
+      0.8,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.jZxZXJcV",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.63,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 9.409157183021307,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.9 s planning, 20 world pushes (2.1 s), 9.4 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.589216232299805,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-80-20": {
+    "park_arm_mount_m": [
+      0.8,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.8UpDd4EU",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.447,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 9.211457163793966,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.7 s planning, 20 world pushes (2.2 s), 9.2 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 11.24471664428711,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-80-25": {
+    "park_arm_mount_m": [
+      0.8,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.00JzcLmi",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.337,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.177324970951304,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at -118 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.936506271362305,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at -118 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-60-80-30": {
+    "park_arm_mount_m": [
+      0.8,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.KOM7BIe1",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.081,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9662099860142916,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: a joint jumps 8 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.7637200355529785,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: a joint jumps 8 deg"
+  },
+  "mw2-dry-grid-60-80-35": {
+    "park_arm_mount_m": [
+      0.8,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Aphtdd90",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.559,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.4883996481075883,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: local IK did not converge (2.0 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.9801177978515625,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: local IK did not converge (2.0 mm, 0.0 deg off)"
+  },
+  "mw2-dry-grid-60-85-10": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.1Jm7bmLV",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.743,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 9.536902777850628,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.8 s planning, 20 world pushes (2.0 s), 9.5 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 11.117900848388672,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-85-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Q03vRt0u",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 11.881,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 11.752131914021447,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 6.2 s planning, 20 world pushes (2.7 s), 11.7 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 13.611662864685059,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-85-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.V7YUgdmm",
+    "checked_preflight": true,
+    "result": {
+      "action_wall_s": 9.578,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 9.450302244862542,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.8 s planning, 20 world pushes (2.1 s), 9.4 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.965164184570312,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    }
+  },
+  "mw2-dry-grid-60-85-25": {
+    "park_arm_mount_m": [
+      0.85,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.I79ycYaO",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.253,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.096286815125495,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: local IK did not converge (1.2 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.974864482879639,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: local IK did not converge (1.2 mm, 0.0 deg off)"
+  },
+  "mw2-dry-grid-60-85-30": {
+    "park_arm_mount_m": [
+      0.85,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Xmm1DEJv",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 4.428,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 4.30231817997992,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 45/52: a joint jumps 13 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.930202007293701,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 45/52: a joint jumps 13 deg"
+  },
+  "mw2-dry-grid-60-85-35": {
+    "park_arm_mount_m": [
+      0.85,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Rl9pK2Uf",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.337,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.2235258030705154,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 39/52: a joint jumps 12 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.332749366760254,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 60 deg: point 39/52: a joint jumps 12 deg"
+  },
+  "mw2-dry-grid-75-60-10": {
+    "park_arm_mount_m": [
+      0.6,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.tspiHmvl",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.822,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.7207381289917976,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.3328258991241455,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-60-15": {
+    "park_arm_mount_m": [
+      0.6,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.INPJ7XCa",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.413,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.17027648515068,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.7575156688690186,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-60-20": {
+    "park_arm_mount_m": [
+      0.6,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.9o2ksIga",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.948,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.8131410169880837,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.140838146209717,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-60-25": {
+    "park_arm_mount_m": [
+      0.6,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.WEgaFGym",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.703,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.461088457144797,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 49/68: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.140433311462402,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 49/68: J6 at 116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-60-30": {
+    "park_arm_mount_m": [
+      0.6,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.nGj6p5YY",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.544,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.3626706399954855,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 44/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.9895148277282715,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 44/68: J6 at 115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-60-35": {
+    "park_arm_mount_m": [
+      0.6,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.BCmuUSB4",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.306,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.186657808953896,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 40/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.736757755279541,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 40/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-65-10": {
+    "park_arm_mount_m": [
+      0.65,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.mOwaE1gw",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.888,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.5433152890764177,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.2731592655181885,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-65-15": {
+    "park_arm_mount_m": [
+      0.65,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.gZKnceuz",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.578,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.4818976621609181,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.359675407409668,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-65-20": {
+    "park_arm_mount_m": [
+      0.65,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.rpze1lSf",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.598,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.490426535019651,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.8482954502105713,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-65-25": {
+    "park_arm_mount_m": [
+      0.65,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.4kUi1tva",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.152,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0326889660209417,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 50/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.916848659515381,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 50/68: J6 at 115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-65-30": {
+    "park_arm_mount_m": [
+      0.65,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.BBlgqmxJ",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 4.174,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.3307318629231304,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 45/68: J6 at 114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.700407981872559,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 45/68: J6 at 114 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-65-35": {
+    "park_arm_mount_m": [
+      0.65,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.uooKw5nt",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.186,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.062340271193534,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.640519142150879,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-70-10": {
+    "park_arm_mount_m": [
+      0.7,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.xRviO4w6",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.987,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.8847629770170897,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.4802119731903076,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-70-15": {
+    "park_arm_mount_m": [
+      0.7,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.ORFbKVWg",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.665,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.5718053639866412,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.2624266147613525,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-70-20": {
+    "park_arm_mount_m": [
+      0.7,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.Osdc2ZQ3",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.457,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.299402204109356,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.73872709274292,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-70-25": {
+    "park_arm_mount_m": [
+      0.7,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.UcroYgpu",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.379,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.262442128965631,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.897954940795898,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at 116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-70-30": {
+    "park_arm_mount_m": [
+      0.7,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.SprRBklw",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.043,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.83849831786938,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.337848663330078,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: J6 at 115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-70-35": {
+    "park_arm_mount_m": [
+      0.7,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.vnlShzrm",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.856,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.7541889620479196,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.382482051849365,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at -115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-75-10": {
+    "park_arm_mount_m": [
+      0.75,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.IdQmLIEh",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 1.696,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.6130882820580155,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.220492362976074,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)"
+  },
+  "mw2-dry-grid-75-75-15": {
+    "park_arm_mount_m": [
+      0.75,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.U7yK22I6",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.071,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9692754549905658,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 61/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.556826591491699,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 61/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-75-20": {
+    "park_arm_mount_m": [
+      0.75,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.kd0LIpsA",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.237,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.016241115052253,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.732752323150635,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-75-25": {
+    "park_arm_mount_m": [
+      0.75,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.qpzjM6TB",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.098,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.86158231087029,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.876158714294434,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at -115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-75-30": {
+    "park_arm_mount_m": [
+      0.75,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.OORGh9M9",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.285,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0679022630210966,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.757368564605713,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: J6 at 115 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-75-35": {
+    "park_arm_mount_m": [
+      0.75,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.LRjh5LPP",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.468,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.29702840000391,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at 117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.226624488830566,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at 117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-80-10": {
+    "park_arm_mount_m": [
+      0.8,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.bcTaE05K",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.899,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.779398742830381,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 65/68: J6 at -114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.123775005340576,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 65/68: J6 at -114 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-80-15": {
+    "park_arm_mount_m": [
+      0.8,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.FNYOx8XT",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.859,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.769310667878017,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 61/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.306142330169678,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 61/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-80-20": {
+    "park_arm_mount_m": [
+      0.8,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.1UBGmV43",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.964,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.8755840689409524,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.262379169464111,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-80-25": {
+    "park_arm_mount_m": [
+      0.8,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.MiBnKJXa",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 4.368,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.177709272131324,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.508504867553711,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-80-30": {
+    "park_arm_mount_m": [
+      0.8,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.tpERfBUn",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.074,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9759409870021045,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: local IK did not converge (0.9 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.536312580108643,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 46/68: local IK did not converge (0.9 mm, 0.0 deg off)"
+  },
+  "mw2-dry-grid-75-80-35": {
+    "park_arm_mount_m": [
+      0.8,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.BXc7KWSz",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.302,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.1389001209754497,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 40/68: local IK did not converge (0.2 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.837333679199219,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 40/68: local IK did not converge (0.2 mm, 0.0 deg off)"
+  },
+  "mw2-dry-grid-75-85-10": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.lHPPlGhB",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.173,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0648319269530475,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 65/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.948054790496826,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 65/68: J6 at -117 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-85-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.15,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.DUb9Ils9",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.27,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0637362787965685,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 60/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.65909481048584,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 60/68: J6 at -116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-85-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.2,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.cZZIzcS7",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.275,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.099442905979231,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 55/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.7798919677734375,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 55/68: J6 at -116 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-85-25": {
+    "park_arm_mount_m": [
+      0.85,
+      0.25,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.w533EzbP",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.98,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.870006397832185,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 50/68: J6 at -119 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.467203617095947,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 50/68: J6 at -119 deg, within 6 deg of its limit"
+  },
+  "mw2-dry-grid-75-85-30": {
+    "park_arm_mount_m": [
+      0.85,
+      0.3,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.ErCUZNQ3",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 3.226,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0352386177983135,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 44/68: a joint jumps 11 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.059553623199463,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 44/68: a joint jumps 11 deg"
+  },
+  "mw2-dry-grid-75-85-35": {
+    "park_arm_mount_m": [
+      0.85,
+      0.35,
+      0.2634
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": 0.0,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "execute": false,
+    "run_path": "/home/swapnil/ws13-sim-data-mw/run.fZsd8DVA",
+    "checked_preflight": false,
+    "result": {
+      "action_wall_s": 2.914,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.5907803140580654,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 38/68: a joint jumps 10 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.317863941192627,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633660688996315,
+        "final": 0.0034633660688996315
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "first_refusal": "  hook lag 12\u00b0 declined: swing to 75 deg: point 38/68: a joint jumps 10 deg"
+  }
+}
