@@ -16,10 +16,14 @@ unset SSH_AUTH_SOCK
 mkdir -p "$WS13_PLANNER_WORK"
 exec 9>"$WS13_PLANNER_WORK/campaign.lock"
 flock -n 9 || exit 75
+priority_planner() {
+    docker ps --format '{{.Names}}' | awk '$0 != "mw3-planner" && /(^|-)planner(-|$)/ {found=1} END {exit !found}'
+}
 available() {
     local used
     used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)
-    (( used < 14336 )) && ! docker ps --format '{{.Names}}' | grep -Eq '^(ws13-planner-|mw3-planner$)'
+    (( used < 14336 )) && ! priority_planner &&
+        [[ -z $(docker ps --filter 'name=^/mw3-planner$' --format '{{.Names}}') ]]
 }
 for ((sample=0; sample<4; sample++)); do
     available || exit 75
@@ -56,7 +60,7 @@ peer=$!
         rows=$(nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits)
         alloc=$(awk -F, -v pid="$own" '$1 == pid {print $2+0}' <<<"$rows")
         printf '%s %s\n' "$used" "${alloc:-0}"
-        if (( used >= 14336 || ${alloc:-0} >= 5700 )) || docker ps --format '{{.Names}}' | grep -q '^ws13-planner-'; then
+        if (( used >= 14336 || ${alloc:-0} >= 5700 )) || priority_planner; then
             touch "$preempt"
             kill -TERM "$peer" 2>/dev/null || true
             exit 75
