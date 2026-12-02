@@ -1,0 +1,4961 @@
+{
+  "mw3-grid-60-60-10": {
+    "park_arm_mount_m": [
+      0.6,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.E9m6lINk",
+    "result": {
+      "action_wall_s": 1.408,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.2778818679507822,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.7640018463134766,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-60-15": {
+    "park_arm_mount_m": [
+      0.6,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.HS1LEBAy",
+    "result": {
+      "action_wall_s": 1.353,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.172402567928657,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.347679376602173,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-60-20": {
+    "park_arm_mount_m": [
+      0.6,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.364kPfdF",
+    "result": {
+      "action_wall_s": 1.556,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.4667432650458068,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.3160719871521,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-60-25": {
+    "park_arm_mount_m": [
+      0.6,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.PFNzoSlZ",
+    "result": {
+      "action_wall_s": 2.85,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6751160039566457,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: J6 at 117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.154773712158203,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-60-30": {
+    "park_arm_mount_m": [
+      0.6,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.9nIqdxK5",
+    "result": {
+      "action_wall_s": 2.583,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.4972846650052816,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.079197406768799,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-60-35": {
+    "park_arm_mount_m": [
+      0.6,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.HxWuzoPM",
+    "result": {
+      "action_wall_s": 2.849,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.661459635011852,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: J6 at -114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.079920291900635,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-10": {
+    "park_arm_mount_m": [
+      0.65,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.XiMCvd6i",
+    "result": {
+      "action_wall_s": 1.203,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.1251457768958062,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.770750999450684,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-15": {
+    "park_arm_mount_m": [
+      0.65,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.4Vhn8Znw",
+    "result": {
+      "action_wall_s": 3.178,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.0461853169836104,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.69874906539917,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-20": {
+    "park_arm_mount_m": [
+      0.65,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.Lo1ZpWUE",
+    "result": {
+      "action_wall_s": 2.159,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.8691848488524556,
+      "stages": [
+        "  hook approach declined: straight in to the handle: point 1/8: J4 at 143 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.9958431720733643,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-25": {
+    "park_arm_mount_m": [
+      0.65,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.SDUb9egD",
+    "result": {
+      "action_wall_s": 3.855,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.7179868340026587,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 52/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.112010955810547,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-30": {
+    "park_arm_mount_m": [
+      0.65,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.LEXDJd4A",
+    "result": {
+      "action_wall_s": 2.906,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.722278785891831,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.119948863983154,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-65-35": {
+    "park_arm_mount_m": [
+      0.65,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.weYJiWKz",
+    "result": {
+      "action_wall_s": 2.756,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.636895375093445,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 42/52: J6 at -114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.021288871765137,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-10": {
+    "park_arm_mount_m": [
+      0.7,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.rBWS4R7Z",
+    "result": {
+      "action_wall_s": 1.31,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.2302067750133574,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.331735134124756,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-15": {
+    "park_arm_mount_m": [
+      0.7,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.sWJKsrb8",
+    "result": {
+      "action_wall_s": 1.255,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.1747505660168827,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.696763515472412,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-20": {
+    "park_arm_mount_m": [
+      0.7,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.X6bc165k",
+    "result": {
+      "action_wall_s": 8.776,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.625352533068508,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.2 s planning, 20 world pushes (2.2 s), 8.6 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.038373947143555,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99853873041558,
+      "first_replay_motion_s": 0.28,
+      "clearance_mm": {
+        "counter": 127.03,
+        "countercase": 61.17,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.77,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 7.891234455442542,
+      "stages": {
+        "approach": {
+          "samples": 437,
+          "clearance_mm": {
+            "counter": 127.03,
+            "countercase": 61.17,
+            "fridgecase": 300.0,
+            "face": 27.2,
+            "shell": 54.2,
+            "chair": 55.8,
+            "arm_face": 27.2
+          },
+          "joint_margin_deg": 7.891234455442542,
+          "end_door_deg": 0.0,
+          "duration_s": 8.74
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.03,
+            "countercase": 61.17,
+            "fridgecase": 300.0,
+            "face": 13.77,
+            "shell": 40.77,
+            "chair": 55.8,
+            "arm_face": 13.77
+          },
+          "joint_margin_deg": 17.75673502294486,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 131,
+          "clearance_mm": {
+            "counter": 127.03,
+            "countercase": 72.95,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.84,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 17.75673502294486,
+          "end_door_deg": 8.014507446047677,
+          "duration_s": 2.62
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.58,
+            "countercase": 105.26,
+            "fridgecase": 300.0,
+            "face": 13.73,
+            "shell": 85.28,
+            "chair": 55.8,
+            "arm_face": 13.73
+          },
+          "joint_margin_deg": 19.5454007735335,
+          "end_door_deg": 8.014507446047677,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 362,
+          "clearance_mm": {
+            "counter": 139.58,
+            "countercase": 105.36,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.68,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 19.5454007735335,
+          "end_door_deg": 59.99853873041558,
+          "duration_s": 7.24
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 19.78694189491353,
+          "end_door_deg": 59.99853873041558,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 260,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 13.088736845843203,
+          "end_door_deg": 59.99853873041558,
+          "duration_s": 5.2
+        },
+        "home": {
+          "samples": 857,
+          "clearance_mm": {
+            "counter": 229.29,
+            "countercase": 277.88,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.47553495646699,
+          "end_door_deg": 59.99853873041558,
+          "duration_s": 17.14
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-25": {
+    "park_arm_mount_m": [
+      0.7,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.29TbVyfB",
+    "result": {
+      "action_wall_s": 6.042,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 5.957153846044093,
+      "stages": [
+        "  hook lag 12\u00b0 declined: back off after hook pull: back off after hook pull: point 1/12: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 34
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.079160213470459,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-30": {
+    "park_arm_mount_m": [
+      0.7,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.wWaYJ2kS",
+    "result": {
+      "action_wall_s": 2.717,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6083504639100283,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 48/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.099667549133301,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-70-35": {
+    "park_arm_mount_m": [
+      0.7,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.A6lOXlwh",
+    "result": {
+      "action_wall_s": 3.09,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.9023671050090343,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 43/52: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.6140923500061035,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-10": {
+    "park_arm_mount_m": [
+      0.75,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.Kx3s6lOD",
+    "result": {
+      "action_wall_s": 1.393,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.1847240298520774,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.790983200073242,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-15": {
+    "park_arm_mount_m": [
+      0.75,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.5jM0GL7m",
+    "result": {
+      "action_wall_s": 10.131,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 10.015402941964567,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.2 s planning, 20 world pushes (1.9 s), 10.0 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 11.75565242767334,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 60.00001438328522,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 126.96,
+        "countercase": 61.23,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.79,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 7.873049372838145,
+      "stages": {
+        "approach": {
+          "samples": 401,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 61.23,
+            "fridgecase": 300.0,
+            "face": 27.22,
+            "shell": 54.21,
+            "chair": 55.8,
+            "arm_face": 27.22
+          },
+          "joint_margin_deg": 7.873049372838145,
+          "end_door_deg": 0.0,
+          "duration_s": 8.02
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 61.23,
+            "fridgecase": 300.0,
+            "face": 13.79,
+            "shell": 40.79,
+            "chair": 55.8,
+            "arm_face": 13.79
+          },
+          "joint_margin_deg": 20.04037352894637,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 126,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 73.01,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.86,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 18.943960893951584,
+          "end_door_deg": 8.000219063351853,
+          "duration_s": 2.52
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 19.134540989740675,
+          "end_door_deg": 8.000219063351853,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 453,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.55,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 19.134540989740675,
+          "end_door_deg": 60.00001438328522,
+          "duration_s": 9.06
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 32.662952777144895,
+          "end_door_deg": 60.00001438328522,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 241,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 18.94,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.94
+          },
+          "joint_margin_deg": 26.89862799451503,
+          "end_door_deg": 60.00001438328522,
+          "duration_s": 4.82
+        },
+        "home": {
+          "samples": 857,
+          "clearance_mm": {
+            "counter": 229.34,
+            "countercase": 277.93,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.475506467092869,
+          "end_door_deg": 60.00001438328522,
+          "duration_s": 17.14
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-20": {
+    "park_arm_mount_m": [
+      0.75,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.pSkyN2Nn",
+    "result": {
+      "action_wall_s": 8.724,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.592600693926215,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.4 s planning, 20 world pushes (1.8 s), 8.6 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.176896095275879,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.9982418716147,
+      "first_replay_motion_s": 0.2,
+      "clearance_mm": {
+        "counter": 127.02,
+        "countercase": 61.19,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.78,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475529533316918,
+      "stages": {
+        "approach": {
+          "samples": 369,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.19,
+            "fridgecase": 300.0,
+            "face": 27.21,
+            "shell": 54.21,
+            "chair": 55.8,
+            "arm_face": 27.21
+          },
+          "joint_margin_deg": 13.756704110823328,
+          "end_door_deg": 0.0,
+          "duration_s": 7.38
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.19,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.78,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 24.893572281683745,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 126,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 72.97,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.86,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 24.626593150150562,
+          "end_door_deg": 8.014151996440877,
+          "duration_s": 2.52
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.62,
+            "countercase": 105.27,
+            "fridgecase": 300.0,
+            "face": 13.73,
+            "shell": 85.27,
+            "chair": 55.8,
+            "arm_face": 13.73
+          },
+          "joint_margin_deg": 25.439373162752734,
+          "end_door_deg": 8.014151996440877,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 383,
+          "clearance_mm": {
+            "counter": 139.62,
+            "countercase": 105.37,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.68,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 22.39694441411099,
+          "end_door_deg": 59.9982418716147,
+          "duration_s": 7.66
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 22.39694441411099,
+          "end_door_deg": 59.9982418716147,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 264,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 15.814639136112824,
+          "end_door_deg": 59.9982418716147,
+          "duration_s": 5.28
+        },
+        "home": {
+          "samples": 857,
+          "clearance_mm": {
+            "counter": 229.32,
+            "countercase": 277.91,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.475529533316918,
+          "end_door_deg": 59.9982418716147,
+          "duration_s": 17.14
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-25": {
+    "park_arm_mount_m": [
+      0.75,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.YFFty2Cw",
+    "result": {
+      "action_wall_s": 6.342,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 6.1966473939828575,
+      "stages": [
+        "  hook lag 12\u00b0 declined: back off after hook pull: back off after hook pull: point 2/12: J6 at 117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 34
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.980698108673096,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-30": {
+    "park_arm_mount_m": [
+      0.75,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.bOwyPI61",
+    "result": {
+      "action_wall_s": 2.657,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.4851054050959647,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 48/52: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.387144565582275,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-75-35": {
+    "park_arm_mount_m": [
+      0.75,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.1kI2S67b",
+    "result": {
+      "action_wall_s": 2.782,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6925847840029746,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 43/52: local IK did not converge (1.7 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.19603157043457,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-10": {
+    "park_arm_mount_m": [
+      0.8,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.8nRxsVD2",
+    "result": {
+      "action_wall_s": 8.501,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.384849259164184,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.2 s planning, 20 world pushes (2.0 s), 8.4 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 9.99700927734375,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 60.00045103999256,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 126.98,
+        "countercase": 61.19,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.81,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 11.35494057280446,
+      "stages": {
+        "approach": {
+          "samples": 428,
+          "clearance_mm": {
+            "counter": 126.98,
+            "countercase": 61.19,
+            "fridgecase": 300.0,
+            "face": 27.24,
+            "shell": 54.24,
+            "chair": 55.8,
+            "arm_face": 27.24
+          },
+          "joint_margin_deg": 11.35494057280446,
+          "end_door_deg": 0.0,
+          "duration_s": 8.56
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 126.98,
+            "countercase": 61.27,
+            "fridgecase": 300.0,
+            "face": 13.81,
+            "shell": 40.81,
+            "chair": 55.8,
+            "arm_face": 13.81
+          },
+          "joint_margin_deg": 25.192957673093915,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 116,
+          "clearance_mm": {
+            "counter": 126.98,
+            "countercase": 73.05,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.88,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 21.711036047237673,
+          "end_door_deg": 8.000294172943999,
+          "duration_s": 2.32
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 21.711036047237673,
+          "end_door_deg": 8.000294172943999,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 396,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 20.795496354833322,
+          "end_door_deg": 60.00045103999256,
+          "duration_s": 7.92
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 41.93309943363919,
+          "end_door_deg": 60.00045103999256,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 241,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 18.94,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.94
+          },
+          "joint_margin_deg": 34.45854629421558,
+          "end_door_deg": 60.00045103999256,
+          "duration_s": 4.82
+        },
+        "home": {
+          "samples": 846,
+          "clearance_mm": {
+            "counter": 229.38,
+            "countercase": 277.96,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.475576461899019,
+          "end_door_deg": 60.00045103999256,
+          "duration_s": 16.92
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-15": {
+    "park_arm_mount_m": [
+      0.8,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.YIISLGPf",
+    "result": {
+      "action_wall_s": 8.125,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 7.914836164098233,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 3.9 s planning, 20 world pushes (1.8 s), 7.9 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 9.365352630615234,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.999932981727866,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 126.96,
+        "countercase": 61.23,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.8,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475571885196148,
+      "stages": {
+        "approach": {
+          "samples": 438,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 61.23,
+            "fridgecase": 300.0,
+            "face": 27.23,
+            "shell": 54.23,
+            "chair": 55.8,
+            "arm_face": 27.23
+          },
+          "joint_margin_deg": 14.967166664608273,
+          "end_door_deg": 0.0,
+          "duration_s": 8.76
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 13.8,
+            "shell": 40.8,
+            "chair": 55.8,
+            "arm_face": 13.8
+          },
+          "joint_margin_deg": 28.170615411887066,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 126.96,
+            "countercase": 73.02,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.87,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 26.26248572235748,
+          "end_door_deg": 8.000247994890358,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 26.26248572235748,
+          "end_door_deg": 8.000247994890358,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 484,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 26.094891250956586,
+          "end_door_deg": 59.999932981727866,
+          "duration_s": 9.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 34.90580171619451,
+          "end_door_deg": 59.999932981727866,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 249,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.94,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.94
+          },
+          "joint_margin_deg": 29.276882815538134,
+          "end_door_deg": 59.999932981727866,
+          "duration_s": 4.98
+        },
+        "home": {
+          "samples": 846,
+          "clearance_mm": {
+            "counter": 229.34,
+            "countercase": 277.93,
+            "fridgecase": 300.0,
+            "face": 69.78,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.78
+          },
+          "joint_margin_deg": 13.475571885196148,
+          "end_door_deg": 59.999932981727866,
+          "duration_s": 16.92
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-20": {
+    "park_arm_mount_m": [
+      0.8,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.nnRlaFKj",
+    "result": {
+      "action_wall_s": 8.549,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.39768131589517,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.1 s planning, 20 world pushes (2.0 s), 8.4 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 12.31602954864502,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99745820656566,
+      "first_replay_motion_s": 0.2,
+      "clearance_mm": {
+        "counter": 127.01,
+        "countercase": 61.2,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.8,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475492274412545,
+      "stages": {
+        "approach": {
+          "samples": 368,
+          "clearance_mm": {
+            "counter": 127.01,
+            "countercase": 61.2,
+            "fridgecase": 300.0,
+            "face": 27.23,
+            "shell": 54.23,
+            "chair": 55.8,
+            "arm_face": 27.23
+          },
+          "joint_margin_deg": 15.21491195947573,
+          "end_door_deg": 0.0,
+          "duration_s": 7.36
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.01,
+            "countercase": 61.2,
+            "fridgecase": 300.0,
+            "face": 13.8,
+            "shell": 40.8,
+            "chair": 55.8,
+            "arm_face": 13.8
+          },
+          "joint_margin_deg": 32.65554384697465,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 123,
+          "clearance_mm": {
+            "counter": 127.01,
+            "countercase": 72.98,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.87,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 31.888140926413087,
+          "end_door_deg": 8.000427366891913,
+          "duration_s": 2.46
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 32.191293807813565,
+          "end_door_deg": 8.000427366891913,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 424,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 23.96289062468777,
+          "end_door_deg": 59.99745820656566,
+          "duration_s": 8.48
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 23.96289062468777,
+          "end_door_deg": 59.99745820656566,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 272,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 17.361400051513552,
+          "end_door_deg": 59.99745820656566,
+          "duration_s": 5.44
+        },
+        "home": {
+          "samples": 857,
+          "clearance_mm": {
+            "counter": 229.33,
+            "countercase": 277.92,
+            "fridgecase": 300.0,
+            "face": 69.81,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.81
+          },
+          "joint_margin_deg": 13.475492274412545,
+          "end_door_deg": 59.99745820656566,
+          "duration_s": 17.14
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-25": {
+    "park_arm_mount_m": [
+      0.8,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.6fKZYcux",
+    "result": {
+      "action_wall_s": 6.17,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 6.06539151398465,
+      "stages": [
+        "  hook lag 12\u00b0 declined: back off after hook pull: back off after hook pull: point 1/12: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 34
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 9.921551704406738,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-30": {
+    "park_arm_mount_m": [
+      0.8,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.cpQLU7nb",
+    "result": {
+      "action_wall_s": 2.894,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6942711919546127,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 47/52: a joint jumps 9 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.943811416625977,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-80-35": {
+    "park_arm_mount_m": [
+      0.8,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.0uXbS0FW",
+    "result": {
+      "action_wall_s": 2.66,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.5476204238366336,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 41/52: a joint jumps 9 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.4254961013793945,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-10": {
+    "park_arm_mount_m": [
+      0.85,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.QxIOcNlA",
+    "result": {
+      "action_wall_s": 8.268,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.12165802391246,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.1 s planning, 20 world pushes (1.8 s), 8.1 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 12.745505332946777,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 60.000416920691116,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.04,
+        "countercase": 61.26,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.84,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475532840048604,
+      "stages": {
+        "approach": {
+          "samples": 414,
+          "clearance_mm": {
+            "counter": 127.04,
+            "countercase": 61.26,
+            "fridgecase": 300.0,
+            "face": 27.27,
+            "shell": 54.27,
+            "chair": 55.8,
+            "arm_face": 27.27
+          },
+          "joint_margin_deg": 15.217284969945956,
+          "end_door_deg": 0.0,
+          "duration_s": 8.28
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.04,
+            "countercase": 61.26,
+            "fridgecase": 300.0,
+            "face": 13.84,
+            "shell": 40.84,
+            "chair": 55.8,
+            "arm_face": 13.84
+          },
+          "joint_margin_deg": 34.365075038656364,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 105,
+          "clearance_mm": {
+            "counter": 127.04,
+            "countercase": 73.04,
+            "fridgecase": 300.0,
+            "face": 13.79,
+            "shell": 40.91,
+            "chair": 55.8,
+            "arm_face": 13.79
+          },
+          "joint_margin_deg": 30.103817647727737,
+          "end_door_deg": 8.014230834475462,
+          "duration_s": 2.1
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.63,
+            "countercase": 105.29,
+            "fridgecase": 300.0,
+            "face": 13.73,
+            "shell": 85.26,
+            "chair": 55.8,
+            "arm_face": 13.73
+          },
+          "joint_margin_deg": 30.103817647727737,
+          "end_door_deg": 8.014230834475462,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 341,
+          "clearance_mm": {
+            "counter": 139.63,
+            "countercase": 105.39,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.67,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 28.46050782036274,
+          "end_door_deg": 60.000416920691116,
+          "duration_s": 6.82
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 41.8598632083941,
+          "end_door_deg": 60.000416920691116,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 245,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.61,
+            "fridgecase": 300.0,
+            "face": 18.94,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.94
+          },
+          "joint_margin_deg": 37.50715175809591,
+          "end_door_deg": 60.000416920691116,
+          "duration_s": 4.9
+        },
+        "home": {
+          "samples": 846,
+          "clearance_mm": {
+            "counter": 229.38,
+            "countercase": 277.97,
+            "fridgecase": 300.0,
+            "face": 69.79,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.79
+          },
+          "joint_margin_deg": 13.475532840048604,
+          "end_door_deg": 60.000416920691116,
+          "duration_s": 16.92
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.PvXJj6nZ",
+    "result": {
+      "action_wall_s": 8.965,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.75567397614941,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.5 s planning, 20 world pushes (1.8 s), 8.7 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.285992622375488,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.999726632168546,
+      "first_replay_motion_s": 0.22,
+      "clearance_mm": {
+        "counter": 127.0,
+        "countercase": 61.24,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.83,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475511565735909,
+      "stages": {
+        "approach": {
+          "samples": 398,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.24,
+            "fridgecase": 300.0,
+            "face": 27.26,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.26
+          },
+          "joint_margin_deg": 15.217139674669633,
+          "end_door_deg": 0.0,
+          "duration_s": 7.96
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 61.25,
+            "fridgecase": 300.0,
+            "face": 13.83,
+            "shell": 40.83,
+            "chair": 55.8,
+            "arm_face": 13.83
+          },
+          "joint_margin_deg": 37.10224108935514,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 113,
+          "clearance_mm": {
+            "counter": 127.0,
+            "countercase": 73.02,
+            "fridgecase": 300.0,
+            "face": 13.78,
+            "shell": 40.9,
+            "chair": 55.8,
+            "arm_face": 13.78
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 2.26
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.34,
+            "fridgecase": 300.0,
+            "face": 13.71,
+            "shell": 85.15,
+            "chair": 55.8,
+            "arm_face": 13.71
+          },
+          "joint_margin_deg": 34.329308038670995,
+          "end_door_deg": 8.000393739434434,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 406,
+          "clearance_mm": {
+            "counter": 139.52,
+            "countercase": 105.43,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.56,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 33.71619576765982,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 8.12
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 36.13988285333827,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 256,
+          "clearance_mm": {
+            "counter": 191.35,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.95,
+            "shell": 284.52,
+            "chair": 55.8,
+            "arm_face": 18.95
+          },
+          "joint_margin_deg": 30.627997270195813,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 5.12
+        },
+        "home": {
+          "samples": 846,
+          "clearance_mm": {
+            "counter": 229.36,
+            "countercase": 277.95,
+            "fridgecase": 300.0,
+            "face": 69.78,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.78
+          },
+          "joint_margin_deg": 13.475511565735909,
+          "end_door_deg": 59.999726632168546,
+          "duration_s": 16.92
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.19,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.ukuZOJGg",
+    "result": {
+      "action_wall_s": 9.147,
+      "ros_status": 4,
+      "result_status": 0,
+      "error_code": "",
+      "recoverable": false,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 8.928012115880847,
+      "stages": [
+        "  planning: 2 cuRobo plans + 4 legs along the door (0 repeats skipped), 4.5 s planning, 20 world pushes (1.9 s), 8.9 s in all",
+        "OPEN OK (dry run)"
+      ],
+      "requests": {
+        "joints": 2,
+        "pose": 1,
+        "blend": 40
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 10.48399543762207,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": true,
+    "checked": {
+      "target_deg": 60.0,
+      "final_door_deg": 59.99534409675237,
+      "first_replay_motion_s": 0.2,
+      "clearance_mm": {
+        "counter": 127.02,
+        "countercase": 61.22,
+        "fridgecase": 300.0,
+        "face": 10.11,
+        "shell": 40.82,
+        "chair": 38.76,
+        "arm_face": 10.11
+      },
+      "joint_margin_deg": 13.475447646795526,
+      "stages": {
+        "approach": {
+          "samples": 380,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 27.25,
+            "shell": 54.25,
+            "chair": 55.8,
+            "arm_face": 27.25
+          },
+          "joint_margin_deg": 15.2149324469165,
+          "end_door_deg": 0.0,
+          "duration_s": 7.6
+        },
+        "grasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 61.22,
+            "fridgecase": 300.0,
+            "face": 13.82,
+            "shell": 40.82,
+            "chair": 55.8,
+            "arm_face": 13.82
+          },
+          "joint_margin_deg": 41.113187458130284,
+          "end_door_deg": 0.0,
+          "duration_s": 1.0
+        },
+        "firm": {
+          "samples": 118,
+          "clearance_mm": {
+            "counter": 127.02,
+            "countercase": 72.99,
+            "fridgecase": 300.0,
+            "face": 13.79,
+            "shell": 40.89,
+            "chair": 55.8,
+            "arm_face": 13.79
+          },
+          "joint_margin_deg": 39.63516300798478,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 2.36
+        },
+        "regrasp": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.32,
+            "fridgecase": 300.0,
+            "face": 13.72,
+            "shell": 85.27,
+            "chair": 55.8,
+            "arm_face": 13.72
+          },
+          "joint_margin_deg": 39.676480071155716,
+          "end_door_deg": 8.017084768428793,
+          "duration_s": 1.0
+        },
+        "light": {
+          "samples": 434,
+          "clearance_mm": {
+            "counter": 139.65,
+            "countercase": 105.42,
+            "fridgecase": 300.0,
+            "face": 12.17,
+            "shell": 85.68,
+            "chair": 55.8,
+            "arm_face": 12.17
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 8.68
+        },
+        "release": {
+          "samples": 21,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 10.11,
+            "shell": 284.53,
+            "chair": 55.8,
+            "arm_face": 10.11
+          },
+          "joint_margin_deg": 24.22839595615398,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 1.0
+        },
+        "withdraw": {
+          "samples": 288,
+          "clearance_mm": {
+            "counter": 191.36,
+            "countercase": 241.62,
+            "fridgecase": 300.0,
+            "face": 18.96,
+            "shell": 284.53,
+            "chair": 55.8,
+            "arm_face": 18.96
+          },
+          "joint_margin_deg": 17.360929657515303,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 5.76
+        },
+        "home": {
+          "samples": 868,
+          "clearance_mm": {
+            "counter": 229.34,
+            "countercase": 277.93,
+            "fridgecase": 300.0,
+            "face": 69.8,
+            "shell": 300.0,
+            "chair": 38.76,
+            "arm_face": 69.8
+          },
+          "joint_margin_deg": 13.475447646795526,
+          "end_door_deg": 59.99534409675237,
+          "duration_s": 17.36
+        }
+      },
+      "penetration": false
+    },
+    "swing_gate_mm": 5.2,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-25": {
+    "park_arm_mount_m": [
+      0.85,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.yoEhS3mj",
+    "result": {
+      "action_wall_s": 2.626,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.518240998033434,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 51/52: a joint jumps 8 deg",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.9252781867980957,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-30": {
+    "park_arm_mount_m": [
+      0.85,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.rJlXHDTE",
+    "result": {
+      "action_wall_s": 3.021,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.8597551491111517,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 46/52: local IK did not converge (1.4 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.288107395172119,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-60-85-35": {
+    "park_arm_mount_m": [
+      0.85,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 60.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.msWTllpG",
+    "result": {
+      "action_wall_s": 3.114,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.879261218942702,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 60 deg: point 40/52: local IK did not converge (1.9 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.43088436126709,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-10": {
+    "park_arm_mount_m": [
+      0.6,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.QQn6w7sM",
+    "result": {
+      "action_wall_s": 1.855,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.0274170429911464,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.9750518798828125,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-15": {
+    "park_arm_mount_m": [
+      0.6,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.eMpO1TAV",
+    "result": {
+      "action_wall_s": 1.159,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.070283474167809,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.542893648147583,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-20": {
+    "park_arm_mount_m": [
+      0.6,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.V0YP3R18",
+    "result": {
+      "action_wall_s": 1.374,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.252471105195582,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.6728010177612305,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-25": {
+    "park_arm_mount_m": [
+      0.6,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.HnaLASlM",
+    "result": {
+      "action_wall_s": 2.98,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.850631461944431,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 50/68: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.235866069793701,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-30": {
+    "park_arm_mount_m": [
+      0.6,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.andAv9ve",
+    "result": {
+      "action_wall_s": 2.952,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.704708408098668,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 45/68: J6 at 114 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.138800144195557,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-60-35": {
+    "park_arm_mount_m": [
+      0.6,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.VdcxmKrO",
+    "result": {
+      "action_wall_s": 3.888,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.5624054290819913,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.010289669036865,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-10": {
+    "park_arm_mount_m": [
+      0.65,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.5g9FSzdy",
+    "result": {
+      "action_wall_s": 1.64,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.0605419049970806,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.1447951793670654,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-15": {
+    "park_arm_mount_m": [
+      0.65,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.C7OvRVaG",
+    "result": {
+      "action_wall_s": 1.415,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.286311050876975,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.92124080657959,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-20": {
+    "park_arm_mount_m": [
+      0.65,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.i45BlP4I",
+    "result": {
+      "action_wall_s": 1.398,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.2062607251573354,
+      "stages": [
+        "  hook approach declined: straight in to the handle: point 1/8: J4 at 143 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.659254550933838,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-25": {
+    "park_arm_mount_m": [
+      0.65,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.gN4SvwZV",
+    "result": {
+      "action_wall_s": 2.92,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6649386978242546,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.226864814758301,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-30": {
+    "park_arm_mount_m": [
+      0.65,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.HES9uWPG",
+    "result": {
+      "action_wall_s": 2.984,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.8438622942194343,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 47/68: J6 at 118 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.029107570648193,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-65-35": {
+    "park_arm_mount_m": [
+      0.65,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.KP6l4XF4",
+    "result": {
+      "action_wall_s": 2.717,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.5558402941096574,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 42/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.735792636871338,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-10": {
+    "park_arm_mount_m": [
+      0.7,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.EyWMkKcb",
+    "result": {
+      "action_wall_s": 1.24,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.1466175981331617,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.8525211811065674,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-15": {
+    "park_arm_mount_m": [
+      0.7,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.TZn4o1ya",
+    "result": {
+      "action_wall_s": 1.393,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.2802553679794073,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.6758625507354736,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-20": {
+    "park_arm_mount_m": [
+      0.7,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.aaYG7JBs",
+    "result": {
+      "action_wall_s": 2.849,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.710309237940237,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 57/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.531912803649902,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-25": {
+    "park_arm_mount_m": [
+      0.7,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.JpaBNEIx",
+    "result": {
+      "action_wall_s": 2.537,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.40743778180331,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 52/68: J6 at 116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.5502405166625977,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-30": {
+    "park_arm_mount_m": [
+      0.7,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.9bbE8YK7",
+    "result": {
+      "action_wall_s": 2.822,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.739918905077502,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 47/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.19952392578125,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-70-35": {
+    "park_arm_mount_m": [
+      0.7,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.xO9BbfSq",
+    "result": {
+      "action_wall_s": 4.321,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 4.126566348131746,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 42/68: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.350925922393799,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-10": {
+    "park_arm_mount_m": [
+      0.75,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.4B34Is4x",
+    "result": {
+      "action_wall_s": 1.424,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 1.286695476155728,
+      "stages": [
+        "  hook approach declined: line up 8 cm out: cuRobo found no plan (MotionGenStatus.IK_FAIL: no collision-free joint solution AT the goal \u2014 move it away from obstacles or relax the orientation. The goal is arm_tool_frame (fin...)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 2.8090806007385254,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-15": {
+    "park_arm_mount_m": [
+      0.75,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.ee9RxOVf",
+    "result": {
+      "action_wall_s": 2.855,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.7565453071147203,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 62/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.597682952880859,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-20": {
+    "park_arm_mount_m": [
+      0.75,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.3W1kWhJR",
+    "result": {
+      "action_wall_s": 2.927,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.763661443023011,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 57/68: J6 at -115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.3859710693359375,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-25": {
+    "park_arm_mount_m": [
+      0.75,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.ROhks7cq",
+    "result": {
+      "action_wall_s": 2.732,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.555784984957427,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 52/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.593802452087402,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-30": {
+    "park_arm_mount_m": [
+      0.75,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.ee95jWXB",
+    "result": {
+      "action_wall_s": 2.94,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.7692673339042813,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 47/68: J6 at 115 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.3379364013671875,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-75-35": {
+    "park_arm_mount_m": [
+      0.75,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.otyTgzuL",
+    "result": {
+      "action_wall_s": 2.441,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.3593531199730933,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 42/68: J6 at -118 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.4606175422668457,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-10": {
+    "park_arm_mount_m": [
+      0.8,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.qPpcpD9K",
+    "result": {
+      "action_wall_s": 2.855,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.619878543075174,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 67/68: J6 at -118 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 7.381497383117676,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-15": {
+    "park_arm_mount_m": [
+      0.8,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.CuwnQ1Rw",
+    "result": {
+      "action_wall_s": 2.498,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.415374118834734,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 62/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.872823715209961,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-20": {
+    "park_arm_mount_m": [
+      0.8,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.SYh5oEJB",
+    "result": {
+      "action_wall_s": 3.317,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 3.1601562299765646,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 57/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.096138000488281,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-25": {
+    "park_arm_mount_m": [
+      0.8,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.TR9Hi1lM",
+    "result": {
+      "action_wall_s": 4.251,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 4.126077099936083,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 52/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 5.2784104347229,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-30": {
+    "park_arm_mount_m": [
+      0.8,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.RD1T7MHC",
+    "result": {
+      "action_wall_s": 2.778,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6346300169825554,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 47/68: local IK did not converge (1.9 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.180850505828857,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-80-35": {
+    "park_arm_mount_m": [
+      0.8,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.RzjeKFFv",
+    "result": {
+      "action_wall_s": 3.006,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.868588211014867,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 41/68: local IK did not converge (1.9 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.355347633361816,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-10": {
+    "park_arm_mount_m": [
+      0.85,
+      0.10000000000000009,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.XkU4vxmR",
+    "result": {
+      "action_wall_s": 2.737,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.5694845970720053,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 66/68: J6 at -117 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 6.752854347229004,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-15": {
+    "park_arm_mount_m": [
+      0.85,
+      0.1499999999999999,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.GprZWxgt",
+    "result": {
+      "action_wall_s": 2.669,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.420106064993888,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 61/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 3.850863218307495,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-20": {
+    "park_arm_mount_m": [
+      0.85,
+      0.19999999999999996,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.1QdPM1Md",
+    "result": {
+      "action_wall_s": 2.761,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.582101373001933,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 56/68: J6 at -116 deg, within 6 deg of its limit",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.115334987640381,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-25": {
+    "park_arm_mount_m": [
+      0.85,
+      0.25,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.bGrY2mfZ",
+    "result": {
+      "action_wall_s": 2.707,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.623158195987344,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 51/68: local IK did not converge (1.3 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.401457786560059,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-30": {
+    "park_arm_mount_m": [
+      0.85,
+      0.30000000000000004,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.boifc5yf",
+    "result": {
+      "action_wall_s": 2.787,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.6651940860319883,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 45/68: local IK did not converge (0.2 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.584522724151611,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  },
+  "mw3-grid-75-85-35": {
+    "park_arm_mount_m": [
+      0.85,
+      0.34999999999999987,
+      0.26339999999999997
+    ],
+    "target_deg": 75.0,
+    "lag_deg": [
+      12.0
+    ],
+    "depth_m": -0.005,
+    "grasp_offset_m": 0.035,
+    "speed": 0.3,
+    "run_path": "/tmp/ws11-fridge-mw3/run.i174218U",
+    "result": {
+      "action_wall_s": 2.931,
+      "ros_status": 6,
+      "result_status": 1,
+      "error_code": "refused",
+      "recoverable": true,
+      "suggestions": [],
+      "goal_to_preflight_end_s": 2.773128597997129,
+      "stages": [
+        "  hook lag 12\u00b0 declined: swing to 75 deg: point 39/68: local IK did not converge (0.7 mm, 0.0 deg off)",
+        "open failed: The hook pull does not plan from here and the goal set hook_fallback false: no other open tried -- refusing before any motion. Start joints [  66.   -49.4 -122.8 -130.6  132.1  104.5    4.2]. -- the arm holds where it is"
+      ],
+      "requests": {
+        "joints": 1,
+        "pose": 1,
+        "blend": 7
+      },
+      "final_door_deg": 0.0,
+      "peak_door_deg": 0.0,
+      "cyclic_wall_s": 4.450396537780762,
+      "gripper_open_to_closed": {
+        "start": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0034633646719157696,
+        "final": 0.0034633646719157696
+      },
+      "closed_gripper_range": null,
+      "closure_by_angle": {},
+      "contacts_every_5_cycles": {}
+    },
+    "checked_preflight": false,
+    "checked": null,
+    "swing_gate_mm": null,
+    "release_tool_angle_deg": null,
+    "hinge_near_release_deg": null,
+    "powered": null,
+    "powered_joint_margins_deg": {}
+  }
+}
