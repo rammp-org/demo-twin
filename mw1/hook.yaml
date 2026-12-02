@@ -1,5 +1,6 @@
 /fridge:
   ros__parameters:
+    allow_execute: false
     mount_tilt_deg: 30
     grasp: front
     handle_source: depth
@@ -21,11 +22,12 @@
     cabinet_bay_file: /rammp_planner_worlds/mw1-bay.yaml
     cabinet_inflation_m: 0.0
     open_hook_round_bar_diameter_m: 0.018
-    open_grasp_deeper_m: 0.0
+    open_grasp_deeper_m: 0.008
     open_hook_tilt_deg: 5
     open_hook_lineup_m: 0.08
     open_hook_firm_deg: 8.0
-    open_hook_lags_deg: [65.0]
+    open_hook_target_deg: 75.0
+    open_hook_lags_deg: [46.0]
     open_hook_force: 0.02
     open_hook_relax_force_n: 13.0
     open_hook_preflight_s: 45.0

@@ -6,7 +6,7 @@ export WS13_PLANNER_SOCKET="$WS13_WORK/peer.sock"
 export WS13_MICROWAVE_CASE="$WS13_WORK/cases/$1" WS13_RUN_POINTER="$WS13_WORK/cases/$1/run.path"
 station=fridge
 export WS13_MICROWAVE_CONTROL=0
-if [[ $6 == control ]]; then
+if [[ $6 == control* ]]; then
     station=microwave
     export WS13_MICROWAVE_CONTROL=1
 fi
@@ -14,13 +14,13 @@ export WS13_ACTION_ENDPOINT="/$station/execute_action"
 export WS13_KITCHEN="$WS13_MICROWAVE_CASE/kitchen.xml"
 taskset -c 32-47 nice -n 15 ws13-sim/env/python.sh ws13-sim/mw1/prepare.py \
     "$WS13_WORK/build/kitchen.xml" "$WS13_MICROWAVE_CASE" --x "$2" --y "$3" --depth "$4" --target "$7" --lag "$8"
-python3 - "$WS13_MICROWAVE_CASE/goal.json" "$station" "$5" <<'PY'
+python3 - "$WS13_MICROWAVE_CASE/goal.json" "$station" "$5" "$6" <<'PY'
 import json
 from pathlib import Path
 import sys
 
-file, station, height = sys.argv[1:]
-params = dict(execute=True, speed=.3, push_open=True, base_moves=False)
+file, station, height, route = sys.argv[1:]
+params = dict(execute=True, speed=.3, push_open=route != "control-pull", base_moves=False)
 if station == "fridge":
     params.update(profile="hook", hook_fallback=False, grasp_offset_m=float(height))
 Path(file).write_text(json.dumps(dict(engine_id=station, action_id="open", params_json=params)))

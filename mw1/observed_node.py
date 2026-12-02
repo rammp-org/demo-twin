@@ -29,6 +29,9 @@ if __name__ == "__main__":
         # The comparison begins in front of the closed station with the same
         # joints and observation. Exercise the original approach/swing/push.
         open_door._view_step = lambda view_only, *_: view_only
+        # A refusal at the tested park ends this trial. The stock placement
+        # advice probes hypothetical neighbouring parks without moving.
+        shared._placement_advice = lambda *_: ""
     else:
         from fridge import node
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Run one case from the desktop, with a separate GPU peer and a fresh graph.
 set -euo pipefail
-[[ $# == 9 ]] || { echo "usage: $0 CONFIG CASE X Y DEPTH_M HEIGHT_M hook|control TARGET_DEG LAG_DEG" >&2; exit 2; }
+[[ $# == 9 ]] || { echo "usage: $0 CONFIG CASE X Y DEPTH_M HEIGHT_M hook|control|control-pull TARGET_DEG LAG_DEG" >&2; exit 2; }
 config=$(realpath "$1")
 label=$2
 [[ $label =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 # The next values go into the remote shell command.
 for value in "$3" "$4" "$5" "$6" "$8" "$9"; do [[ $value =~ ^-?[0-9]*\.?[0-9]+$ ]] || exit 2; done
-[[ $7 == hook || $7 == control ]] || exit 2
+[[ $7 == hook || $7 == control || $7 == control-pull ]] || exit 2
 here=$(cd "$(dirname "$0")" && pwd)
 unset SSH_AUTH_SOCK
 export WS13_ROS_DOMAIN_ID=47
@@ -35,7 +35,7 @@ trap 'exit 143' TERM INT HUP
 peer=$!
 for attempt in {1..60}; do
     kill -0 "$peer" || { cat "$scratch/planner.log"; exit 1; }
-    if grep -q 'Planner ready at' "$scratch/planner.log"; then
+    if [[ -r $scratch/planner.log ]] && grep -q 'Planner ready at' "$scratch/planner.log"; then
         container=$(sed -n 's/.*(\(ws13-planner-[^)]*\)).*/\1/p' "$scratch/planner.log")
         if ssh -T muk 'test -S ~/ws13-sim-data-mw/peer.sock'; then break; fi
     fi
