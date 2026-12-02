@@ -45,7 +45,12 @@ def summarize(run):
     log, poses = trace["trace"], trace["qpos"]
     result.update(final_door_deg=float(log[-1, 32]), peak_door_deg=float(log[:, 32].max()),
                   cyclic_wall_s=float(log[-1, 1] - log[0, 1]))
-    held = log[:, 33] > .2
+    closure = log[:, 33]
+    result["gripper_open_to_closed"] = dict(
+        start=float(closure[0]), minimum=float(closure.min()),
+        maximum=float(closure.max()), final=float(closure[-1]),
+    )
+    held = closure > .2
     result["closed_gripper_range"] = [float(v(log[held, 33])) for v in (np.min, np.max)] if held.any() else None
     result["closure_by_angle"] = {
         str(i): float(log[np.flatnonzero(log[:, 32] >= i)[0], 33])

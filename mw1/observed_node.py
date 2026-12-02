@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from door_common import open_door as shared
+from door_common import common, open_door as shared
 from door_common.perception import HANDLE_QUAT
 
 
@@ -18,7 +18,8 @@ def observation():
     inward = np.array([math.cos(yaw), math.sin(yaw), 0.])
     along = np.cross(-inward, [0., 0., 1.])
     edge = h + .0381 * inward + .3429 * along
-    return h, HANDLE_QUAT.copy(), -inward, h[2] + np.array([-.108, .146]), h[2], edge
+    mid = h + .0381 * inward + .1532 * along + [0., 0., .019]
+    return h, HANDLE_QUAT.copy(), -inward, h[2] + np.array([-.108, .146]), mid, edge
 
 
 if __name__ == "__main__":
@@ -26,9 +27,15 @@ if __name__ == "__main__":
     if os.environ.get("WS13_MICROWAVE_CONTROL") == "1":
         from microwave import node, open_door
 
-        # The comparison begins in front of the closed station with the same
-        # joints and observation. Exercise the original approach/swing/push.
-        open_door._view_step = lambda view_only, *_: view_only
+        def scene_face():
+            _, _, normal, bounds, centre, _ = observation()
+            door = dict(normal=normal, door_z=bounds, door_mid=centre, width=.3794)
+            common.camera().fixed_box = open_door._door_box(door, 1.)
+            return centre, normal
+
+        # Give the stock view planner the same scene geometry that seeds the
+        # wrist observation. Its view motion and all later checks are intact.
+        open_door._detected_face = scene_face
         # A refusal at the tested park ends this trial. The stock placement
         # advice probes hypothetical neighbouring parks without moving.
         shared._placement_advice = lambda *_: ""
