@@ -7,8 +7,8 @@ stations:
     spec: ws11-fridge/scene/fridge_cabinet.yaml
     source: "11-30 tape and photo estimates, annotated in the referenced spec."
     printed_handle:
-      stl: ws13-sim/env/assets/RAMMP.Fridge.Handle5.STL
-      collision_hulls: ws13-sim/env/assets/handle_hulls # 16 convex parts from REPLAY1's v5 bench
+      stl: env/assets/RAMMP.Fridge.Handle5.STL
+      collision_hulls: env/assets/handle_hulls # 16 convex parts from REPLAY1's v5 bench
       source: "Printed Handle5 from the deployed ws11/tue fridge detector. CAD width and height, 11-30 taped front standoff and plate depth."
       contact_dimensions_m:
         bar_width_m: 0.0254
@@ -41,7 +41,7 @@ stations:
 whole_view: {eye: [2.7, -2.1, 2.0], target: [0.1, 0.58, 0.9], size: [1000, 700], fov_deg: 65, door_deg: 0}
 chair:
   arm_model: gen3_2f85/gen3_2f85_fixed.xml  # RAMMS asset tree, Kinova Gen3 and Robotiq 2F-85
-  visual_scan: ws13-sim/env/assets/chair_scan.npz # registered Gen1.5 deployment scan, with the captured arm removed
+  visual_scan: env/assets/chair_scan.npz # registered Gen1.5 deployment scan, with the captured arm removed
   visual_source: "WS12 chair scan, sha256 ffc09b0999f9346ef14cf382914011f804ce37a2df6a5bd0eecc7c059930cbae. arm_mount registration and arm removal follow deployment's gen_1_5 mebot_layers.yaml."
   collision_layers:
     - ws11-fridge/h-gen15/layer_mebot_seat.yaml       # Gen1.5 chair scan

@@ -1,0 +1,72 @@
+# ARCTIC CHEF mini-fridge in its stained-plywood cabinet. Metres.
+# `taped` values come from monday-next/chair-state-20261130/fridge-tape-20261130.yaml (user, 2026-11-30).
+# `estimated` values were NOT measured: they are read off the photo or carried from older rig constants.
+# Move a key from `estimated` to `taped` when it gets measured, then rerun build.py.
+banner: "RAMMS render: door, handle, hinge, stand, cabinet walls taped 2026-11-30; heights, depth, inset estimated"   # shown on the render half of the side-by-sides
+station: fridge_cabinet
+
+taped:
+  door_width_m: 0.4477                    # 17 5/8"
+  hinge_pin_to_bar_centre_m: 0.3651       # 14 3/8" (final)
+  hinge_pin_behind_front_face_m: 0.019    # about 3/4"
+  handle_straight_length_m: 0.2159        # 8 1/2"
+  stand_height_m: 0.4318                  # 17", floor to the fridge's underside
+  door_bottom_above_stand_m: 0.0191       # 3/4"
+  floor_to_bar_middle_m: 0.870            # 34" - 34 1/2" (0.8636 - 0.8763), middle of the band
+  door_face_to_bar_front_m: 0.0810        # 2 11/16" + 1/2" plate
+  handle_plate_thickness_m: 0.0127        # 1/2"
+  bar_thickness_m: 0.0191                 # 3/4"
+  door_slab_thickness_m: 0.0445           # 1 3/4"
+  door_liner_thickness_m: 0.0254          # 1" for the back of the shelves
+  body_depth_without_door_m: 0.3683       # 14.5"
+  cabinet_wall_thickness_m: 0.0476        # 1 7/8"
+  cabinet_cavity_width_m: 0.5112          # 20 1/8"; the fridge is centred (32 mm each side)
+
+estimated:
+  door_inset_m: 0.010                     # wood frame proud of the door face; user-adjustable, amount not measured
+  bar_centre_from_free_edge_m: 0.043      # photo: the back plate reaches the door's free edge
+  bar_width_m: 0.034                      # photo
+  handle_corner_radius_m: 0.018           # photo
+  handle_plate_width_m: 0.085             # photo
+  handle_plate_height_m: 0.275            # photo
+  fridge_height_m: 0.8382                 # rig constant body_height_m (11-16), not taped today
+  door_top_below_fridge_top_m: 0.012      # photo
+  trim_height_m: 0.045                    # glossy top trim, photo
+  door_depth_with_bins_m: 0.10668         # capability door_depth_m
+  badge_size_m: 0.045                     # photo
+  badge_from_free_edge_m: 0.022           # photo
+  badge_below_trim_m: 0.020               # photo
+  body_foot_height_m: 0.012
+  cabinet_depth_m: 0.61                   # photo (side panel looks about as deep as the cabinet is wide)
+  cabinet_height_m: 1.886                 # photo proportions
+  gap_above_fridge_m: 0.060               # photo: dark gap between the fridge top and the rail
+  bottom_shelf_top_m: 0.100               # photo
+  cabinet_back_thickness_m: 0.012
+
+materials:   # judged by eye against the photo; sRGB base colour, roughness, metallic
+  stained_wood: {srgb: "#8C5E3A", roughness: 0.42, texture: stained_wood, tile_m: 1.0}
+  door_black:   {srgb: "#2A2A2D", roughness: 0.55}
+  trim_black:   {srgb: "#09090A", roughness: 0.10, reflect: 250}
+  fridge_black: {srgb: "#19191B", roughness: 0.50}
+  handle_black: {srgb: "#131314", roughness: 0.40}
+  bolt:         {srgb: "#BDBDBD", roughness: 0.35, metallic: 1.0, reflect: 700}   # reflect: stand-in room reflection, cd/m2
+  liner:        {srgb: "#ECECE8", roughness: 0.40}
+  badge:        {srgb: "#ECECEA", roughness: 0.35, picture: badge}
+  concrete:     {srgb: "#A39F97", roughness: 0.30, texture: concrete, tile_m: 2.0}
+  wall_paint:   {srgb: "#D9D5CB", roughness: 0.85}
+
+room:   # render-only surroundings: lights are [x, y, z, lumens] pointing down; fill is one soft light facing the station
+  fill: [2.2, 0.2, 1.5, 2500]
+  half_size_m: 4.0
+  height_m: 3.0
+  lights: [[-1.6, -2.2, 2.9, 4000], [-1.6, 0.2, 2.9, 4000], [-1.6, 2.6, 2.9, 4000], [0.6, -2.2, 2.9, 4000], [0.6, 0.2, 2.9, 4000], [0.6, 2.6, 2.9, 4000], [2.8, -2.2, 2.9, 4000], [2.8, 0.2, 2.9, 4000], [2.8, 2.6, 2.9, 4000]]   # a ceiling grid, like the lab's fixtures
+  exposure: -5.0
+
+views:   # eye and target in the station frame, horizontal field of view; matched to the photo by eye
+  fridge-in-cabinet:
+    photo: monday-next/chair-state-20261130/fridge-in-cabinet-20261130.jpg
+    eye: [1.45, -0.80, 1.45]
+    target: [-0.05, 0.10, 1.02]
+    fov_deg: 52
+    size: [900, 1200]
+    door_deg: 0

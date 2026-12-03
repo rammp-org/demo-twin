@@ -9,7 +9,7 @@ import mujoco as mj
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parent  # this repo; WS11 inputs are vendored under ws11-fridge/
 sys.path.insert(0, str(HERE.parent / "env"))
 sys.path.insert(0, str(REPO / "ws11-fridge/scene"))
 from state import apply

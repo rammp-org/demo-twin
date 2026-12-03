@@ -1,0 +1,123 @@
+# COMFEE retro microwave on the butcher-block counter. Metres.
+# Values under `taped` were measured by the user on 2026-11-30. Every value under `placeholder` is a PLACEHOLDER estimated from the
+# proportions in microwave-{1,2,3}.jpg (2026-11-30); the product page could not be fetched.
+# When ws11-fridge/microwave/microwave-tape.yaml is filled in, copy each taped value into `taped`
+# under the same key (a key in `taped` overrides `placeholder`) and rerun build.py.
+banner: "RAMMS render: body, door, panel and bar taped 2026-11-30; hinge side-offset, window, cavity, counter, surroundings placeholder"   # shown on the render half of the side-by-sides
+station: microwave_counter
+
+taped:   # user, 2026-11-30, from ws11-fridge/microwave/microwave-tape.yaml (coordinator's reading); FLAG = reading still ambiguous
+  body_width_m: 0.4636               # TAPED 18 1/4"
+  body_depth_m: 0.3080               # TAPED 12 1/8"; FLAG: assumed to be the overall depth INCLUDING the door
+  body_height_m: 0.2540              # TAPED 10" (door height also 10"); FLAG: assumed without the feet
+  door_width_m: 0.3794               # TAPED 14 15/16"
+  door_thickness_m: 0.0270           # TAPED 1 1/16"
+  panel_width_m: 0.0810              # TAPED 3 3/16"; its face is flush with the door face
+  handle_from_door_right_edge_m: 0.0365   # TAPED 1 7/16"; FLAG: assumed to the bar's centre line
+  handle_face_to_bar_front_m: 0.0381     # TAPED 1.5", door face to the bar's front
+  handle_bar_diameter_m: 0.018       # TAPED 18 mm
+  hinge_pin_behind_front_face_m: 0.0127  # TAPED about 1/2"
+
+placeholder:
+  foot_height_m: 0.010               # PLACEHOLDER
+  body_corner_radius_m: 0.013        # PLACEHOLDER, by eye from microwave-3.jpg (was 0.022; coordinator 2026-11-30)
+  hinge_pin_from_left_edge_m: 0.010   # PLACEHOLDER (sideways position not taped): pin INSIDE the door edge as the photo shows; the code's fit puts it 0.021 OUTSIDE
+  window_left_m: 0.046   # PLACEHOLDER, door's left edge to the window opening
+  window_right_m: 0.066   # PLACEHOLDER, window opening to the door's right edge
+  window_top_m: 0.042   # PLACEHOLDER
+  window_bottom_m: 0.048   # PLACEHOLDER
+  window_corner_radius_m: 0.040      # PLACEHOLDER, by eye from microwave-3.jpg (was 0.030; coordinator 2026-11-30)
+  bezel_width_m: 0.011               # PLACEHOLDER
+  handle_top_below_door_top_m: 0.050     # PLACEHOLDER
+  handle_bottom_above_door_bottom_m: 0.012   # PLACEHOLDER
+  handle_end_cap_m: 0.014            # PLACEHOLDER, chrome showing at each end of the bar
+  handle_standoff_diameter_m: 0.014  # PLACEHOLDER
+  cavity_margin_left_m: 0.020   # PLACEHOLDER (code)
+  cavity_margin_right_m: 0.056   # PLACEHOLDER: leaves the code's 0.3048 opening width
+  cavity_margin_top_m: 0.034   # PLACEHOLDER
+  cavity_margin_bottom_m: 0.030   # PLACEHOLDER: leaves the code's 0.19 opening height
+  cavity_depth_m: 0.255   # PLACEHOLDER: the code's 0.3048 does not fit inside the taped 0.308 overall depth
+  turntable_diameter_m: 0.245   # PLACEHOLDER
+  counter_height_m: 0.915            # PLACEHOLDER, floor to the top of the butcher block
+  counter_width_m: 1.20              # PLACEHOLDER
+  counter_depth_m: 0.64              # PLACEHOLDER
+  counter_thickness_m: 0.035         # PLACEHOLDER
+  counter_front_to_door_face_m: 0.060    # PLACEHOLDER
+  counter_left_to_microwave_m: 0.42      # PLACEHOLDER
+  frame_post_m: 0.045                # PLACEHOLDER
+  frame_height_m: 2.00               # PLACEHOLDER
+  lower_shelf_top_m: 0.62            # PLACEHOLDER
+  backsplash_height_m: 0.80          # PLACEHOLDER
+
+panel:   # control layout as fractions of the panel face (u across, v down); PLACEHOLDER, read off microwave-3.jpg
+  display: {u: 0.50, v: 0.285, diameter: 0.62}
+  knob: {u: 0.50, v: 0.615, diameter: 0.33}
+  buttons: [[0.25, 0.755], [0.50, 0.755], [0.75, 0.755], [0.375, 0.835], [0.625, 0.835]]   # bottom pair centred under the top three (user, 2026-11-30)
+  button_diameter: 0.105
+  door_key: {u: 0.50, v: 0.925, width: 0.24, height: 0.075}
+  texts:   # [u, v, text, size as a fraction of the panel width]
+    - [0.50, 0.455, "A1 POPCORN   A2 POTATO   A3 PIZZA", 0.040]
+    - [0.50, 0.480, "A4 VEGETABLE  A5 BEVERAGE  A6 DINNER PLATE", 0.036]
+    - [0.50, 0.530, "WGT./TIME/MENU", 0.062]
+    - [0.17, 0.600, "–", 0.08]
+    - [0.84, 0.600, "+", 0.08]
+    - [0.25, 0.712, "MICRO.", 0.052]
+    - [0.50, 0.712, "DEFROST", 0.052]
+    - [0.75, 0.705, "TIMER/\nCLOCK", 0.052]
+    - [0.375, 0.888, "STOP\nECO", 0.052]
+    - [0.625, 0.888, "START\n+30SEC.", 0.052]
+    - [0.50, 0.962, "DOOR OPEN", 0.045]
+
+materials:   # judged by eye against the photos; sRGB base colour, roughness, metallic
+  enamel:         {srgb: "#EADFBC", roughness: 0.16}
+  window_glass:   {srgb: "#2E2924", roughness: 0.06, reflect: 250, texture: smoked_screen, tile_m: 0.064}
+  bezel:          {srgb: "#3E362F", roughness: 0.30}
+  chrome:         {srgb: "#DADADA", roughness: 0.07, metallic: 1.0, reflect: 350}   # reflect: stand-in room reflection, cd/m2
+  tape_black:     {srgb: "#111111", roughness: 0.70}
+  display_black:  {srgb: "#050505", roughness: 0.05, reflect: 200}
+  key_white:      {srgb: "#F4F4F0", roughness: 0.30}
+  logo_grey:      {srgb: "#8A8A8A", roughness: 0.40, kind: masked, picture: logo}
+  panel_ink:      {srgb: "#3A3A3A", roughness: 0.50, kind: masked, picture: panel}
+  lock_sticker:   {srgb: "#F4F4F2", roughness: 0.45, picture: lock_sticker}
+  warning:        {srgb: "#F6F6F4", roughness: 0.45, picture: warning}
+  cavity_white:   {srgb: "#F1F1F0", roughness: 0.35}
+  door_inner:     {srgb: "#0C0C0C", roughness: 0.20}
+  screen:         {srgb: "#4A4845", roughness: 0.40, texture: perforated, tile_m: 0.064}
+  turntable_glass: {srgb: "#E3ECEA", roughness: 0.05, kind: glass, opacity: 0.22}
+  foot_black:     {srgb: "#151515", roughness: 0.60}
+  butcher_block:  {srgb: "#DCC49A", roughness: 0.42, texture: butcher_block, tile_m: 0.72}
+  plywood:        {srgb: "#DEC79C", roughness: 0.50, texture: plywood, tile_m: 1.0}
+  stained_wood:   {srgb: "#8C5E3A", roughness: 0.42, texture: stained_wood, tile_m: 1.0}
+  marble_tile:    {srgb: "#F2F4F2", roughness: 0.22, texture: marble_tile, tile_m: 0.8}
+  concrete:       {srgb: "#A39F97", roughness: 0.30, texture: concrete, tile_m: 2.0}
+  wall_paint:   {srgb: "#D9D5CB", roughness: 0.85}
+
+room:   # render-only surroundings: lights are [x, y, z, lumens] pointing down; fill is one soft light facing the station
+  fill: [2.2, 0.2, 1.5, 2500]
+  half_size_m: 4.0
+  height_m: 3.0
+  lights: [[-1.6, -2.2, 2.9, 4000], [-1.6, 0.2, 2.9, 4000], [-1.6, 2.6, 2.9, 4000], [0.6, -2.2, 2.9, 4000], [0.6, 0.2, 2.9, 4000], [0.6, 2.6, 2.9, 4000], [2.8, -2.2, 2.9, 4000], [2.8, 0.2, 2.9, 4000], [2.8, 2.6, 2.9, 4000]]   # a ceiling grid, like the lab's fixtures
+  exposure: -5.0
+
+views:   # eye and target in the station frame, horizontal field of view; matched to the photos by eye
+  microwave-1:
+    photo: monday-next/chair-state-20261130/microwave/microwave-1.jpg
+    eye: [0.60, 0.10, 1.30]
+    target: [-0.05, 0.08, 1.04]
+    fov_deg: 69
+    size: [1200, 900]
+    door_deg: 95
+  microwave-2:
+    photo: monday-next/chair-state-20261130/microwave/microwave-2.jpg
+    eye: [0.42, 0.30, 1.62]
+    target: [-0.12, 0.22, 1.10]
+    fov_deg: 69
+    size: [1200, 900]
+    door_deg: 0
+  microwave-3:
+    photo: monday-next/chair-state-20261130/microwave/microwave-3.jpg
+    eye: [0.42, 0.12, 1.33]
+    target: [-0.10, 0.24, 1.06]
+    fov_deg: 69
+    size: [1200, 900]
+    door_deg: 0

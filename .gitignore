@@ -1,2 +1,6 @@
 __pycache__/
 .runtime/
+third_party/
+.venv/
+build/
+MUJOCO_LOG.TXT

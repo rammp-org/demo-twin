@@ -1,0 +1,26 @@
+[project]
+name = "demo-twin"
+version = "0.1.0"
+description = "MuJoCo twin of the RAMMP Gen1.5 wheelchair, Kinova Gen3 + Robotiq 2F-85, fridge cabinet and microwave counter"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco==3.17.0",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6",
+    "pillow>=10.1",
+    "trimesh>=4",
+    "PyOpenGL>=3.1",
+    "opencv-python-headless>=4.8",
+    "rosbags>=0.10",
+    "mcap>=1.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

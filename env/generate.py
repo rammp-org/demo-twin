@@ -13,7 +13,7 @@ from scipy.spatial.transform import Rotation
 import yaml
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parent  # this repo; WS11 inputs are vendored under ws11-fridge/
 sys.path.insert(0, str(REPO / "ws11-fridge/scene"))
 from build import BUILDERS, room_floor
 from cad.bay_geometry import closed_door_depth, fixed_panels, handle_relative_profile
@@ -500,7 +500,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=HERE / "kitchen.yaml")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--arm-assets", type=Path, required=True, help="RAMMS mujoco/ asset directory")
+    parser.add_argument("--arm-assets", type=Path, default=REPO / "third_party",
+                        help="directory holding gen3_2f85/ (env/fetch_arm.sh, or a RAMMS mujoco/ checkout)")
     parser.add_argument("--look", help="today or a JSON file with handle_arm_mount and inward_yaw_deg")
     parser.add_argument("--registration-variant", type=Path, help="Optional experimental arm-to-bay registration")
     args = parser.parse_args()

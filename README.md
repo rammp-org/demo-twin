@@ -1,4 +1,84 @@
-# WS13 kitchen simulation
+# demo-twin: MuJoCo twin of the RAMMP fridge/microwave kitchen
+
+A MuJoCo model of the Gen1.5 power wheelchair with its Kinova Gen3 arm and Robotiq 2F-85 gripper, parked in front of
+a mini-fridge in a cabinet bay and a microwave on the counter. Dimensions come from tape measurements and CAD of the
+real station. The fridge and microwave doors have hinges. The chair carries the calibrated scene and wrist cameras.
+
+## Quickstart (standalone MuJoCo twin)
+
+Needs `git` and [uv](https://docs.astral.sh/uv/). No GPU, ROS or Docker is needed. Tested on Ubuntu x86_64 (CI runs
+these steps); macOS is untested.
+
+```sh
+git clone https://github.com/rammp-org/demo-twin && cd demo-twin
+./env/fetch_arm.sh                               # Kinova Gen3 + Robotiq 2F-85 from MuJoCo Menagerie -> third_party/
+uv run python env/generate.py --out build        # writes build/kitchen.xml (+ kitchen.json, meshes, textures)
+uv run pytest -q                                 # headless smoke test: load, hold the arm, open the fridge door
+```
+
+Optional:
+
+```sh
+uv run python env/view.py build/kitchen.xml                            # interactive viewer (needs a display; mjpython on macOS)
+MUJOCO_GL=egl uv run python env/snapshot.py --build build --out stills # headless camera RGB-D + overview stills
+uv run python env/verify.py --build build                              # camera projection and door clearance checks
+```
+
+`snapshot.py` renders offscreen with EGL. Without a GPU, install Mesa's EGL (Ubuntu: `sudo apt-get install libegl1
+libgl1-mesa-dri`). It then falls back to software rendering.
+
+The model has a `look` keyframe (arm at the recorded fridge look pose), torque `motor` actuators `joint_1`..`joint_7`
+(Nm, no built-in gravity compensation), the gripper's `2f85_fingers_actuator`, hinge joints `fridge_hinge` and
+`microwave_hinge`, and cameras `scene_camera`, `wrist_camera` and `whole`. `tests/test_smoke.py` shows how to hold the
+arm with `qfrc_bias` and push the door. The world origin is on the floor under the fridge hinge pin. +X points out of
+the closed door, +Y from the hinge to the handle, and +Z up.
+
+### Where things come from
+
+| Input | Source |
+| --- | --- |
+| Kinova Gen3, Robotiq 2F-85 | [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), pinned commit in `env/fetch_arm.sh`. `kinova_gen3` is BSD-3-Clause (Kinova inc.) and `robotiq_2f85` is BSD-2-Clause (ROS-Industrial). They are fetched, not stored in this repo. `env/compose_gen3_2f85.py` (from [rammp-org/ramms-sim](https://github.com/rammp-org/ramms-sim)) attaches the gripper to the arm, the same way as the RAMMS asset tree. |
+| Fridge, cabinet, microwave, room | `ws11-fridge/scene/` (`stationlib.py`, `build.py`, station YAMLs), vendored from the internal WS11 workspace. Textures are procedural. |
+| Chair collision layers, camera mounts | `ws11-fridge/h-gen15/`, `ws11-fridge/monday-next/chair-state-20261130/cameras.yaml` (vendored). |
+| Chair visual scan, printed handle CAD and contact hulls | `env/assets/` |
+| Geometry, frames, chair pose, cameras | `env/kitchen.yaml`, `env/cad/bay.yaml` |
+
+### Folders
+
+| Folder | What |
+| --- | --- |
+| `env/` | Model generator, viewer, snapshot, verification, start-state tools. **Tier (a), works standalone.** |
+| `ws11-fridge/` | Vendored station builders and chair/camera inputs used by `env/generate.py`. |
+| `tests/` | Headless smoke test (also run by GitHub Actions). |
+| `stack/`, `bin/` | ROS 2 stack launcher and helpers. Tier (b), see below. |
+| `ramms/` | RAMMS (Unreal) render job preparation. Tier (c), see below. |
+| `playback/`, `accuracy/`, `grip1/`, `close1..3/`, `moving-base/` | Experiment scripts for recorded chair runs. Most need chair recordings or the stack, which are not in this repo. |
+| `REPORT_*.md`, `HANDOFF.md`, `media/` | Reports and evidence from the internal sprint. |
+
+### What does not work from a fresh clone
+
+- **(b) Full ROS 2 stack** (`stack/`, `bin/sim`, `close*/`, `grip1/`, `moving-base/`). This runs the production Kinova
+  driver through its sim transport, the fridge capability node and the cuRobo planner against this model. The
+  sources are on GitHub under rammp-org ([kinova-gen3-driver](https://github.com/rammp-org/kinova-gen3-driver),
+  [rammp-kitchen-capability-engines](https://github.com/rammp-org/rammp-kitchen-capability-engines),
+  [RAMMP-CuRobo](https://github.com/rammp-org/RAMMP-CuRobo), [rammp-deployments](https://github.com/rammp-org/rammp-deployments)).
+  The scripts, however, expect prebuilt ROS 2 Humble images (`rammp-arm-test:dev`), staged underlays and a chair
+  profile from the team's machines (`stack/stage_runtime.sh`), a CUDA GPU for cuRobo and SAM3, and recorded chair data
+  (`~/ws13-sim-data`). None of these are published. Treat the commands below as internal documentation. Ask the
+  rammp-org maintainers for access.
+- **(c) RAMMS renders** (`ramms/`). These need a RAMMS Unreal editor build
+  ([rammp-org/ramms-sim](https://github.com/rammp-org/ramms-sim)) on a GPU host. The generated job is run from the
+  editor's Python console. This path was not tested from a fresh clone.
+- The recorded chair runs, bags and archives that the reports reference are not in this repo.
+- The repo has no LICENSE file yet. The third-party robot models keep their own licenses (see above).
+
+---
+
+# Internal workflows (WS13 kitchen simulation)
+
+The rest of this README is the internal sprint documentation. Commands use the old `ws13-sim/` prefix, which is now
+this repo's root. `--arm-assets` defaults to `third_party/` and can still point at a RAMMS `mujoco/` checkout.
+
 
 **Replay on muk** · `cd ~/ws13-sim && ws13-sim/bin/sim play open-004` prints the MCAP and Foxglove layout. Use `sim list` for available recordings.
 
