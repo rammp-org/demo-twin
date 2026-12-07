@@ -2,6 +2,11 @@
 # +x out of the closed door, +y from hinge to handle, +z up.
 # Imported YAML sections preserve upstream field-by-field provenance.
 cad_bay: cad/bay.yaml # Verbatim WS11 CAB2 STEP bounds and tape measurements.
+food_container:
+  placement: null # counter, microwave or fridge
+  lid: true
+  mass_kg: 0.30
+  friction: [0.75, 0.005, 0.0001] # sliding, torsional, rolling
 stations:
   fridge:
     spec: ws11-fridge/scene/fridge_cabinet.yaml
