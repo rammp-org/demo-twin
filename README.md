@@ -33,6 +33,18 @@ The model has a `look` keyframe (arm at the recorded fridge look pose), torque `
 arm with `qfrc_bias` and push the door. The world origin is on the floor under the fridge hinge pin. +X points out of
 the closed door, +Y from the hinge to the handle, and +Z up.
 
+### Food container
+
+`uv run python env/generate.py --out build --food-container counter` adds the free jar beside the microwave.
+Use `microwave` for the centre of the turntable on the cavity floor or `fridge` for the lower interior shelf.
+For a persistent setting, set `food_container.placement` in `env/kitchen.yaml`. Set `food_container.lid` to
+`false` for an open jar. The default build leaves the container out and keeps the original qpos layout.
+
+The brim's 84.3 mm outer radius and 55 mm height above the support are measured. The remaining geometry, 0.30 kg
+mass, and contact friction are estimates. [Asset notes](env/assets/food_container/README.md)
+
+[Counter still](media/food-container-counter.jpg) · [Microwave still](media/food-container-microwave.jpg)
+
 ### Where things come from
 
 | Input | Source |

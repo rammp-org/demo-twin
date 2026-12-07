@@ -17,9 +17,10 @@ REPO = HERE.parent  # this repo; WS11 inputs are vendored under ws11-fridge/
 sys.path.insert(0, str(REPO / "ws11-fridge/scene"))
 from build import BUILDERS, room_floor
 from cad.bay_geometry import closed_door_depth, fixed_panels, handle_relative_profile
-from stationlib import Station, box, cylinder, mesh, srgb, texture
+from stationlib import Station, bounds, box, cylinder, mesh, srgb, texture
 
 GL_FROM_OPTICAL = np.diag([1, -1, -1])
+FOOD_CONTAINER_PLACEMENTS = ("counter", "microwave", "fridge")
 
 
 def fmt(values):
@@ -419,10 +420,91 @@ def station_geometry(config, config_path):
     return stations, {"fridge": np.eye(4), "microwave": transform(microwave_xyz, np.eye(3))}, bay
 
 
-def build(config_path, output, arm_asset_root, look=None, registration_variant=None):
+def food_container_support(placement, stations, poses):
+    station_name = "fridge" if placement == "fridge" else "microwave"
+    parts = {part["name"]: part for part in stations[station_name].parts}
+    if placement == "counter":
+        low, high = bounds(parts["countertop"]["mesh"])
+        shell_low, _ = bounds(parts["microwave_shell"]["mesh"])
+        xyz = [(low[0] + high[0]) / 2, (low[1] + shell_low[1]) / 2, high[2]]
+    elif placement == "microwave":
+        # The default shell collider fills the cavity. Use the existing cavity
+        # panels as colliders and support the jar on the flat turntable centre.
+        parts["microwave_shell"]["geoms"] = []
+        for index in range(5):
+            wall = parts[f"microwave_cavity_{index}"]
+            low, high = bounds(wall["mesh"])
+            wall["geoms"] = [dict(type="box", pos=(low + high) / 2, size=(high - low) / 2)]
+        table = parts["microwave_turntable"]
+        low, high = bounds(table["mesh"])
+        x, y = ((low + high) / 2)[:2]
+        top = low[2] + .005  # the outer lip extends another 7 mm
+        table["geoms"] = [dict(type="cylinder", pos=(x, y, (low[2] + top) / 2),
+                               size=((high[0] - low[0]) / 2, (top - low[2]) / 2))]
+        xyz = [x, y, top]
+    else:
+        shelf = parts["body_liner_5"]
+        low, high = bounds(shelf["mesh"])
+        shelf["geoms"] = [dict(type="box", pos=(low + high) / 2, size=(high - low) / 2)]
+        xyz = [*((low + high) / 2)[:2], high[2]]
+    return (poses[station_name] @ [*xyz, 1])[:3]
+
+
+def add_food_container(root, xyz, spec):
+    assets = root.find("asset")
+    body = ET.SubElement(root.find("worldbody"), "body", name="food_container", pos=fmt(xyz))
+    ET.SubElement(body, "freejoint", name="food_container_free")
+    mass = spec["mass_kg"]
+    lid = spec["lid"]
+    # Approximate inertia with a solid cylinder of the jar's size.
+    height = .1011 if lid else .0865
+    axial = mass * .055**2 / 2
+    transverse = axial / 2 + mass * height**2 / 12
+    ET.SubElement(body, "inertial", pos=fmt([0, 0, height / 2]), mass=fmt(mass),
+                  diaginertia=fmt([transverse, transverse, axial]))
+
+    for part, color in (("jar", ".83 .94 .98 .4"), ("brim", ".21 .53 .82 1"),
+                        ("sleeve", ".18 .42 .74 1"), ("lid", ".89 .67 .73 1")):
+        if part == "lid" and not lid:
+            continue
+        name = "food_container_" + part + "_visual"
+        file = HERE / "assets/food_container" / (part + ".obj")
+        ET.SubElement(assets, "mesh", name=name, file=str(file))
+        ET.SubElement(body, "geom", name=name, type="mesh", mesh=name, rgba=color, group="2",
+                      mass="0", contype="0", conaffinity="0")
+
+    contact = dict(group="3", rgba="0 0 0 0", friction=fmt(spec["friction"]), condim="4")
+    ET.SubElement(body, "geom", name="food_container_base", type="cylinder",
+                  pos="0 0 .0018", size=".047 .0018", **contact)
+    count = 24
+    for part, inner, radius, z, half_height in (
+            ("wall", .049, .054, .04505, .04145), ("brim", .0533, .0843, .053, .002)):
+        # Put the outer box corners on the target circle, with adjoining outer edges.
+        outer = radius * np.cos(np.pi / count)
+        tangent = radius * np.sin(np.pi / count)
+        for index in range(count):
+            angle = index * 2 * np.pi / count
+            radial = np.array([np.cos(angle), np.sin(angle)])
+            ET.SubElement(body, "geom", name=f"food_container_{part}_{index}", type="box",
+                          pos=fmt([*(radial * (inner + outer) / 2), z]),
+                          quat=fmt([np.cos(angle / 2), 0, 0, np.sin(angle / 2)]),
+                          size=fmt([(outer - inner) / 2, tangent, half_height]), **contact)
+    if lid:
+        ET.SubElement(body, "geom", name="food_container_lid", type="cylinder",
+                      pos="0 0 .0904", size=".057 .0051", **contact)
+
+
+def build(config_path, output, arm_asset_root, look=None, registration_variant=None, food_container=None):
     config = read(config_path)
     output.mkdir(parents=True, exist_ok=True)
     stations, station_poses, bay = station_geometry(config, config_path)
+    container = config.get("food_container") or {}
+    placement = food_container if food_container is not None else container.get("placement")
+    if placement is not None:
+        if placement not in FOOD_CONTAINER_PLACEMENTS:
+            raise ValueError(f"Unknown food container placement: {placement}")
+        container = {**read(HERE / "kitchen.yaml")["food_container"], **container}
+        container_xyz = food_container_support(placement, stations, station_poses)
     fridge = stations["fridge"]
     if look == "today":
         look = bay["registration"]["today_look"]
@@ -465,10 +547,14 @@ def build(config_path, output, arm_asset_root, look=None, registration_variant=N
             add_view(world, view, spec, station_poses[name])
     add_view(world, "whole", config["whole_view"], np.eye(4))
 
+    if placement is not None:
+        add_food_container(root, container_xyz, container)
+
     output_xml = output / "kitchen.xml"
     ET.indent(root)
     xml = ET.tostring(root, encoding="unicode")
     model = mj.MjModel.from_xml_string(xml)
+    # The optional free body is last, so qpos0 already ends in its seven pose values.
     qpos = model.qpos0.copy()
     for i, angle in enumerate(config["chair"]["park"]["look_joints_rad"], 1):
         qpos[model.joint(f"joint_{i}").qposadr[0]] = angle
@@ -504,10 +590,12 @@ def main():
                         help="directory holding gen3_2f85/ (env/fetch_arm.sh, or a RAMMS mujoco/ checkout)")
     parser.add_argument("--look", help="today or a JSON file with handle_arm_mount and inward_yaw_deg")
     parser.add_argument("--registration-variant", type=Path, help="Optional experimental arm-to-bay registration")
+    parser.add_argument("--food-container", choices=FOOD_CONTAINER_PLACEMENTS,
+                        help="enable the food container at this placement")
     args = parser.parse_args()
     look = args.look if args.look in (None, "today") else read(args.look)
     variant = read(args.registration_variant) if args.registration_variant else None
-    build(args.config, args.out.resolve(), args.arm_assets.resolve(), look, variant)
+    build(args.config, args.out.resolve(), args.arm_assets.resolve(), look, variant, args.food_container)
 
 
 if __name__ == "__main__":
